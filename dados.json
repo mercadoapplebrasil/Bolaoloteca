@@ -8,10 +8,10 @@
     "Compra on-line: até quarta 02/12, 13h45"
   ],
   "bolao": {
-    "formato": "6 duplos",
-    "cotas": 8,
-    "restam": 7,
-    "valor": "R$ 21,60"
+    "formato": "7 duplos",
+    "cotas": 12,
+    "restam": 11,
+    "valor": "R$ 28,80"
   },
   "jogos": [
     {
@@ -32,7 +32,7 @@
       "casa": "Brentford",
       "fora": "Arsenal",
       "quando": "Qua 02/12 · Inglês",
-      "b": "2",
+      "b": "X2",
       "ini": "2026-12-02T17:15:00-03:00"
     },
     {
@@ -67,21 +67,21 @@
       "casa": "Athletico-PR",
       "fora": "São Paulo",
       "quando": "Qua 02/12 · Brasileirão",
-      "b": "1X",
+      "b": "1",
       "ini": "2026-12-02T21:30:00-03:00"
     },
     {
       "casa": "Cruzeiro",
       "fora": "Internacional",
       "quando": "Qua 02/12 · Brasileirão",
-      "b": "1",
+      "b": "12",
       "ini": "2026-12-02T21:30:00-03:00"
     },
     {
       "casa": "Grêmio",
       "fora": "Mirassol",
       "quando": "Qua 02/12 · Brasileirão",
-      "b": "12",
+      "b": "1X",
       "ini": "2026-12-02T21:30:00-03:00"
     },
     {
@@ -102,7 +102,7 @@
       "casa": "Santos",
       "fora": "Botafogo",
       "quando": "Qua 02/12 · Brasileirão",
-      "b": "1X",
+      "b": "12",
       "ini": "2026-12-02T21:30:00-03:00"
     },
     {

@@ -112,5 +112,17 @@
       "b": "1",
       "ini": "2026-12-02T21:30:00-03:00"
     }
+  ],
+  "banner": {
+    "selo": "⚽ ÚLTIMA RODADA DO BRASILEIRÃO",
+    "titulo": "Quarta 02/12 · 21h30",
+    "texto": "7 jogos decisivos no nosso bolão, todos ao mesmo tempo",
+    "liga": "Brasileirão",
+    "ate": "2026-12-02T23:30:00-03:00"
+  },
+  "falas": [
+    "É a última rodada do Brasileirão! Quarta, nove e meia da noite, todo mundo em campo ao mesmo tempo.",
+    "Tem sete jogos do Brasileirão no nosso bolão. Briga pra não cair e vaga na Libertadores. Ali pode dar zebra!",
+    "Aqui o palpite é sério. Se der zebra, eu avisei!"
   ]
 }

@@ -120,9 +120,14 @@
     "liga": "Brasileirão",
     "ate": "2026-12-02T23:30:00-03:00"
   },
-  "falas": [
-    "É a última rodada do Brasileirão! Quarta, nove e meia da noite, todo mundo em campo ao mesmo tempo.",
-    "Tem sete jogos do Brasileirão no nosso bolão. Briga pra não cair e vaga na Libertadores. Ali pode dar zebra!",
-    "Aqui o palpite é sério. Se der zebra, eu avisei!"
+  "analise": [
+    "É a última rodada do Brasileirão. Quarta, nove e meia da noite, todo mundo em campo ao mesmo tempo.",
+    "A briga contra a queda está aberta. Inter e Grêmio entram na rodada dentro da zona. Corinthians, Mirassol e Botafogo ainda correm risco.",
+    "Na parte de cima, o Santos briga por vaga na Libertadores contra o Botafogo, na Vila Belmiro."
+  ],
+  "zebras": [
+    4,
+    9,
+    11
   ]
 }

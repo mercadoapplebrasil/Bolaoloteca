@@ -336,8 +336,8 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .final ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;font-size:15px;font-weight:700}
 .final li{background:rgba(0,0,0,.25);border-radius:8px;padding:6px 10px}
 @media(min-width:520px){.final ul{grid-template-columns:1fr 1fr}}
-.turt{margin:16px auto 0;max-width:560px;font-size:14px;font-weight:700;color:var(--rosa);text-align:center}
-.tur{display:flex;gap:6px;margin:8px auto 0;max-width:560px}
+.turt{margin:0 auto 12px;max-width:560px;font-size:14px;font-weight:700;color:var(--rosa);text-align:center}
+.tur{display:flex;gap:6px;margin:14px auto 0;max-width:560px}
 .tur button{flex:1;min-width:0;min-height:96px;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;color:var(--tx);font:inherit;font-size:11.5px;font-weight:700;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
 .tur svg{width:44px;height:44px;animation:tur-b 2.6s ease-in-out infinite alternate}
 .tur button:nth-child(2) svg{animation-delay:-.9s}.tur button:nth-child(3) svg{animation-delay:-1.7s}.tur button:nth-child(4) svg{animation-delay:-.4s}.tur button:nth-child(5) svg{animation-delay:-1.3s}
@@ -413,6 +413,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 @keyframes bc-asa{from{transform:rotate(0)}to{transform:rotate(14deg)}}
 @keyframes bc-bola{0%{transform:translate(-62px,34px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}25%{transform:translate(0,-56px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}50%{transform:translate(62px,34px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}75%{transform:translate(0,-56px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translate(-62px,34px)}}
 @keyframes bc-raio{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+.palco.cala .dn-boca,.palco.cala .cv-queixo,.palco.cala .bc-bx,.palco.cala .cj-bico{animation:none}
 @keyframes tg-boca{from{transform:scaleY(.5)}to{transform:scaleY(1.5)}}
 @media (prefers-reduced-motion:reduce){.tg *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.tur svg,.tur button.fala svg,.palco svg,.zebra.outro .palco{animation:none}}
@@ -463,6 +464,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 </section>
 
 <section class="w zb" aria-label="Dona Zebra">
+    <p class="turt" id="turt" hidden>🔊 Ative o som e toque nos personagens pra ouvir o palpite de cada um.</p>
     <div class="fala">
       <div class="balao" id="balao">Aqui o palpite é sério. Se der zebra, eu avisei.</div>
       <button class="zebra" id="dz" type="button" aria-label="Dona Zebra: toque para ouvir"><svg class="dz" viewBox="0 0 300 430" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -507,7 +509,6 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
       </g></g>
     </svg></button><button class="somb min" id="somb" type="button" aria-pressed="false" aria-label="Toque pra tocar o som"><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5v11.1a3.5 3.5 0 1 0 2 3.15V8.2l7-1.75v6.15a3.5 3.5 0 1 0 2 3.15V2z"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
     </div>
-    <p class="turt" id="turt" hidden>🔊 Ligue o som e toque nos personagens pra ouvir a análise da rodada.</p>
     <div class="tur" id="tur" role="group" aria-label="A turma comenta a rodada" hidden></div>
 </section>
 
@@ -982,9 +983,9 @@ function ligaSom(b,au,inicia,ativo){
   function diz(txt,tom,vel,fim){
     var g=++ger, foi=false, t0=setTimeout(f,1400+txt.length*90); function f(){ if(foi) return; foi=true; clearTimeout(t0); if(g===ger&&fim) fim(); }
     if(!SS) return;
-    try{ SS.cancel(); var u=new SpeechSynthesisUtterance(txt); u.lang="pt-BR"; if(voz) u.voice=voz; u.pitch=tom; u.rate=vel; var t1=Date.now(); u.onend=function(){ if(Date.now()-t1>700) f(); }; SS.speak(u); }catch(e){}
+    try{ SS.cancel(); var u=new SpeechSynthesisUtterance(txt.replace(/ x /g," contra ").replace(/-PR\b/g," Paranaense").replace(/-MG\b/g," Mineiro")); u.lang="pt-BR"; if(voz) u.voice=voz; u.pitch=tom; u.rate=vel; var t1=Date.now(); u.onend=function(){ if(Date.now()-t1>700) f(); }; SS.speak(u); }catch(e){}
   }
-  function volta(){ if(orig!==null){ bal.textContent=orig; orig=null; } bal.classList.remove("pop"); svg.classList.remove("papo"); paraTurma(); bt.classList.remove("outro"); if(palco) palco.className="palco"; }
+  function volta(){ if(orig!==null){ bal.textContent=orig; orig=null; } bal.classList.remove("pop"); svg.classList.remove("papo"); paraTurma(); }
   function balaoDiz(t){ if(orig===null) orig=bal.textContent; bal.textContent=t; bal.classList.remove("pop"); void bal.offsetWidth; bal.classList.add("pop"); }
   function limpa(){ ger++; tms.forEach(clearTimeout); tms=[]; volta(); }
   function falas(){ var L=window.LOTECA, F=[]; if(!L||!L.jogos) return ["Aqui o palpite é sério. Se der zebra, eu avisei!"];
@@ -1015,6 +1016,8 @@ function ligaSom(b,au,inicia,ativo){
   }
   /* a turma comenta a rodada */
   var T=document.getElementById("tur"), palco=document.createElement("span"); palco.className="palco"; palco.setAttribute("aria-hidden","true"); bt.appendChild(palco);
+  var atual=null, sorteado=false, ZB0=bal.textContent;
+  function zebraVolta(){ ger++; atual=null; bt.classList.remove("outro"); palco.className="palco"; palco.innerHTML=""; orig=null; bal.textContent=ZB0; bt.setAttribute("aria-label","Dona Zebra: toque para ouvir"); }
   function paraTurma(){ if(!T) return; var b=T.querySelectorAll("button.fala"); for(var i=0;i<b.length;i++) b[i].classList.remove("fala"); }
   function lista(a,n){ var x=a.slice(0,n), r=a.length-x.length, s=x.length>1&&!r?x.slice(0,-1).join(", ")+" e "+x[x.length-1]:x.join(", "); return s+(r?" e mais "+r:""); }
   function turma(L){
@@ -1027,12 +1030,16 @@ function ligaSom(b,au,inicia,ativo){
     if(AN) P.unshift(["cor","Professor Coruja",.85,.98,function(){ return AN[na++%AN.length]; }]);
     var tt=document.getElementById("turt"); if(tt) tt.hidden=false;
     (function(){ var b=document.createElement("button"); b.type="button"; b.innerHTML=window.BICHO.zeb; var s=document.createElement("span"); s.textContent="Dona Zebra"; b.appendChild(s);
-      b.setAttribute("aria-label","Dona Zebra: toque para ouvir"); b.addEventListener("click",function(){ toca(); b.classList.add("fala"); }); T.appendChild(b); })();
+      b.setAttribute("aria-label","Dona Zebra: toque para ouvir"); b.addEventListener("click",function(){ zebraVolta(); toca(); b.classList.add("fala"); }); T.appendChild(b); })();
     P.forEach(function(p){ var b=document.createElement("button"); b.type="button"; b.innerHTML=window.BICHO[p[0]]||(window.TURMAG||{})[p[0]+"_i"]||""; var s=document.createElement("span"); s.textContent=p[1]; b.appendChild(s);
       b.setAttribute("aria-label",p[1]+": toque para ouvir");
-      b.addEventListener("click",function(){ try{au.pause();}catch(x){} svg.classList.remove("show"); limpa(); var tx=typeof p[4]==="function"?p[4]():p[4]; balaoDiz(p[1]+": "+tx); b.classList.add("fala"); palco.innerHTML=(window.TURMAG||window.BICHO)[p[0]]; palco.className="palco "+p[0]; bt.classList.add("outro");
-        diz(tx,p[2],p[3],function(){ b.classList.remove("fala"); tms.push(setTimeout(volta,1600)); }); });
+      function entra(voz){ try{au.pause();}catch(x){} svg.classList.remove("show"); limpa(); var tx=typeof p[4]==="function"?p[4]():p[4]; orig=null; bal.textContent=p[1]+": "+tx; bal.classList.remove("pop"); void bal.offsetWidth; bal.classList.add("pop");
+        palco.innerHTML=(window.TURMAG||window.BICHO)[p[0]]; palco.className="palco "+p[0]+(voz?"":" cala"); bt.classList.add("outro"); atual=b; bt.setAttribute("aria-label",p[1]+": toque para ouvir");
+        if(voz){ b.classList.add("fala"); diz(tx,p[2],p[3],function(){ b.classList.remove("fala"); palco.classList.add("cala"); }); } }
+      b.addEventListener("click",function(){ comSom=true; entra(true); }); b._entra=entra;
       T.appendChild(b); });
+    /* cada visitante vê primeiro um personagem sorteado (sem som, até tocar) */
+    var bs=T.querySelectorAll("button"), k=Math.floor(Math.random()*bs.length); if(k>0&&!comSom){ sorteado=true; bs[k]._entra(false); }
     T.hidden=false;
   }
   /* banner da rodada (dados.json: banner = selo, titulo, texto, liga, ate) */
@@ -1044,10 +1051,10 @@ function ligaSom(b,au,inicia,ativo){
     f.hidden=false;
   }
   (function espera(n){ var L=window.LOTECA; if(L&&L.jogos&&L.jogos.length&&L.concurso!=="TESTE"&&window.BICHO){ turma(L); banner(L); } else if(n<40) setTimeout(function(){ espera(n+1); },250); })(0);
-  bt.addEventListener("click",toca);
+  bt.addEventListener("click",function(){ if(atual&&bt.classList.contains("outro")) atual.click(); else toca(); });
   ligaSom(document.getElementById("somb"),au,toca,function(){return comSom;});
   /* a primeira passada é quando a zebra aparece na tela (ela fica abaixo do cartão do bolão) */
-  if(!reduz){ if("IntersectionObserver" in window) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ o.disconnect(); setTimeout(function(){ if(!comSom) show(false); },500); } },{threshold:.6}).observe(bt); else setTimeout(function(){ if(!comSom) show(false); },1400); }
+  if(!reduz){ if("IntersectionObserver" in window) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ o.disconnect(); setTimeout(function(){ if(!comSom&&!sorteado) show(false); },500); } },{threshold:.6}).observe(bt); else setTimeout(function(){ if(!comSom&&!sorteado) show(false); },1400); }
   /* o som só baixa depois que a página terminou de carregar, pra não disputar banda com o conteúdo */
   var arma=function(){ setTimeout(function(){ if("IntersectionObserver" in window) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ au.preload="auto"; try{au.load();}catch(e){} o.disconnect(); } }).observe(bt); },2500); };
   if(document.readyState==="complete")arma(); else window.addEventListener("load",arma);

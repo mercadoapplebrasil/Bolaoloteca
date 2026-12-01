@@ -399,13 +399,13 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 @keyframes cv-porta{0%,38%,92%,100%{transform:scaleX(1)}50%,82%{transform:scaleX(.12)}}
 @keyframes cv-olhos{0%,44%,90%,100%{opacity:0}50%,84%{opacity:1}}
 @keyframes cv-bola{0%,50%{transform:translate(0,0) scale(.2);opacity:0}54%{transform:translate(4px,-6px) scale(1);opacity:1;animation-timing-function:cubic-bezier(.2,.6,.4,1)}62%{transform:translate(-40px,-70px) scale(1);animation-timing-function:cubic-bezier(.6,0,.9,.5)}72%{transform:translate(-96px,102px) scale(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}79%{transform:translate(-120px,50px) scale(1);animation-timing-function:cubic-bezier(.6,0,.9,.5)}86%{transform:translate(-142px,102px) scale(1);opacity:1}92%,100%{transform:translate(-160px,102px) scale(1);opacity:0}}
-.bc-a{transform-origin:76px 404px;animation:bc-pulo 1.2s ease-in-out infinite}
-.bc-b{transform-origin:76px 404px;animation:bc-pulo 1.2s ease-in-out -.6s infinite}
-.bc-cab{transform-origin:84px 250px;animation:bc-cab 1.2s ease-in-out infinite}
-.bc-b .bc-cab{animation-delay:-.6s}
-.bc-bx{transform-origin:112px 220px;animation:bc-bx .2s ease-in-out infinite alternate}
+.bc-a{transform-origin:76px 404px;animation:bc-pulo 1.9s ease-in-out infinite}
+.bc-b{transform-origin:76px 404px;animation:bc-pulo 1.9s ease-in-out -.95s infinite}
+.bc-cab{transform-origin:84px 250px;animation:bc-cab 1.9s ease-in-out infinite}
+.bc-b .bc-cab{animation-delay:-.95s}
+.bc-bx{transform-origin:112px 220px;animation:bc-bx .28s ease-in-out infinite alternate}
 .bc-asa{transform-origin:52px 290px;animation:bc-asa .3s ease-in-out infinite alternate}
-.bc-bola{animation:bc-bola 1.2s linear infinite}
+.bc-bola{animation:bc-bola 1.9s linear infinite}
 .bc-raio{transform-origin:150px 150px;animation:bc-raio .6s ease-in-out infinite}
 @keyframes bc-pulo{0%,60%,100%{transform:translateY(0)}80%{transform:translateY(-16px)}}
 @keyframes bc-cab{0%,55%,100%{transform:rotate(0)}72%{transform:rotate(10deg)}84%{transform:rotate(-14deg)}}
@@ -1003,7 +1003,7 @@ function ligaSom(b,au,inicia,ativo){
     tms.push(setTimeout(function(){ balaoDiz("GOOOL! Deu zebra! 🦓"); }, reduz?0:1640));
     tms.push(setTimeout(function(){ svg.classList.remove("show"); }, 4700));
     tms.push(setTimeout(function(){ var F=falas(), t=F[nf++%F.length]; balaoDiz(t);
-      if(comVoz){ if(!reduz) svg.classList.add("papo"); diz(t,1.45,1.05,function(){ svg.classList.remove("papo"); tms.push(setTimeout(volta,1600)); }); }
+      if(comVoz){ if(!reduz) svg.classList.add("papo"); diz(t,1.4,.98,function(){ svg.classList.remove("papo"); tms.push(setTimeout(volta,1600)); }); }
       else tms.push(setTimeout(volta,5200)); }, reduz?1800:3400));
   }
   var comSom=false;
@@ -1025,8 +1025,8 @@ function ligaSom(b,au,inicia,ativo){
     var d=[],c=[],e=[],z=[]; L.jogos.forEach(function(j){ if(!j.b) return; if(j.b==="1") d.push(j.casa); else if(j.b==="2") c.push(j.fora); else if(j.b.length===3) z.push(j.casa+" x "+j.fora); else if(j.b.indexOf("X")>=0) e.push(j.casa+" x "+j.fora); });
     var AN=(L.analise&&L.analise.length)?L.analise:null, na=0;
     var P=[["dono","Dono da Casa",.6,.95,d.length?"Em casa quem manda sou eu! Vou de "+lista(d,3)+".":"Nessa rodada ninguém me convenceu em casa."],
-           ["cav","Cavalo de Troia",1,1.12,c.length?"Eu chego de visitante e levo os três pontos! Vou de "+lista(c,3)+".":"Nessa rodada eu fico no estábulo."],
-           ["bic","Dois Bicudos",1.9,1.15,e.length?"Dois bicudos não se beijam! Cheiro de empate em "+lista(e,3)+".":"Nessa rodada não tem cheiro de empate."]];
+           ["cav","Cavalo de Troia",1,.98,c.length?"Eu chego de visitante e levo os três pontos! Vou de "+lista(c,3)+".":"Nessa rodada eu fico no estábulo."],
+           ["bic","Dois Bicudos",1.6,.92,e.length?"Dois bicudos não se beijam! Cheiro de empate em "+lista(e,3)+".":"Nessa rodada não tem cheiro de empate."]];
     if(AN) P.unshift(["cor","Professor Coruja",.85,.98,function(){ return AN[na++%AN.length]; }]);
     var tt=document.getElementById("turt"); if(tt) tt.hidden=false;
     (function(){ var b=document.createElement("button"); b.type="button"; b.innerHTML=window.BICHO.zeb; var s=document.createElement("span"); s.textContent="Dona Zebra"; b.appendChild(s);

@@ -20,8 +20,8 @@
    "quando": "Qua 02/12 · Espanhol",
    "b": "1",
    "ini": "2026-12-02T17:30:00-03:00",
-   "placar": "0 x 0",
-   "vivo": "1º tempo"
+   "placar": "1 x 0",
+   "vivo": "Intervalo"
   },
   {
    "casa": "Real Sociedad",
@@ -39,7 +39,7 @@
    "b": "X2",
    "ini": "2026-12-02T17:15:00-03:00",
    "placar": "0 x 1",
-   "vivo": "1º tempo"
+   "vivo": "2º tempo"
   },
   {
    "casa": "Newcastle",
@@ -48,7 +48,7 @@
    "b": "12",
    "ini": "2026-12-02T17:15:00-03:00",
    "placar": "1 x 0",
-   "vivo": "1º tempo"
+   "vivo": "2º tempo"
   },
   {
    "casa": "Chelsea",
@@ -56,8 +56,8 @@
    "quando": "Qua 02/12 · Inglês",
    "b": "1",
    "ini": "2026-12-02T16:30:00-03:00",
-   "placar": "0 x 1",
-   "vivo": "2º tempo"
+   "placar": "2 x 1",
+   "vivo": "Acréscimos"
   },
   {
    "casa": "Liverpool",
@@ -65,8 +65,8 @@
    "quando": "Qua 02/12 · Inglês",
    "b": "1",
    "ini": "2026-12-02T16:30:00-03:00",
-   "placar": "1 x 1",
-   "vivo": "2º tempo"
+   "placar": "2 x 1",
+   "vivo": "Acréscimos"
   },
   {
    "casa": "Manchester City",
@@ -75,7 +75,7 @@
    "b": "1",
    "ini": "2026-12-02T16:30:00-03:00",
    "placar": "2 x 0",
-   "vivo": "2º tempo"
+   "r": "1"
   },
   {
    "casa": "Athletico-PR",
@@ -144,5 +144,5 @@
   9,
   11
  ],
- "atualizado": "17h51"
+ "atualizado": "18h25"
 }

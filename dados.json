@@ -38,7 +38,7 @@
    "quando": "Qua 02/12 · Inglês",
    "b": "X2",
    "ini": "2026-12-02T17:15:00-03:00",
-   "placar": "0 x 0",
+   "placar": "0 x 1",
    "vivo": "1º tempo"
   },
   {
@@ -47,7 +47,7 @@
    "quando": "Qua 02/12 · Inglês",
    "b": "12",
    "ini": "2026-12-02T17:15:00-03:00",
-   "placar": "0 x 0",
+   "placar": "1 x 0",
    "vivo": "1º tempo"
   },
   {
@@ -144,5 +144,5 @@
   9,
   11
  ],
- "atualizado": "17h42"
+ "atualizado": "17h51"
 }

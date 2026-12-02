@@ -630,9 +630,8 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
   <p class="sub">Mega-Sena, +Milionária, Quina e Mega da Virada também têm bolão.</p>
   <div class="vit" id="vit" hidden></div>
   <div class="links">
-    <a class="lk" id="lk24" href="https://loterias24horas.com.br/" target="_blank" rel="noopener"><b>Loterias 24 Horas</b><span>Todos os bolões abertos, com o valor da cota e quantas restam.</span><em>loterias24horas.com.br ›</em></a>
     <a class="lk" id="lkCx" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926" target="_blank" rel="noopener"><b>Comprar na Caixa</b><span>Página oficial dos bolões da lotérica: Vilela &amp; Granhani Ltda Me, código 001926.</span><em>loteriasonline.caixa.gov.br ›</em></a>
-    <a class="lk" id="lkLo" href="https://lotoavenida.com.br/" target="_blank" rel="noopener"><b>Lotérica da Avenida</b><span>A lotérica parceira, em Pirassununga/SP. É lá que os bolões são registrados.</span><em>lotoavenida.com.br ›</em></a>
+    <a class="lk" id="lkLo" href="https://lotoavenida.com.br/" target="_blank" rel="noopener"><b>Lotérica da Avenida</b><span>A lotérica parceira, em Pirassununga/SP. Lá estão todos os bolões abertos, com o valor da cota e quantas restam.</span><em>lotoavenida.com.br ›</em></a>
   </div>
   <a class="lk ind" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" target="_blank" rel="sponsored noopener">
     <img src="/torcedor-premiado.jpg" width="84" height="84" alt="Logo do Torcedor Premiado" loading="lazy">
@@ -661,7 +660,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
     <div>
       <div><b>Bolão Loteca</b> · o bolão da Loteca da semana</div>
       <div>Bolões registrados na Vilela &amp; Granhani Ltda Me (Lotérica da Avenida), Pirassununga/SP · código 001926</div>
-      <div><a href="https://loterias24horas.com.br" target="_blank" rel="noopener">Loterias 24 Horas</a> · <a href="https://lotoavenida.com.br" target="_blank" rel="noopener">Lotérica da Avenida</a> · <a id="rdWa" href="https://wa.me/5511914819638" rel="noopener">WhatsApp</a></div>
+      <div><a href="https://lotoavenida.com.br" target="_blank" rel="noopener">Lotérica da Avenida</a> · <a id="rdWa" href="https://wa.me/5511914819638" rel="noopener">WhatsApp</a></div>
     </div>
     <div style="max-width:520px">
       <div><b>Proibido para menores de 18 anos. Jogue com responsabilidade.</b></div>
@@ -704,7 +703,6 @@ window.blVivo=function(d,cb){
 var CONFIG = {
   whatsapp: "5511914819638",
   linkCaixa: "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926",
-  site24h: "https://loterias24horas.com.br",
   loterica: "https://lotoavenida.com.br",
   site: "https://bolaoloteca.com.br",
   palpites: false,   // true liga de volta: palpite da galera, palpite do povo, ranking e Minha área
@@ -974,7 +972,7 @@ document.getElementById("fLogin").addEventListener("submit",function(e){
     .catch(function(){ lmsg("Sem conexão. Tente de novo.",false); });
 });
 
-document.getElementById("lk24").href=CONFIG.site24h; document.getElementById("lkCx").href=CONFIG.linkCaixa; document.getElementById("lkLo").href=CONFIG.loterica;
+document.getElementById("lkCx").href=CONFIG.linkCaixa; document.getElementById("lkLo").href=CONFIG.loterica;
 document.getElementById("rdWa").href=wa("Olá! Vim pelo site Bolão Loteca.");
 (function(){ var b=document.getElementById("hBtn"), l=document.getElementById("hLista");
   b.addEventListener("click",function(){ var a=l.hidden; l.hidden=!a; b.setAttribute("aria-expanded",a?"true":"false"); b.firstChild.textContent=a?"Ocultar a história ":"Ler a história "; });
@@ -1010,10 +1008,10 @@ if(av && av.showModal){
 }
 function compartilhar(x){ if(navigator.share){ navigator.share(x).catch(function(){}); return; }
   window.open("https://wa.me/?text="+encodeURIComponent(x.text+"\n"+x.url),"_blank","noopener"); }
-/* vitrine: bolões abertos agora, lidos do Loterias 24 Horas */
+/* vitrine: bolões abertos agora, lidos da Lotérica da Avenida */
 function vitrine(alvo, opt){
   if(!alvo || !window.fetch) return; opt = opt || {};
-  var BASE="https://loterias24horas.com.br/", LOTN={mega:["Mega-Sena","#209869"],quina:["Quina","#5B2A86"],loteca:["Loteca","#C8102E"],milionaria:["+Milionária","#1F2A6B"],dupla:["Dupla Sena","#A6193C"],timemania:["Timemania","#00813C"],lotofacil:["Lotofácil","#930089"]};
+  var BASE="https://lotoavenida.com.br/boloes/", LOTN={mega:["Mega-Sena","#209869"],quina:["Quina","#5B2A86"],loteca:["Loteca","#C8102E"],milionaria:["+Milionária","#1F2A6B"],dupla:["Dupla Sena","#A6193C"],timemania:["Timemania","#00813C"],lotofacil:["Lotofácil","#930089"]};
   var DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
   function num(v){ return parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."))||0; }
   function dd(n){ return (n<10?"0":"")+n; }
@@ -1021,7 +1019,7 @@ function vitrine(alvo, opt){
   function rot(q, loteca){ var l=new Date(new Date(q).getTime()-108e5); return DIAS[l.getUTCDay()]+" "+dd(l.getUTCDate())+"/"+dd(l.getUTCMonth()+1)+(loteca?" · apostas até ":" · sorteio ")+l.getUTCHours()+"h"+(l.getUTCMinutes()?dd(l.getUTCMinutes()):""); }
   function item(href, cor, nome, premio, linha){ var a=document.createElement("a"); a.className="vi"; a.href=href; a.style.setProperty("--c",cor);
     [["vn",nome],["vp",premio||""],["vd",linha]].forEach(function(x){ var s=document.createElement("span"); s.className=x[0]; s.textContent=x[1]; a.appendChild(s); }); return a; }
-  fetch(BASE+"dados.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(D){
+  fetch("https://lotoavenida.com.br/dados.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(D){
     if(opt.aoCarregar){ try{ opt.aoCarregar(D); }catch(e){} }
     var agora=Date.now(), g={}, ordem=[];
     (D.boloes||[]).forEach(function(b){ if((opt.excluir||[]).indexOf(b.lot)>=0) return; if(new Date(b.quando).getTime()-9e5<=agora) return;
@@ -1040,8 +1038,8 @@ function vitrine(alvo, opt){
     lista.forEach(function(a){ alvo.appendChild(a); }); alvo.hidden=false;
   }).catch(function(){});
 }
-vitrine(document.getElementById("vit"), {excluir:["loteca"], max:4, titulo:"Abertos agora no Loterias 24 Horas",
-  /* as cotas que restam vêm do Loterias 24 Horas (fonte única, conferida na Caixa) */
+vitrine(document.getElementById("vit"), {excluir:["loteca"], max:4, titulo:"Abertos agora na Lotérica da Avenida",
+  /* as cotas que restam vêm do dados.json da Lotérica da Avenida (fonte única, conferida na Caixa) */
   aoCarregar:function(D){ var bo=LOTECA.bolao; if(!bo) return; var m=(D.boloes||[]).filter(function(x){return x.lot==="loteca"&&x.concurso===LOTECA.concurso;})[0]; if(!m||m.restam===bo.restam) return; bo.restam=m.restam;
     var r=document.querySelector("#bolaoBox .rest"); if(r&&r.firstChild) r.firstChild.nodeValue=m.restam===0?"Esgotado":(m.restam===1?"Resta 1 de ":"Restam "+m.restam+" de ")+bo.cotas+" cotas";
     var f=document.querySelector("#bolaoBox .barra2 i"); if(f) f.style.width=Math.max(6,Math.round((bo.cotas-m.restam)/bo.cotas*100))+"%";

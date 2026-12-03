@@ -1,162 +1,126 @@
 {
- "concurso": 1286,
+ "concurso": 1287,
  "premio": "R$ 2,5 milhões",
  "especial": false,
- "fechamento": "2026-12-02T13:45:00-03:00",
+ "fechamento": "2026-12-05T15:45:00-03:00",
  "prazos": [
-  "Retirada na lotérica: até quarta 02/12, 12h",
-  "Compra on-line: até quarta 02/12, 13h45"
+  "Retirada na lotérica: até sábado 05/12, 12h",
+  "Compra on-line: até sábado 05/12, 15h45"
  ],
  "bolao": {
   "formato": "7 duplos",
   "cotas": 12,
-  "restam": 6,
+  "restam": 11,
   "valor": "R$ 28,80"
  },
  "jogos": [
   {
-   "casa": "Barcelona",
-   "fora": "Atlético Madrid",
-   "quando": "Qua 02/12 · Espanhol",
-   "b": "1",
-   "ini": "2026-12-02T17:30:00-03:00",
-   "placar": "2 x 1",
-   "r": "1"
-  },
-  {
-   "casa": "Real Sociedad",
-   "fora": "Real Madrid",
-   "quando": "Qua 02/12 · Espanhol",
+   "casa": "Grêmio",
+   "fora": "Palmeiras",
+   "quando": "Dom 06/12 · Copa do Brasil",
    "b": "2",
-   "ini": "2026-12-02T15:00:00-03:00",
-   "placar": "0 x 4",
-   "r": "2"
+   "ini": "2026-12-06T16:00:00-03:00"
   },
   {
    "casa": "Brentford",
-   "fora": "Arsenal",
-   "quando": "Qua 02/12 · Inglês",
-   "b": "X2",
-   "ini": "2026-12-02T17:15:00-03:00",
-   "placar": "1 x 1",
-   "r": "X"
+   "fora": "Manchester City",
+   "quando": "Sáb 05/12 · Inglês",
+   "b": "12",
+   "ini": "2026-12-05T17:00:00-03:00"
+  },
+  {
+   "casa": "Barcelona",
+   "fora": "Celta de Vigo",
+   "quando": "Sáb 05/12 · Espanhol",
+   "b": "1",
+   "ini": "2026-12-05T17:00:00-03:00"
+  },
+  {
+   "casa": "Genoa",
+   "fora": "Torino",
+   "quando": "Dom 06/12 · Italiano",
+   "b": "1X",
+   "ini": "2026-12-06T08:30:00-03:00"
+  },
+  {
+   "casa": "Osasuna",
+   "fora": "Elche",
+   "quando": "Dom 06/12 · Espanhol",
+   "b": "1X",
+   "ini": "2026-12-06T10:00:00-03:00"
+  },
+  {
+   "casa": "Everton",
+   "fora": "Fulham",
+   "quando": "Dom 06/12 · Inglês",
+   "b": "12",
+   "ini": "2026-12-06T11:00:00-03:00"
   },
   {
    "casa": "Newcastle",
-   "fora": "Manchester United",
-   "quando": "Qua 02/12 · Inglês",
-   "b": "12",
-   "ini": "2026-12-02T17:15:00-03:00",
-   "placar": "2 x 1",
-   "r": "1"
-  },
-  {
-   "casa": "Chelsea",
-   "fora": "Crystal Palace",
-   "quando": "Qua 02/12 · Inglês",
-   "b": "1",
-   "ini": "2026-12-02T16:30:00-03:00",
-   "placar": "2 x 1",
-   "r": "1"
-  },
-  {
-   "casa": "Liverpool",
    "fora": "Sunderland",
-   "quando": "Qua 02/12 · Inglês",
+   "quando": "Dom 06/12 · Inglês",
    "b": "1",
-   "ini": "2026-12-02T16:30:00-03:00",
-   "placar": "2 x 1",
-   "r": "1"
+   "ini": "2026-12-06T11:00:00-03:00"
   },
   {
-   "casa": "Manchester City",
-   "fora": "Leeds",
-   "quando": "Qua 02/12 · Inglês",
-   "b": "1",
-   "ini": "2026-12-02T16:30:00-03:00",
-   "placar": "2 x 0",
-   "r": "1"
-  },
-  {
-   "casa": "Athletico-PR",
-   "fora": "São Paulo",
-   "quando": "Qua 02/12 · Brasileirão",
-   "b": "1",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "1 x 1",
-   "r": "X"
-  },
-  {
-   "casa": "Cruzeiro",
-   "fora": "Internacional",
-   "quando": "Qua 02/12 · Brasileirão",
+   "casa": "Lazio",
+   "fora": "Atalanta",
+   "quando": "Dom 06/12 · Italiano",
    "b": "12",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "3 x 2",
-   "r": "1"
+   "ini": "2026-12-06T11:00:00-03:00"
   },
   {
-   "casa": "Grêmio",
-   "fora": "Mirassol",
-   "quando": "Qua 02/12 · Brasileirão",
-   "b": "1X",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "1 x 0",
-   "r": "1"
+   "casa": "Athletic Bilbao",
+   "fora": "Real Madrid",
+   "quando": "Dom 06/12 · Espanhol",
+   "b": "2",
+   "ini": "2026-12-06T12:15:00-03:00"
   },
   {
-   "casa": "Bragantino",
-   "fora": "Fluminense",
-   "quando": "Qua 02/12 · Brasileirão",
-   "b": "12",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "2 x 1",
-   "r": "1"
-  },
-  {
-   "casa": "Remo",
-   "fora": "Corinthians",
-   "quando": "Qua 02/12 · Brasileirão",
+   "casa": "Tottenham",
+   "fora": "Arsenal",
+   "quando": "Dom 06/12 · Inglês",
    "b": "X2",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "0 x 3",
-   "r": "2"
+   "ini": "2026-12-06T13:30:00-03:00"
   },
   {
-   "casa": "Santos",
-   "fora": "Botafogo",
-   "quando": "Qua 02/12 · Brasileirão",
-   "b": "12",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "4 x 0",
-   "r": "1"
-  },
-  {
-   "casa": "Vasco",
-   "fora": "Vitória",
-   "quando": "Qua 02/12 · Brasileirão",
+   "casa": "Juventus",
+   "fora": "Udinese",
+   "quando": "Dom 06/12 · Italiano",
    "b": "1",
-   "ini": "2026-12-02T21:30:00-03:00",
-   "placar": "3 x 0",
-   "r": "1"
+   "ini": "2026-12-06T14:00:00-03:00"
+  },
+  {
+   "casa": "Getafe",
+   "fora": "Valencia",
+   "quando": "Dom 06/12 · Espanhol",
+   "b": "1X",
+   "ini": "2026-12-06T14:30:00-03:00"
+  },
+  {
+   "casa": "Milan",
+   "fora": "Parma",
+   "quando": "Dom 06/12 · Italiano",
+   "b": "1",
+   "ini": "2026-12-06T16:45:00-03:00"
+  },
+  {
+   "casa": "Atlético Madrid",
+   "fora": "Real Betis",
+   "quando": "Dom 06/12 · Espanhol",
+   "b": "1",
+   "ini": "2026-12-06T17:00:00-03:00"
   }
  ],
- "banner": {
-  "selo": "⚽ ÚLTIMA RODADA DO BRASILEIRÃO",
-  "titulo": "Quarta 02/12 · 21h30",
-  "texto": "7 jogos decisivos no nosso bolão, todos ao mesmo tempo",
-  "liga": "Brasileirão",
-  "ate": "2026-12-02T23:30:00-03:00"
- },
  "analise": [
-  "É a última rodada do Brasileirão. Quarta, nove e meia da noite, todo mundo em campo ao mesmo tempo.",
-  "A briga contra a queda está aberta. Inter e Grêmio entram na rodada dentro da zona. Corinthians, Mirassol e Botafogo ainda correm risco.",
-  "Na parte de cima, o Santos briga por vaga na Libertadores contra o Botafogo, na Vila Belmiro."
+  "Rodada quase toda europeia, com a final da Copa do Brasil fechando o domingo, às quatro da tarde, em Brasília.",
+  "Os favoritos mais firmes são Barcelona, Milan e Juventus, todos jogando em casa.",
+  "Os jogos mais abertos são Everton contra Fulham, Getafe contra Valencia e Genoa contra Torino."
  ],
  "zebras": [
   4,
-  9,
-  11
- ],
- "atualizado": "23h50"
+  6,
+  12
+ ]
 }

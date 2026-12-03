@@ -452,6 +452,26 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .cfa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .cfa button{white-space:nowrap;flex:none;background:none;border:1.5px solid #555;border-radius:99px;color:var(--tx);font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.aov::before,.cfs a.vv{animation:none}}
+
+.hist{display:block;padding:14px;overflow:hidden}
+.hist *{box-sizing:border-box}
+.hres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hres div{min-width:0;background:var(--bg3,#262626);border-radius:12px;padding:10px 8px;text-align:center}
+.hres b{display:block;font-family:Oswald,Impact,sans-serif;font-size:30px;line-height:1;color:var(--gold,#F5C842)}
+.hres span{display:block;margin-top:4px;font-size:12.5px;color:var(--mut,#B8B2A8);font-weight:600}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hc{background:var(--bg2,#1C1C1C);border:1.5px solid #333;border-left:5px solid #555;border-radius:12px;padding:12px}
+.hc.pr{border-left-color:#3FB56F}.hc.an{border-left-color:var(--gold,#F5C842)}
+.hc .h1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hc .cn{font-weight:800;font-size:16px}
+.hc .pt{font-family:Oswald,Impact,sans-serif;font-size:30px;line-height:1}
+.hc .pt small{font-size:15px;color:var(--mut,#B8B2A8)}
+.hc.pr .pt{color:#8BE5B0}
+.hc .ds{margin:2px 0 8px;font-size:13.5px;color:var(--mut,#B8B2A8)}
+.hc .sq{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
+.hc .sq i{height:16px;border-radius:4px;background:#333}
+.hc .sq i.ok{background:#2E7D4F}.hc .sq i.er{background:#8A2B26}.hc .sq i.vv{background:none;border:1.5px solid var(--gold,#F5C842)}
+.hc .tg{display:table;width:auto;margin-top:8px;font-size:12.5px;font-weight:800;border-radius:99px;padding:2px 10px;background:#1E3A24;color:#C9F2D8}
 </style>
 </head>
 <body>
@@ -495,7 +515,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 
 <main>
 <section class="w" id="bolao">
-  <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca 1286</h2><p class="resumo">7 duplos · 12 cotas</p><div class="cota">R$ 28,80<small> a cota</small></div><div class="rest">Restam 11 de 12 cotas</div><div class="barra2" aria-hidden="true"><i style="width: 8%;"></i></div><p class="fim">Bolão encerrado. A conferência sai aqui depois dos jogos.</p><div class="acts"><button class="btn s2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Compartilhar</button></div></div>
+  <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca 1287</h2><p class="resumo">7 duplos · 12 cotas</p><div class="cota">R$ 28,80<small> a cota</small></div><div class="rest">Restam 11 de 12 cotas</div><div class="barra2" aria-hidden="true"><i style="width: 8%;"></i></div><p class="fim">Bolão encerrado. A conferência sai aqui depois dos jogos.</p><div class="acts"><button class="btn s2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Compartilhar</button></div></div>
 </section>
 
 <section class="w zb" aria-label="Dona Zebra">
@@ -552,6 +572,12 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
   <div class="conf" id="conf" hidden></div>
   <p class="sub" id="gradeSub">Em vermelho, o palpite do nosso bolão. 1 = casa · X = empate · 2 = visitante. Vale o placar do tempo normal, sem prorrogação nem pênaltis.</p>
   <div class="box"><ol class="jogos" id="listaGrade"></ol></div>
+</section>
+
+<section class="w" id="placar" hidden>
+  <h2>Nosso <i>placar</i></h2>
+  <p class="sub">Quantos jogos o bolão acertou em cada concurso. Prêmio só com 13 ou 14.</p>
+  <div class="box hist"><div class="hres" id="hRes"></div><ol class="hlist" id="hList"></ol></div>
 </section>
 
 <section class="w" id="palpite" hidden>
@@ -700,7 +726,31 @@ window.blVivo=function(d,cb){
   }catch(e){ fim(); }
 };
 </script>
-<script type="application/json" id="dados">{"concurso": 1287, "premio": "R$ 2,5 milhões", "especial": false, "fechamento": "2026-12-05T15:45:00-03:00", "prazos": ["Retirada na lotérica: até sábado 05/12, 12h", "Compra on-line: até sábado 05/12, 15h45"], "bolao": {"formato": "7 duplos", "cotas": 12, "restam": 11, "valor": "R$ 28,80"}, "jogos": [{"casa": "Grêmio", "fora": "Palmeiras", "quando": "Dom 06/12 · Copa do Brasil", "b": "2", "ini": "2026-12-06T16:00:00-03:00"}, {"casa": "Brentford", "fora": "Manchester City", "quando": "Sáb 05/12 · Inglês", "b": "12", "ini": "2026-12-05T17:00:00-03:00"}, {"casa": "Barcelona", "fora": "Celta de Vigo", "quando": "Sáb 05/12 · Espanhol", "b": "1", "ini": "2026-12-05T17:00:00-03:00"}, {"casa": "Genoa", "fora": "Torino", "quando": "Dom 06/12 · Italiano", "b": "1X", "ini": "2026-12-06T08:30:00-03:00"}, {"casa": "Osasuna", "fora": "Elche", "quando": "Dom 06/12 · Espanhol", "b": "1X", "ini": "2026-12-06T10:00:00-03:00"}, {"casa": "Everton", "fora": "Fulham", "quando": "Dom 06/12 · Inglês", "b": "12", "ini": "2026-12-06T11:00:00-03:00"}, {"casa": "Newcastle", "fora": "Sunderland", "quando": "Dom 06/12 · Inglês", "b": "1", "ini": "2026-12-06T11:00:00-03:00"}, {"casa": "Lazio", "fora": "Atalanta", "quando": "Dom 06/12 · Italiano", "b": "12", "ini": "2026-12-06T11:00:00-03:00"}, {"casa": "Athletic Bilbao", "fora": "Real Madrid", "quando": "Dom 06/12 · Espanhol", "b": "2", "ini": "2026-12-06T12:15:00-03:00"}, {"casa": "Tottenham", "fora": "Arsenal", "quando": "Dom 06/12 · Inglês", "b": "X2", "ini": "2026-12-06T13:30:00-03:00"}, {"casa": "Juventus", "fora": "Udinese", "quando": "Dom 06/12 · Italiano", "b": "1", "ini": "2026-12-06T14:00:00-03:00"}, {"casa": "Getafe", "fora": "Valencia", "quando": "Dom 06/12 · Espanhol", "b": "1X", "ini": "2026-12-06T14:30:00-03:00"}, {"casa": "Milan", "fora": "Parma", "quando": "Dom 06/12 · Italiano", "b": "1", "ini": "2026-12-06T16:45:00-03:00"}, {"casa": "Atlético Madrid", "fora": "Real Betis", "quando": "Dom 06/12 · Espanhol", "b": "1", "ini": "2026-12-06T17:00:00-03:00"}], "analise": ["Rodada quase toda europeia, com a final da Copa do Brasil fechando o domingo, às quatro da tarde, em Brasília.", "Os favoritos mais firmes são Barcelona, Milan e Juventus, todos jogando em casa.", "Os jogos mais abertos são Everton contra Fulham, Getafe contra Valencia e Genoa contra Torino."], "zebras": [4, 6, 12]}</script>
+<script>
+window.blHist=function(L){ var H=(L&&L.historico)||[], sec=document.getElementById("placar"); if(!sec||!H.length) return;
+  function e(t,c,x){var d=document.createElement(t); if(c)d.className=c; if(x!=null)d.textContent=x; return d;}
+  var lista=H.slice();
+  /* concurso atual em andamento entra no topo, com os acertos parciais */
+  if(L.concurso && !H.some(function(h){return h.concurso==L.concurso;}) && (L.jogos||[]).length===14){
+    var J=L.jogos, ini=J.some(function(j){return j.r||j.vivo||(j.ini&&Date.now()>=Date.parse(j.ini));});
+    if(ini) lista.unshift({concurso:L.concurso, formato:(L.bolao||{}).formato, and:true,
+      linha:J.map(function(j){ return j.r ? (j.b&&j.b.indexOf(j.r)>=0?"1":"0") : (j.vivo&&j.placar?"v":"-"); }).join("")}); }
+  var fe=H.filter(function(h){return !h.and;}), pts=fe.map(function(h){return (h.linha.match(/1/g)||[]).length;});
+  var R=document.getElementById("hRes"); R.textContent="";
+  [[fe.length,fe.length===1?"concurso":"concursos"],[pts.length?Math.max.apply(null,pts):0,"melhor marca"],[pts.filter(function(p){return p>=13;}).length,"vezes com 13 ou 14"]].forEach(function(x){
+    var d=e("div"); d.appendChild(e("b",null,String(x[0]))); d.appendChild(e("span",null,x[1])); R.appendChild(d); });
+  var O=document.getElementById("hList"); O.textContent="";
+  lista.forEach(function(h){ var p=(h.linha.match(/1/g)||[]).length, li=e("li","hc"+(h.and?" an":p>=13?" pr":""));
+    var t=e("div","h1"); t.appendChild(e("span","cn","Concurso "+h.concurso+(h.and?" · em andamento":"")));
+    var pt=e("span","pt",String(p)); pt.appendChild(e("small",null,h.and?" até agora":" pontos")); t.appendChild(pt); li.appendChild(t);
+    li.appendChild(e("p","ds",[h.formato,h.chance?"chance de 14: "+h.chance:""].filter(Boolean).join(" · ")));
+    var q=e("div","sq"); q.setAttribute("aria-label",p+" acertos em 14 jogos");
+    h.linha.split("").forEach(function(c){ q.appendChild(e("i",c==="1"?"ok":c==="0"?"er":c==="v"?"vv":"")); }); li.appendChild(q);
+    if(!h.and && p>=13) li.appendChild(e("span","tg","Premiado com "+p+" pontos"));
+    O.appendChild(li); });
+  sec.hidden=false; };
+</script>
+<script type="application/json" id="dados">{"concurso": 1287, "premio": "R$ 2,5 milhões", "especial": false, "fechamento": "2026-12-05T15:45:00-03:00", "prazos": ["Retirada na lotérica: até sábado 05/12, 12h", "Compra on-line: até sábado 05/12, 15h45"], "bolao": {"formato": "7 duplos", "cotas": 12, "restam": 11, "valor": "R$ 28,80"}, "jogos": [{"casa": "Grêmio", "fora": "Palmeiras", "quando": "Dom 06/12 · Copa do Brasil", "b": "2", "ini": "2026-12-06T16:00:00-03:00"}, {"casa": "Brentford", "fora": "Manchester City", "quando": "Sáb 05/12 · Inglês", "b": "12", "ini": "2026-12-05T17:00:00-03:00"}, {"casa": "Barcelona", "fora": "Celta de Vigo", "quando": "Sáb 05/12 · Espanhol", "b": "1", "ini": "2026-12-05T17:00:00-03:00"}, {"casa": "Genoa", "fora": "Torino", "quando": "Dom 06/12 · Italiano", "b": "1X", "ini": "2026-12-06T08:30:00-03:00"}, {"casa": "Osasuna", "fora": "Elche", "quando": "Dom 06/12 · Espanhol", "b": "1X", "ini": "2026-12-06T10:00:00-03:00"}, {"casa": "Everton", "fora": "Fulham", "quando": "Dom 06/12 · Inglês", "b": "12", "ini": "2026-12-06T11:00:00-03:00"}, {"casa": "Newcastle", "fora": "Sunderland", "quando": "Dom 06/12 · Inglês", "b": "1", "ini": "2026-12-06T11:00:00-03:00"}, {"casa": "Lazio", "fora": "Atalanta", "quando": "Dom 06/12 · Italiano", "b": "12", "ini": "2026-12-06T11:00:00-03:00"}, {"casa": "Athletic Bilbao", "fora": "Real Madrid", "quando": "Dom 06/12 · Espanhol", "b": "2", "ini": "2026-12-06T12:15:00-03:00"}, {"casa": "Tottenham", "fora": "Arsenal", "quando": "Dom 06/12 · Inglês", "b": "X2", "ini": "2026-12-06T13:30:00-03:00"}, {"casa": "Juventus", "fora": "Udinese", "quando": "Dom 06/12 · Italiano", "b": "1", "ini": "2026-12-06T14:00:00-03:00"}, {"casa": "Getafe", "fora": "Valencia", "quando": "Dom 06/12 · Espanhol", "b": "1X", "ini": "2026-12-06T14:30:00-03:00"}, {"casa": "Milan", "fora": "Parma", "quando": "Dom 06/12 · Italiano", "b": "1", "ini": "2026-12-06T16:45:00-03:00"}, {"casa": "Atlético Madrid", "fora": "Real Betis", "quando": "Dom 06/12 · Espanhol", "b": "1", "ini": "2026-12-06T17:00:00-03:00"}], "analise": ["Rodada quase toda europeia, com a final da Copa do Brasil fechando o domingo, às quatro da tarde, em Brasília.", "Os favoritos mais firmes são Barcelona, Milan e Juventus, todos jogando em casa.", "Os jogos mais abertos são Everton contra Fulham, Getafe contra Valencia e Genoa contra Torino."], "zebras": [4, 6, 12], "historico": [{"concurso": 1286, "formato": "7 duplos", "chance": "1 em 149", "linha": "11111110111111"}, {"concurso": 1285, "formato": "2 triplos + 4 duplos", "chance": "1 em 605", "linha": "10001111011100"}]}</script>
 <script>
 /* ====== EDITAR AQUI ====== */
 var CONFIG = {
@@ -1159,7 +1209,7 @@ function ligaSom(b,au,inicia,ativo){
 })();
 /* os dados vêm do dados.json; se ele demorar, usa a cópia que já veio na página */
 (function(){ var EMB=JSON.parse(document.getElementById("dados").textContent), foi=false;
-  function vai(d){ if(foi) return; foi=true; window.blVivo(d,function(x){ LOTECA=x; iniciar(); }); }
+  function vai(d){ if(foi) return; foi=true; window.blVivo(d,function(x){ LOTECA=x; iniciar(); try{ window.blHist(LOTECA); }catch(e){} }); }
   if(window.fetch) fetch("dados.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(vai,function(){ vai(EMB); });
   setTimeout(function(){ vai(EMB); }, window.fetch?2500:0);
 })();

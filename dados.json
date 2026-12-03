@@ -122,5 +122,19 @@
   4,
   6,
   12
+ ],
+ "historico": [
+  {
+   "concurso": 1286,
+   "formato": "7 duplos",
+   "chance": "1 em 149",
+   "linha": "11111110111111"
+  },
+  {
+   "concurso": 1285,
+   "formato": "2 triplos + 4 duplos",
+   "chance": "1 em 605",
+   "linha": "10001111011100"
+  }
  ]
 }

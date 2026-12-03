@@ -82,49 +82,63 @@
    "fora": "São Paulo",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "1",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "1 x 1",
+   "r": "X"
   },
   {
    "casa": "Cruzeiro",
    "fora": "Internacional",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "12",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "3 x 2",
+   "r": "1"
   },
   {
    "casa": "Grêmio",
    "fora": "Mirassol",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "1X",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "1 x 0",
+   "r": "1"
   },
   {
    "casa": "Bragantino",
    "fora": "Fluminense",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "12",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "2 x 1",
+   "r": "1"
   },
   {
    "casa": "Remo",
    "fora": "Corinthians",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "X2",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "0 x 3",
+   "r": "2"
   },
   {
    "casa": "Santos",
    "fora": "Botafogo",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "12",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "4 x 0",
+   "r": "1"
   },
   {
    "casa": "Vasco",
    "fora": "Vitória",
    "quando": "Qua 02/12 · Brasileirão",
    "b": "1",
-   "ini": "2026-12-02T21:30:00-03:00"
+   "ini": "2026-12-02T21:30:00-03:00",
+   "placar": "3 x 0",
+   "r": "1"
   }
  ],
  "banner": {
@@ -144,5 +158,5 @@
   9,
   11
  ],
- "atualizado": "21h45"
+ "atualizado": "23h50"
 }

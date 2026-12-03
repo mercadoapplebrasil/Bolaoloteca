@@ -447,6 +447,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .cfs a.vv{border-color:var(--gold);color:var(--gold);animation:aov 1.6s ease-in-out infinite}
 .cfl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:13px;color:var(--mut);font-weight:600}
 .cfl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid #444;background:var(--bg3)}
+.cfs a.vv.vb{border-color:#3FB56F;color:#8BE5B0}.cfs a.vv.vn{border-color:#C0504A;color:#FF9C94}.cfl i.vv.vb{border-color:#3FB56F}.cfl i.vv.vn{border-color:#C0504A}.cfn{margin:12px 0 0;font-size:16px;font-weight:600;line-height:1.35}.conf .cfn b{color:var(--gold);font:inherit;font-weight:800;font-size:18px}
 .cfl i.ok{background:#2E7D4F;border-color:#2E7D4F}.cfl i.er{background:#4A1A18;border-color:#8A2B26}.cfl i.vv{border-color:var(--gold)}
 .cfa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .cfa button{white-space:nowrap;flex:none;background:none;border:1.5px solid #555;border-radius:99px;color:var(--tx);font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;cursor:pointer}
@@ -901,10 +902,14 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
     cf.appendChild(h);
     var s=el("div","cfs"); s.setAttribute("role","list"); s.setAttribute("aria-label","Situação dos 14 jogos");
     J.forEach(function(j,i){ var k = j.r ? (bateu(j)?"ok":"er") : ((j.vivo&&j.placar)||(j.ini&&Date.now()>=Date.parse(j.ini)&&Date.now()<Date.parse(j.ini)+135*60000) ? "vv" : ""), a=el("a",k,String(i+1)); a.href="#j"+(i+1); a.setAttribute("role","listitem");
+      var pb = k==="vv" ? bateu(j) : null;
       if(j.r) a.appendChild(el("small",null,k==="ok"?"✓":"✗"));
-      a.setAttribute("aria-label","Jogo "+(i+1)+": "+(k==="ok"?"acertamos":k==="er"?"erramos":k==="vv"?"ao vivo":"a jogar")); s.appendChild(a); });
+      else if(pb!==null){ a.className="vv "+(pb?"vb":"vn"); a.appendChild(el("small",null,pb?"✓":"✗")); }
+      a.setAttribute("aria-label","Jogo "+(i+1)+": "+(k==="ok"?"acertamos":k==="er"?"erramos":k==="vv"?"ao vivo"+(pb===null?"":pb?", palpite batendo":", palpite não está batendo"):"a jogar")); s.appendChild(a); });
+    var lv=J.filter(function(j){return !j.r&&j.vivo&&j.placar&&j.b;}), lb=lv.filter(function(j){return bateu(j);}).length;
+    if(lv.length){ var ag=el("p","cfn"); ag.appendChild(el("b",null,"Agora: "+lb+" de "+lv.length)); ag.appendChild(document.createTextNode(" jogos ao vivo batendo. Se acabasse assim: "+(ac+lb)+" pontos.")); cf.appendChild(ag); }
     cf.appendChild(s);
-    var lg2=el("p","cfl"); [["ok","Acertamos"],["er","Erramos"],["vv","Ao vivo"],["","A jogar"]].forEach(function(x){ var sp=el("span"); sp.appendChild(el("i",x[0])); sp.appendChild(document.createTextNode(x[1])); lg2.appendChild(sp); });
+    var lg2=el("p","cfl"); [["ok","Acertamos"],["er","Erramos"],["vv vb","Ao vivo, batendo"],["vv vn","Ao vivo, não bate"],["","A jogar"]].forEach(function(x){ var sp=el("span"); sp.appendChild(el("i",x[0])); sp.appendChild(document.createTextNode(x[1])); lg2.appendChild(sp); });
     cf.appendChild(lg2);
     if(!fim){ var a2=el("div","cfa"); a2.appendChild(el("span",null, LOTECA.aoVivo ? "Placar ao vivo · "+LOTECA.atualizado : LOTECA.atualizado ? "Placar atualizado às "+LOTECA.atualizado : (falt+" jogos por terminar")));
       var bt=el("button",null,"↻ Atualizar"); bt.type="button"; bt.addEventListener("click",function(){ location.reload(); }); a2.appendChild(bt); cf.appendChild(a2);

@@ -1,140 +1,140 @@
 {
- "concurso": 1287,
- "premio": "R$ 600 mil",
- "especial": false,
- "fechamento": "2026-12-05T16:00:00-03:00",
- "prazos": [
-  "Retirada na lotérica: até sábado 05/12, 12h",
-  "Compra on-line: até sábado 05/12, 16h"
- ],
- "bolao": {
-  "formato": "7 duplos",
-  "cotas": 12,
-  "restam": 11,
-  "valor": "R$ 28,80"
- },
- "jogos": [
-  {
-   "casa": "Grêmio",
-   "fora": "Palmeiras",
-   "quando": "Dom 06/12 · Copa do Brasil",
-   "b": "X2",
-   "ini": "2026-12-06T16:00:00-03:00"
+  "concurso": 1287,
+  "premio": "R$ 600 mil",
+  "especial": false,
+  "fechamento": "2026-12-05T16:00:00-03:00",
+  "prazos": [
+    "Retirada na lotérica: até sábado 05/12, 12h",
+    "Compra on-line: até sábado 05/12, 16h"
+  ],
+  "bolao": {
+    "formato": "7 duplos",
+    "cotas": 12,
+    "restam": 8,
+    "valor": "R$ 28,80"
   },
-  {
-   "casa": "Brentford",
-   "fora": "Manchester City",
-   "quando": "Sáb 05/12 · Inglês",
-   "b": "12",
-   "ini": "2026-12-05T17:00:00-03:00"
-  },
-  {
-   "casa": "Barcelona",
-   "fora": "Celta de Vigo",
-   "quando": "Sáb 05/12 · Espanhol",
-   "b": "1",
-   "ini": "2026-12-05T17:00:00-03:00"
-  },
-  {
-   "casa": "Genoa",
-   "fora": "Torino",
-   "quando": "Dom 06/12 · Italiano",
-   "b": "1X",
-   "ini": "2026-12-06T08:30:00-03:00"
-  },
-  {
-   "casa": "Osasuna",
-   "fora": "Elche",
-   "quando": "Dom 06/12 · Espanhol",
-   "b": "1X",
-   "ini": "2026-12-06T10:00:00-03:00"
-  },
-  {
-   "casa": "Everton",
-   "fora": "Fulham",
-   "quando": "Dom 06/12 · Inglês",
-   "b": "12",
-   "ini": "2026-12-06T11:00:00-03:00"
-  },
-  {
-   "casa": "Newcastle",
-   "fora": "Sunderland",
-   "quando": "Dom 06/12 · Inglês",
-   "b": "1",
-   "ini": "2026-12-06T11:00:00-03:00"
-  },
-  {
-   "casa": "Lazio",
-   "fora": "Atalanta",
-   "quando": "Dom 06/12 · Italiano",
-   "b": "12",
-   "ini": "2026-12-06T11:00:00-03:00"
-  },
-  {
-   "casa": "Athletic Bilbao",
-   "fora": "Real Madrid",
-   "quando": "Dom 06/12 · Espanhol",
-   "b": "2",
-   "ini": "2026-12-06T12:15:00-03:00"
-  },
-  {
-   "casa": "Tottenham",
-   "fora": "Arsenal",
-   "quando": "Dom 06/12 · Inglês",
-   "b": "2",
-   "ini": "2026-12-06T13:30:00-03:00"
-  },
-  {
-   "casa": "Juventus",
-   "fora": "Udinese",
-   "quando": "Dom 06/12 · Italiano",
-   "b": "1",
-   "ini": "2026-12-06T14:00:00-03:00"
-  },
-  {
-   "casa": "Getafe",
-   "fora": "Valencia",
-   "quando": "Dom 06/12 · Espanhol",
-   "b": "1X",
-   "ini": "2026-12-06T14:30:00-03:00"
-  },
-  {
-   "casa": "Milan",
-   "fora": "Parma",
-   "quando": "Dom 06/12 · Italiano",
-   "b": "1",
-   "ini": "2026-12-06T16:45:00-03:00"
-  },
-  {
-   "casa": "Atlético Madrid",
-   "fora": "Real Betis",
-   "quando": "Dom 06/12 · Espanhol",
-   "b": "1",
-   "ini": "2026-12-06T17:00:00-03:00"
-  }
- ],
- "analise": [
-  "Rodada quase toda europeia, com a final da Copa do Brasil fechando o domingo, às quatro da tarde, em Brasília.",
-  "Os favoritos mais firmes são Barcelona, Milan e Juventus, todos jogando em casa.",
-  "Os jogos mais abertos são Everton contra Fulham, Getafe contra Valencia e Genoa contra Torino."
- ],
- "zebras": [
-  4,
-  6,
-  12
- ],
- "historico": [
-  {
-   "concurso": 1286,
-   "formato": "7 duplos",
-   "chance": "1 em 149",
-   "linha": "11111110111111"
-  },
-  {
-   "concurso": 1285,
-   "formato": "2 triplos + 4 duplos",
-   "chance": "1 em 605",
-   "linha": "10001111011100"
-  }
- ]
+  "jogos": [
+    {
+      "casa": "Grêmio",
+      "fora": "Palmeiras",
+      "quando": "Dom 06/12 · Copa do Brasil",
+      "b": "X2",
+      "ini": "2026-12-06T16:00:00-03:00"
+    },
+    {
+      "casa": "Brentford",
+      "fora": "Manchester City",
+      "quando": "Sáb 05/12 · Inglês",
+      "b": "12",
+      "ini": "2026-12-05T17:00:00-03:00"
+    },
+    {
+      "casa": "Barcelona",
+      "fora": "Celta de Vigo",
+      "quando": "Sáb 05/12 · Espanhol",
+      "b": "1",
+      "ini": "2026-12-05T17:00:00-03:00"
+    },
+    {
+      "casa": "Genoa",
+      "fora": "Torino",
+      "quando": "Dom 06/12 · Italiano",
+      "b": "1X",
+      "ini": "2026-12-06T08:30:00-03:00"
+    },
+    {
+      "casa": "Osasuna",
+      "fora": "Elche",
+      "quando": "Dom 06/12 · Espanhol",
+      "b": "1X",
+      "ini": "2026-12-06T10:00:00-03:00"
+    },
+    {
+      "casa": "Everton",
+      "fora": "Fulham",
+      "quando": "Dom 06/12 · Inglês",
+      "b": "12",
+      "ini": "2026-12-06T11:00:00-03:00"
+    },
+    {
+      "casa": "Newcastle",
+      "fora": "Sunderland",
+      "quando": "Dom 06/12 · Inglês",
+      "b": "1",
+      "ini": "2026-12-06T11:00:00-03:00"
+    },
+    {
+      "casa": "Lazio",
+      "fora": "Atalanta",
+      "quando": "Dom 06/12 · Italiano",
+      "b": "12",
+      "ini": "2026-12-06T11:00:00-03:00"
+    },
+    {
+      "casa": "Athletic Bilbao",
+      "fora": "Real Madrid",
+      "quando": "Dom 06/12 · Espanhol",
+      "b": "2",
+      "ini": "2026-12-06T12:15:00-03:00"
+    },
+    {
+      "casa": "Tottenham",
+      "fora": "Arsenal",
+      "quando": "Dom 06/12 · Inglês",
+      "b": "2",
+      "ini": "2026-12-06T13:30:00-03:00"
+    },
+    {
+      "casa": "Juventus",
+      "fora": "Udinese",
+      "quando": "Dom 06/12 · Italiano",
+      "b": "1",
+      "ini": "2026-12-06T14:00:00-03:00"
+    },
+    {
+      "casa": "Getafe",
+      "fora": "Valencia",
+      "quando": "Dom 06/12 · Espanhol",
+      "b": "1X",
+      "ini": "2026-12-06T14:30:00-03:00"
+    },
+    {
+      "casa": "Milan",
+      "fora": "Parma",
+      "quando": "Dom 06/12 · Italiano",
+      "b": "1",
+      "ini": "2026-12-06T16:45:00-03:00"
+    },
+    {
+      "casa": "Atlético Madrid",
+      "fora": "Real Betis",
+      "quando": "Dom 06/12 · Espanhol",
+      "b": "1",
+      "ini": "2026-12-06T17:00:00-03:00"
+    }
+  ],
+  "analise": [
+    "Rodada quase toda europeia, com a final da Copa do Brasil fechando o domingo, às quatro da tarde, em Brasília.",
+    "Os favoritos mais firmes são Barcelona, Milan e Juventus, todos jogando em casa.",
+    "Os jogos mais abertos são Everton contra Fulham, Getafe contra Valencia e Genoa contra Torino."
+  ],
+  "zebras": [
+    4,
+    6,
+    12
+  ],
+  "historico": [
+    {
+      "concurso": 1286,
+      "formato": "7 duplos",
+      "chance": "1 em 149",
+      "linha": "11111110111111"
+    },
+    {
+      "concurso": 1285,
+      "formato": "2 triplos + 4 duplos",
+      "chance": "1 em 605",
+      "linha": "10001111011100"
+    }
+  ]
 }

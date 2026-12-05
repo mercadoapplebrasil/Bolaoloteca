@@ -1330,7 +1330,7 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   function pinta(on){ sec.hidden=false; btn.hidden=false; btn.disabled=!!on; btn.textContent=on?"Avisos ativados ✓":"Ativar avisos"; }
   function falha(m){ err.hidden=false; err.textContent=m; }
   function chave(){ var b=atob(CHAVE.replace(/-/g,"+").replace(/_/g,"/")), o=new Uint8Array(b.length); for(var i=0;i<b.length;i++) o[i]=b.charCodeAt(i); return o; }
-  function manda(sub){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",endpoint:sub.endpoint})}).catch(function(){}); }
+  function manda(sub){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",site:"loteca",endpoint:sub.endpoint})}).catch(function(){}); }
   if(Notification.permission==="denied"){ sec.hidden=false; falha("Os avisos estão bloqueados neste aparelho. Libere nos Ajustes para ativar."); return; }
   pinta(false);
   var REG=navigator.serviceWorker.register("/sw.js");

@@ -32,3 +32,11 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - Prêmio só com 13 ou 14; não destacar o número 13.
 - Painel de acertos nunca mostra valor de prêmio.
 - Compra on-line da Loteca até sábado 16h.
+
+## Roadmap (marcar o que for feito)
+- [x] 05/12 Botão "Me avise do próximo bolão" no bolão encerrado.
+- [x] 05/12 Botão "Compartilhar o placar" no resumo dos 14 jogos.
+- [x] 05/12 Placar fixo por bloco de jogos com lembrete agendado (sáb 19h05; dom 13h15, 16h40 e 19h10).
+- [ ] Próximo concurso: valor da cota igual ao da Caixa (centavos do arredondamento).
+- [ ] Medição de acessos (precisa do Vila criar/aprovar a conta) — base para retomar palpite da galera e ranking.
+- [ ] Uma fonte só para os dados (hoje: dados.json + JSON embutido no index.html). Fazer fora de dia de jogo.

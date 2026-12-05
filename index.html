@@ -449,7 +449,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .cfl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid #444;background:var(--bg3)}
 .cfs a.vv.vb{border-color:#3FB56F;color:#8BE5B0}.cfs a.vv.vn{border-color:#C0504A;color:#FF9C94}.cfl i.vv.vb{border-color:#3FB56F}.cfl i.vv.vn{border-color:#C0504A}.cfn{margin:12px 0 0;font-size:16px;font-weight:600;line-height:1.35}.conf .cfn b{color:var(--gold);font:inherit;font-weight:800;font-size:18px}
 .cfl i.ok{background:#2E7D4F;border-color:#2E7D4F}.cfl i.er{background:#4A1A18;border-color:#8A2B26}.cfl i.vv{border-color:var(--gold)}
-.cfa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.cfc{display:block;width:100%;margin-top:12px;min-height:48px;background:#1FA855;border:0;border-radius:12px;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer} .cfa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .cfa button{white-space:nowrap;flex:none;background:none;border:1.5px solid #555;border-radius:99px;color:var(--tx);font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.aov::before,.cfs a.vv{animation:none}}
 
@@ -828,7 +828,7 @@ function tique(){ if(!FECHA||!TEM||RES){cdEl.hidden=true;return;} var ms=FECHA-D
     var vend=b.cotas-b.restam; if(!ESG && vend>0){ var br=el("div","barra2"), f=el("i"); br.setAttribute("aria-hidden","true"); f.style.width=Math.max(6,Math.round(vend/b.cotas*100))+"%"; br.appendChild(f); bx.appendChild(br); } }
   if(LOTECA.prazos && !ENC){ bx.appendChild(el("p","pz2", LOTECA.prazos.map(function(t){ return t.replace("Retirada na lotérica: ","Balcão ").replace("Compra on-line: ","On-line ").replace(/(segunda|terça|quarta|quinta|sexta|sábado|domingo)(-feira)? /,""); }).join(" · "))); }
   var acts=el("div","acts");
-  if(ENC){ bx.appendChild(el("p","fim", RES ? "Bolão encerrado. Veja abaixo a conferência dos 14 jogos." : "Bolão encerrado. A conferência sai aqui depois dos jogos.")); }
+  if(ENC){ bx.appendChild(el("p","fim", RES ? "Bolão encerrado. Veja abaixo a conferência dos 14 jogos." : "Bolão encerrado. Acompanhe os placares na lista dos 14 jogos.")); var w0=el("a","btn w2","Me avise do próximo bolão"); w0.href=wa("Olá! Quero ser avisado do próximo bolão da Loteca."); w0.rel="noopener"; acts.appendChild(w0); }
   else if(ESG){ var w1=el("a","btn w2","Me avise do próximo bolão"); w1.href=wa("Olá! O bolão da Loteca "+LOTECA.concurso+" esgotou. Me avisa do próximo?"); w1.rel="noopener"; acts.appendChild(w1); }
   else {
     var w=el("a","btn w2","Reservar pelo WhatsApp"); w.href=wa("Olá! Quero reservar uma cota do bolão da Loteca "+LOTECA.concurso+" ("+b.formato+"), cota de "+b.valor+"."); w.rel="noopener";
@@ -836,7 +836,7 @@ function tique(){ if(!FECHA||!TEM||RES){cdEl.hidden=true;return;} var ms=FECHA-D
     acts.appendChild(w); acts.appendChild(o); }
   var s=el("button","btn s2"); s.type="button"; s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   s.appendChild(document.createTextNode("Compartilhar"));
-  s.addEventListener("click",function(){ compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+(LOTECA.premio?" · prêmio estimado "+LOTECA.premio:"")+" · "+b.formato+" · "+b.cotas+" cotas de "+b.valor+".", url:CONFIG.site+"/"}); });
+  s.addEventListener("click",function(){ if(ENC){ compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+": acompanhe os placares e os acertos do nosso bolão.", url:CONFIG.site+"/"}); return; } compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+(LOTECA.premio?" · prêmio estimado "+LOTECA.premio:"")+" · "+b.formato+" · "+b.cotas+" cotas de "+b.valor+".", url:CONFIG.site+"/"}); });
   acts.appendChild(s); bx.appendChild(acts);
 })();
 
@@ -967,6 +967,9 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
       if(!TESTE && window.fetch && !window.__blPoll){ window.__blPoll=setInterval(function(){ if(document.hidden) return;
         fetch("dados.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(!d) return;
           window.blVivo(d,function(x){ if(JSON.stringify(x.jogos)!==JSON.stringify(LOTECA.jogos) && !(window.speechSynthesis&&speechSynthesis.speaking)) location.reload(); }); }).catch(function(){}); },60000); } }
+    if(com.length){ var cp=el("button","cfc","Compartilhar o placar"); cp.type="button"; cp.addEventListener("click",function(){
+        compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+": "+(fim ? "nosso bolão fez "+ac+" pontos nos 14 jogos." : ac+" de "+com.length+" acertos até agora. Acompanhe os placares:"), url:CONFIG.site+"/"}); });
+      cf.appendChild(cp); }
     cf.classList.toggle("prem", fim && ac>=13); }
   (function sobe(){ var g=document.getElementById("grade"), h=document.querySelector(".hero"); if(!g||!h||TESTE) return;
     if((FECHA&&Date.now()>=FECHA.getTime())||J.some(function(j){ return j.r||j.vivo||(j.ini&&Date.now()>=Date.parse(j.ini)); })){ if(g.nextElementSibling!==h) h.parentNode.insertBefore(g,h); g.classList.add("topo"); }

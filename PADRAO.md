@@ -53,4 +53,4 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 
 ## Básico de UX que todo jogo ao vivo tem de mostrar
 - Placar, selo AO VIVO, MINUTO do jogo, tempo (1º/2º/intervalo), campeonato e horário de início. Jogo a jogar: dia, hora e "começa em". Jogo encerrado: placar final e se acertamos.
-- Modo claro e escuro: segue o aparelho, e o botão sol/lua no topo troca e guarda a escolha. Bolão Loteca: escuro é o original, claro em fonte/tema_loteca_extra.css. Toda tela nova tem de ser conferida nos dois modos.
+- Modo claro e escuro: segue o aparelho, e o botão sol/lua no topo troca e guarda a escolha. Bolão Loteca: escuro é o original, claro em fonte/tema_loteca_extra.css. Lotérica da Avenida: claro é o original; o escuro é gerado por fonte/tema_avenida.py (rodar de novo sempre que mudar o CSS de lá). Toda tela nova tem de ser conferida nos dois modos.

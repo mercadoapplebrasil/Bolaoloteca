@@ -1,0 +1,3 @@
+html[data-tema="escuro"] .vi .vp{color:color-mix(in srgb,var(--c) 45%,#fff)}
+html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
+@media(max-width:430px){.topo .marca small{display:none}}

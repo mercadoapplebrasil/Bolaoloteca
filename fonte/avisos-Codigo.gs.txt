@@ -41,6 +41,7 @@ function verificar() {
   var lock = LockService.getScriptLock(); if (!lock.tryLock(500)) return;
   try {
     if (new Date().getMinutes() % 3 === 0) publicados_();
+    try { inicio_(); } catch (x) { Logger.log("inicio: " + x); }
     try { gols_(); } catch (x) { Logger.log("gols: " + x); }
     try { sorteios_(); } catch (x) { Logger.log("sorteios: " + x); }
   } finally { lock.releaseLock(); }
@@ -76,6 +77,20 @@ function dados_(nome) {
     t = r.getContentText(); try { C.put(k, t, 600); } catch (x) {}
   }
   return JSON.parse(t);
+}
+
+/* ---------- bola rolando: avisa quando começa um jogo do bolão ---------- */
+function inicio_() {
+  var D = dados_("loteca"); if (!D || !D.jogos) return;
+  var ag = Date.now(), P = PropertiesService.getScriptProperties(), porHora = {};
+  D.jogos.forEach(function (j) {
+    if (j.r || !j.ini || !j.b) return; var t = Date.parse(j.ini); if (isNaN(t) || ag < t || ag > t + 10 * 60000) return;
+    (porHora[j.ini] = porHora[j.ini] || []).push(j.casa + " x " + j.fora + " · palpite " + j.b);
+  });
+  Object.keys(porHora).forEach(function (q) {
+    var key = "k_" + D.concurso + "_" + q; if (P.getProperty(key)) return; P.setProperty(key, "1");
+    avisa_("loteca", { titulo: "⚽ Bola rolando na Loteca " + D.concurso + "!", texto: porHora[q].join("\n"), url: "/#grade" });
+  });
 }
 
 /* ---------- gols dos jogos do bolão da Loteca ---------- */

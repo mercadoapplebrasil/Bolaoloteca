@@ -44,3 +44,4 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 
 - No site o cartão fica no topo e usa a palavra "notificações" (não "avisos"). Gerador: scripts/bl_notifica.py (em fonte/).
 - No modo app (Tela de Início) aparece um botão discreto de atualizar no topo, ao lado do menu, e a página recarrega sozinha quando o cliente volta ao app depois de 3 minutos fora. Gerador: fonte/bl_atualizar.py.
+- Lotérica da Avenida, resultado do sorteio: o script envia sozinho as dezenas e se acumulou, mas só quando duas fontes batem (espelho público dos resultados + notícia do g1 do concurso; a API oficial da Caixa bloqueia o script). O PRÊMIO DOS BOLÕES nunca sai no automático: conferir pela skill conferencia-premio-bolao (página oficial, rateio, aposta por aposta) e só então publicar no aviso.json do lotoavenida.

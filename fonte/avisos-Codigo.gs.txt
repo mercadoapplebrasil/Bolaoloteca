@@ -44,6 +44,7 @@ function verificar() {
     try { inicio_(); } catch (x) { Logger.log("inicio: " + x); }
     try { gols_(); } catch (x) { Logger.log("gols: " + x); }
     try { sorteios_(); } catch (x) { Logger.log("sorteios: " + x); }
+    try { resultados_(); } catch (x) { Logger.log("resultados: " + x); }
   } finally { lock.releaseLock(); }
 }
 
@@ -178,9 +179,54 @@ function sorteios_() {
   });
   Object.keys(porHora).forEach(function (q) {
     var key = "st_" + q; if (P.getProperty(key)) return; P.setProperty(key, "1");
+    var pend = JSON.parse(P.getProperty("pend") || "[]");
+    D.boloes.forEach(function (b) { if (b.quando !== q || b.lot === "loteca" || !SLUG[b.lot]) return; if (!pend.some(function (x) { return x.lot === b.lot && x.c === b.concurso; })) pend.push({ lot: b.lot, c: b.concurso, t: Date.parse(q) }); });
+    P.setProperty("pend", JSON.stringify(pend));
     var L = porHora[q];
     avisa_("avenida", { titulo: "🍀 Hora do sorteio!", texto: (L.length === 1 ? "Começa agora: " : "Começam agora: ") + L.join(", ") + ". Boa sorte a quem está nos bolões!", url: "/boloes/" });
   });
+}
+
+/* ---------- resultado dos sorteios (dezenas e se acumulou) ----------
+   Só envia quando duas fontes batem: o espelho público dos resultados e a notícia do g1 daquele concurso.
+   O prêmio dos bolões NÃO sai daqui: é conferido à parte, na página oficial da Caixa. */
+var SLUG = { mega: ["megasena", "megasena"], lotofacil: ["lotofacil", "lotofacil"], quina: ["quina", "quina"], timemania: ["timemania", "timemania"], duplasena: ["duplasena", "duplasena"], milionaria: ["maismilionaria", "mais-milionaria"], diadesorte: ["diadesorte", "dia-de-sorte"], supersete: ["supersete", "super-sete"], lotomania: ["lotomania", "lotomania"] };
+function reais_(v) {
+  if (!v) return ""; if (v >= 1e6) { var m = Math.round(v / 1e5) / 10; return "R$ " + String(m).replace(".", ",") + (m < 2 ? " milhão" : " milhões"); }
+  return "R$ " + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+function resultados_() {
+  var P = PropertiesService.getScriptProperties(), pend = JSON.parse(P.getProperty("pend") || "[]"); if (!pend.length) return;
+  var ag = Date.now(), resto = [], linhas = [], g1ok = new Date().getMinutes() % 2 === 0;
+  pend.forEach(function (x) {
+    if (ag > x.t + 6 * 3600000) return;                       /* passou de 6 horas: desiste (fica para a conferência manual) */
+    if (ag < x.t + 4 * 60000 || !g1ok) { resto.push(x); return; }
+    var sl = SLUG[x.lot], R = null;
+    try {
+      var r = UrlFetchApp.fetch("https://loteriascaixa-api.herokuapp.com/api/" + sl[0] + "/" + x.c, { muteHttpExceptions: true });
+      if (r.getResponseCode() === 200) R = JSON.parse(r.getContentText());
+    } catch (e) {}
+    if (!R || R.concurso !== x.c || !R.dezenas || !R.dezenas.length || !R.premiacoes || !R.premiacoes.length) { resto.push(x); return; }
+    var g = "";
+    try { var q = UrlFetchApp.fetch("https://g1.globo.com/loterias/" + sl[1] + ".ghtml", { muteHttpExceptions: true }); if (q.getResponseCode() === 200) g = q.getContentText(); } catch (e) {}
+    var m = g.match(new RegExp("concurso-" + x.c + "[^\"]*\\.ghtml\"[^>]*>\\s*<p[^>]*>([^<]{10,200})<"));
+    if (!m) { resto.push(x); return; }                          /* g1 ainda não publicou este concurso */
+    var acum = R.acumulou === true, g1acum = /acumul/i.test(m[1]);
+    if (acum !== g1acum) { Logger.log("resultado " + x.lot + " " + x.c + ": fontes não batem, não envia"); resto.push(x); return; }
+    var dz = R.dezenas.slice(), txt;
+    if (x.lot === "duplasena" && dz.length === 12) txt = "1º: " + dz.slice(0, 6).join(" ") + " · 2º: " + dz.slice(6).join(" ");
+    else txt = dz.join(" ");
+    if (R.trevos && R.trevos.length) txt += " · trevos " + R.trevos.join(" ");
+    if (R.timeCoracao) txt += " · " + R.timeCoracao;
+    if (R.mesSorte) txt += " · " + R.mesSorte;
+    var g1n = (R.premiacoes[0] || {}).ganhadores, prox = reais_(R.valorEstimadoProximoConcurso);
+    txt += acum ? "\nAcumulou!" + (prox ? " Próximo prêmio: " + prox + "." : "") : "\nSaiu o prêmio principal" + (g1n ? ": " + g1n + (g1n === 1 ? " aposta ganhadora." : " apostas ganhadoras.") : ".");
+    linhas.push([(LOTS[x.lot] || x.lot) + " " + x.c, txt]);
+  });
+  P.setProperty("pend", JSON.stringify(resto));
+  if (!linhas.length) return;
+  var corpo = linhas.length === 1 ? linhas[0][1] : linhas.map(function (l) { return l[0] + ": " + l[1]; }).join("\n");
+  avisa_("avenida", { titulo: linhas.length === 1 ? "🍀 Resultado " + linhas[0][0] : "🍀 Resultados dos sorteios", texto: corpo + "\nEstamos conferindo os bolões. Resultado oficial no site da Caixa.", url: "/boloes/" });
 }
 
 function enviar_(pre) {

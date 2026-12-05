@@ -748,7 +748,7 @@ window.blVivo=function(d,cb){
     (x.jogos||[]).forEach(function(j){ if(j.r||!j.ini) return; var t=Date.parse(j.ini); if(isNaN(t)||ag<t-3*60000||ag>t+5*3600000) return;
       var lg=LIG[(j.quando||"").split(" · ").pop()]; if(lg) ped[lg+"|"+j.ini.slice(0,10).replace(/-/g,"")]=1; });
     var ks=Object.keys(ped); if(!ks.length||!window.fetch){ fim(); return; }
-    var nm=function(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").trim(); };
+    var nm=function(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").replace(/\b(de|da|do|fc|cf|club|clube)\b/g," ").replace(/ +/g," ").trim(); };
     var igual=function(a,nomes){ a=nm(a); var a1=a.split(" ")[0]; return nomes.some(function(n){ n=nm(n); if(!n) return false; var c=n.replace(/ /g,""), b=a.replace(/ /g,"");
       return c===b || c.indexOf(b)>=0 || b.indexOf(c)>=0; }); };
     var falta=ks.length, ok=0;

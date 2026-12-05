@@ -1,0 +1,90 @@
+/* ===== Avisos do Bolão Loteca: guarda os inscritos e dispara as notificações ===== */
+var PRIV = "(chave privada: só no Apps Script)";
+var PUB = "BIbqZOeHNv7P6ah093Mc4qJOd7WSk34LeLr9NHfVtKasyPUOHuAhdECie8Bbvx1ivdTJ3UOUup7iLcXeKRYl1a8";
+var SITE = "https://bolaoloteca.com.br";
+var CONTATO = "mailto:lucasgvilela@gmail.com";
+var HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "updates.push.services.mozilla.com", "notify.windows.com"];
+
+function doGet() {
+  var n = Object.keys(PropertiesService.getScriptProperties().getProperties()).filter(function (k) { return k.indexOf("s_") === 0; }).length;
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: n })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    var d = JSON.parse(e.postData.contents), ep = String(d.endpoint || "");
+    var m = ep.match(/^https:\/\/([^\/]+)\//);
+    if (!m || ep.length > 900 || !HOSTS.some(function (h) { return m[1] === h || m[1].slice(-h.length - 1) === "." + h; })) throw 0;
+    var P = PropertiesService.getScriptProperties(), k = "s_" + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ep));
+    if (d.acao === "sai") P.deleteProperty(k); else P.setProperty(k, ep);
+  } catch (x) {}
+  return ContentService.createTextOutput("ok");
+}
+
+/* roda sozinho a cada 5 minutos: se o site publicou um aviso novo, envia para todos */
+function verificar() {
+  var P = PropertiesService.getScriptProperties();
+  var r = UrlFetchApp.fetch(SITE + "/aviso.json?t=" + Date.now(), { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return;
+  var a = JSON.parse(r.getContentText());
+  if (!a.id || a.id === P.getProperty("ultimo")) return;
+  P.setProperty("ultimo", String(a.id));
+  enviar_();
+}
+
+function enviar_() {
+  var P = PropertiesService.getScriptProperties(), todos = P.getProperties(), tok = {}, ok = 0;
+  Object.keys(todos).forEach(function (k) {
+    if (k.indexOf("s_") !== 0) return;
+    var ep = todos[k], aud = ep.match(/^https:\/\/[^\/]+/)[0];
+    if (!tok[aud]) tok[aud] = jwt_(aud);
+    try {
+      var c = UrlFetchApp.fetch(ep, { method: "post", muteHttpExceptions: true, headers: { TTL: "43200", Urgency: "normal", Authorization: "vapid t=" + tok[aud] + ", k=" + PUB } }).getResponseCode();
+      if (c === 404 || c === 410) P.deleteProperty(k); else if (c < 300) ok++;
+    } catch (x) {}
+  });
+  Logger.log("enviados: " + ok);
+}
+
+/* rodar UMA vez: liga o relógio de 5 minutos */
+function instalar() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger("verificar").timeBased().everyMinutes(5).create();
+  var r = UrlFetchApp.fetch(SITE + "/aviso.json?t=" + Date.now(), { muteHttpExceptions: true });
+  if (r.getResponseCode() === 200) PropertiesService.getScriptProperties().setProperty("ultimo", String(JSON.parse(r.getContentText()).id || ""));
+  Logger.log("Pronto. Avisos ligados.");
+}
+
+/* ---------- assinatura (VAPID, ES256) ---------- */
+function hex_(b) { return b.map(function (x) { return ("0" + (x & 255).toString(16)).slice(-2); }).join(""); }
+function b64u_(bytes) { return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, ""); }
+function hexBytes_(h) { var o = []; for (var i = 0; i < h.length; i += 2) { var v = parseInt(h.substr(i, 2), 16); o.push(v > 127 ? v - 256 : v); } return o; }
+function pad_(n) { return ("0".repeat(64) + n.toString(16)).slice(-64); }
+var EP = BigInt("0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff");
+var EN = BigInt("0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
+var EG = [BigInt("0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"), BigInt("0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5")];
+function mod_(a, m) { a %= m; return a < 0n ? a + m : a; }
+function inv_(a, m) { var r0 = mod_(a, m), r1 = m, s0 = 1n, s1 = 0n; while (r1) { var q = r0 / r1, t = r0 - q * r1; r0 = r1; r1 = t; t = s0 - q * s1; s0 = s1; s1 = t; } return mod_(s0, m); }
+function soma_(A, B) {
+  if (!A) return B; if (!B) return A; var l;
+  if (A[0] === B[0]) { if (A[1] !== B[1] || A[1] === 0n) return null; l = mod_((3n * A[0] * A[0] - 3n) * inv_(2n * A[1], EP), EP); }
+  else l = mod_((B[1] - A[1]) * inv_(B[0] - A[0], EP), EP);
+  var x = mod_(l * l - A[0] - B[0], EP); return [x, mod_(l * (A[0] - x) - A[1], EP)];
+}
+function mult_(k, Pt) { var R = null; while (k) { if (k & 1n) R = soma_(R, Pt); Pt = soma_(Pt, Pt); k >>= 1n; } return R; }
+function assina_(txt) {
+  var h = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, txt, Utilities.Charset.UTF_8);
+  var z = BigInt("0x" + hex_(h)), d = BigInt("0x" + PRIV), n = 0;
+  while (true) {
+    var kb = Utilities.computeHmacSha256Signature(h.concat([n++]), hexBytes_(PRIV));
+    var k = mod_(BigInt("0x" + hex_(kb)), EN); if (!k) continue;
+    var r = mod_(mult_(k, EG)[0], EN); if (!r) continue;
+    var s = mod_(inv_(k, EN) * (z + r * d), EN); if (!s) continue;
+    return b64u_(hexBytes_(pad_(r) + pad_(s)));
+  }
+}
+function jwt_(aud) {
+  var c = b64u_(Utilities.newBlob(JSON.stringify({ typ: "JWT", alg: "ES256" })).getBytes()) + "." +
+          b64u_(Utilities.newBlob(JSON.stringify({ aud: aud, exp: Math.floor(Date.now() / 1000) + 43200, sub: CONTATO })).getBytes());
+  return c + "." + assina_(c);
+}

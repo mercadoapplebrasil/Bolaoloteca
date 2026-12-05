@@ -1316,12 +1316,12 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   new MutationObserver(function(){ ordena(); }).observe(lg,{childList:true}); ordena(); setTimeout(ordena,3000);
 })();
 </script>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-/* avisos (web push pelo OneSignal). No iPhone só funciona com o site na Tela de Início. */
+/* avisos próprios (web push, sem serviço de terceiros). No iPhone só funciona com o site na Tela de Início. */
 (function(){
+  var URL_AVISOS="", CHAVE="BIbqZOeHNv7P6ah093Mc4qJOd7WSk34LeLr9NHfVtKasyPUOHuAhdECie8Bbvx1ivdTJ3UOUup7iLcXeKRYl1a8";
   var sec=document.getElementById("avisos"), btn=document.getElementById("avBtn"), pas=document.getElementById("avPassos"), txt=document.getElementById("avTxt"), err=document.getElementById("avErr");
-  if(!sec) return;
+  if(!sec||!URL_AVISOS) return;
   var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
   var pode=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
@@ -1329,21 +1329,17 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   if(!pode) return;
   function pinta(on){ sec.hidden=false; btn.hidden=false; btn.disabled=!!on; btn.textContent=on?"Avisos ativados ✓":"Ativar avisos"; }
   function falha(m){ err.hidden=false; err.textContent=m; }
+  function chave(){ var b=atob(CHAVE.replace(/-/g,"+").replace(/_/g,"/")), o=new Uint8Array(b.length); for(var i=0;i<b.length;i++) o[i]=b.charCodeAt(i); return o; }
+  function manda(sub){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",endpoint:sub.endpoint})}).catch(function(){}); }
   if(Notification.permission==="denied"){ sec.hidden=false; falha("Os avisos estão bloqueados neste aparelho. Libere nos Ajustes para ativar."); return; }
   pinta(false);
-  window.OneSignalDeferred=window.OneSignalDeferred||[];
-  OneSignalDeferred.push(function(OneSignal){
-    Promise.resolve(OneSignal.init({appId:"50be7771-8504-4e72-a007-7f282e1ea8bd"})).then(function(){
-      function est(){ try{ return !!(OneSignal.User.PushSubscription.optedIn); }catch(e){ return false; } }
-      pinta(est());
-      try{ OneSignal.User.PushSubscription.addEventListener("change",function(){ pinta(est()); }); }catch(e){}
-      btn.addEventListener("click",function(){ err.hidden=true;
-        Promise.resolve(OneSignal.Notifications.requestPermission()).then(function(){
-          try{ if(OneSignal.Notifications.permission && !est()) OneSignal.User.PushSubscription.optIn(); }catch(e){}
-          setTimeout(function(){ pinta(est()); if(Notification.permission==="denied") falha("Você não permitiu os avisos. Dá para liberar depois nos Ajustes."); },1200);
-        }).catch(function(){ falha("Não deu para ativar agora. Tente de novo em instantes."); });
-      });
-    }).catch(function(){ falha("Não deu para carregar os avisos agora."); });
+  var REG=navigator.serviceWorker.register("/sw.js");
+  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s){ pinta(true); manda(s); } }).catch(function(){});
+  btn.addEventListener("click",function(){ err.hidden=true; btn.disabled=true; btn.textContent="Ativando…";
+    Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=="granted") throw "neg";
+      return REG.then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave()}); });
+    }).then(function(s){ return manda(s); }).then(function(){ pinta(true); })
+    .catch(function(e){ pinta(false); falha(e==="neg"?"Você não permitiu os avisos. Dá para liberar depois nos Ajustes.":"Não deu para ativar agora. Tente de novo em instantes."); });
   });
 })();
 </script>

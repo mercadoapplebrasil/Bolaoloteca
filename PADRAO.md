@@ -7,6 +7,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - `concurso`, `premio`, `fechamento` (sábado 16h), `prazos`, `bolao` (formato, cotas, restam, valor).
 - 14 jogos com `casa`, `fora`, `quando`, `ini` (horário de Brasília) e `b` (palpite do bolão).
 - `analise` e `zebras` da turma da Dona Zebra.
+- OBRIGATÓRIO antes dos jogos: conferir se os 14 confrontos casam com os nomes da fonte do placar ao vivo (ESPN), um por um. Nome que não casa fica sem placar no site e sem notificação (aconteceu com "Celta de Vigo" em 05/12).
 
 ## 2. Até o fechamento
 - "Confere": ler a página da lotérica na Caixa e acertar `restam`.

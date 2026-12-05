@@ -47,3 +47,6 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - No modo app (Tela de Início) aparece um botão discreto de atualizar no topo, ao lado do menu, e a página recarrega sozinha quando o cliente volta ao app depois de 3 minutos fora. Gerador: fonte/bl_atualizar.py.
 - Lotérica da Avenida, resultado do sorteio: o script envia sozinho as dezenas e se acumulou, mas só quando duas fontes batem (espelho público dos resultados + notícia do g1 do concurso; a API oficial da Caixa bloqueia o script). O PRÊMIO DOS BOLÕES nunca sai no automático: conferir pela skill conferencia-premio-bolao (página oficial, rateio, aposta por aposta) e só então publicar no aviso.json do lotoavenida.
 - Fonte do placar no script: site.web.api.espn.com (o endereço site.api.espn.com, que o site usa no navegador, devolve 403 para o Apps Script). Toda fonte nova tem de ser testada DE DENTRO do script antes de dizer que está funcionando.
+
+## Lista de sonhos (sem data; só quando o Vila mandar)
+- App na App Store (Bolão Loteca e Lotérica da Avenida). Avaliado em 05/12/2026: conta de desenvolvedor US$ 99/ano, Mac com Xcode e revisão rígida da Apple para loteria; caminho mais realista é um app só de acompanhamento (placar, resultados, notificações), sem venda. Vale reavaliar quando os inscritos crescerem.

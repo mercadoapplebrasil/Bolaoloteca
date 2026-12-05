@@ -103,7 +103,7 @@ h2 i{color:var(--red);font-style:normal}
 
 .jogos{list-style:none;margin:0;padding:0}
 .jg{display:grid;grid-template-columns:38px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.jg:last-child{border-bottom:0}
+.jg:last-child{border-bottom:0} #listaGrade{display:flex;flex-direction:column} #listaGrade>li.ult{border-bottom:0} #listaGrade>li.nult{border-bottom:1px solid var(--line)}
 .jn{grid-row:span 2;font-family:Oswald,sans-serif;font-weight:700;font-size:22px;color:#121212;background:var(--rosa);border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center}
 .jt{font-weight:700;font-size:19px;line-height:1.25}
 .jt .x{color:var(--red);font-weight:600;padding:0 6px}
@@ -969,7 +969,7 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
           window.blVivo(d,function(x){ if(JSON.stringify(x.jogos)!==JSON.stringify(LOTECA.jogos) && !(window.speechSynthesis&&speechSynthesis.speaking)) location.reload(); }); }).catch(function(){}); },60000); } }
     cf.classList.toggle("prem", fim && ac>=13); }
   (function sobe(){ var g=document.getElementById("grade"), h=document.querySelector(".hero"); if(!g||!h||TESTE) return;
-    if(J.some(function(j){ return j.r||j.vivo||(j.ini&&Date.now()>=Date.parse(j.ini)); })){ if(g.nextElementSibling!==h) h.parentNode.insertBefore(g,h); g.classList.add("topo"); }
+    if((FECHA&&Date.now()>=FECHA.getTime())||J.some(function(j){ return j.r||j.vivo||(j.ini&&Date.now()>=Date.parse(j.ini)); })){ if(g.nextElementSibling!==h) h.parentNode.insertBefore(g,h); g.classList.add("topo"); }
     else setTimeout(sobe,30000); })();
   document.getElementById("gradeSub").textContent="Em vermelho, o palpite do nosso bolão. 1 = casa · X = empate · 2 = visitante. Vale o placar do tempo normal, sem prorrogação nem pênaltis.";
 })();
@@ -1277,6 +1277,17 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   addEventListener("scroll",ver,{passive:true}); addEventListener("resize",ver); setTimeout(ver,1200);
   b.addEventListener("click",function(e){ var g=document.getElementById("grade"); if(!g) return; e.preventDefault();
     g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); b.classList.add("some"); });
+})();
+</script>
+<script>
+/* grade em ordem de horário: jogos de sábado primeiro (o número oficial do jogo continua o mesmo) */
+(function(){ var lg=document.getElementById("listaGrade"); if(!lg) return; var ocup=false;
+  function ordena(){ if(ocup) return; ocup=true; try{
+    var J=(window.LOTECA&&LOTECA.jogos)||[], li=lg.children; if(li.length!==J.length||!J.length) return;
+    var idx=J.map(function(j,i){return i;}).sort(function(a,b){ var x=Date.parse(J[a].ini)||0, y=Date.parse(J[b].ini)||0; return (x-y)||(a-b); });
+    idx.forEach(function(i,p){ var e=li[i]; e.style.order=p; e.classList.toggle("ult",p===idx.length-1); e.classList.toggle("nult",p!==idx.length-1); });
+  } finally { ocup=false; } }
+  new MutationObserver(function(){ ordena(); }).observe(lg,{childList:true}); ordena(); setTimeout(ordena,3000);
 })();
 </script>
 </body>

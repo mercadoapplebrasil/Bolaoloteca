@@ -167,7 +167,7 @@ function resumo_(D, P, dia) {
   var p = dia.split("-"), nome = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
   var total = D.jogos.length, erros = feitos - ok, t;
   if (feitos >= total) t = "Fim dos " + total + " jogos: nosso bolão fez " + ok + " pontos." + (ok >= 13 ? " Agora é aguardar o resultado oficial da Caixa." : "");
-  else t = "Resumo de " + nome + ": " + hojeOk + " de " + hoje + (hojeOk === 1 ? " acerto" : " acertos") + ". No concurso: " + ok + " de " + feitos + (total - feitos === 1 ? ". Falta 1 jogo." : ". Faltam " + (total - feitos) + " jogos.") +
+  else t = "Resumo de " + nome + ": acertamos " + hojeOk + " de " + hoje + ". No concurso: " + ok + " de " + feitos + (total - feitos === 1 ? ". Falta 1 jogo." : ". Faltam " + (total - feitos) + " jogos.") +
     (erros === 0 ? " Seguimos na briga pelos 14." : erros === 1 ? " Ainda dá para fazer 13 pontos." : "");
   return ["📋 Resumo de " + nome + " · Loteca " + D.concurso, t];
 }

@@ -110,8 +110,8 @@ function gols_() {
   var ks = Object.keys(ped); if (!ks.length) return;
   var P = PropertiesService.getScriptProperties(), msgs = [], times = [], fins = [], dias = {};
   ks.forEach(function (k) {
-    var p = k.split("|"), r = UrlFetchApp.fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + p[0] + "/scoreboard?dates=" + p[1] + "&limit=100&_=" + ag, { muteHttpExceptions: true });
-    if (r.getResponseCode() !== 200) return;
+    var p = k.split("|"), r = UrlFetchApp.fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/" + p[0] + "/scoreboard?dates=" + p[1] + "&limit=100&_=" + ag, { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) { Logger.log("placar: fonte respondeu " + r.getResponseCode()); return; }
     (JSON.parse(r.getContentText()).events || []).forEach(function (ev) {
       var c = (ev.competitions || [])[0]; if (!c) return; var H, A;
       (c.competitors || []).forEach(function (t) { if (t.homeAway === "home") H = t; else A = t; }); if (!H || !A) return;

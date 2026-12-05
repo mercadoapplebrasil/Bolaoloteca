@@ -107,30 +107,63 @@ function gols_() {
     ped[lg + "|" + j.ini.slice(0, 10).replace(/-/g, "")] = 1; vivos.push([j, i]);
   });
   var ks = Object.keys(ped); if (!ks.length) return;
-  var P = PropertiesService.getScriptProperties(), msgs = [], times = [];
+  var P = PropertiesService.getScriptProperties(), msgs = [], times = [], fins = [], dias = {};
   ks.forEach(function (k) {
     var p = k.split("|"), r = UrlFetchApp.fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + p[0] + "/scoreboard?dates=" + p[1] + "&limit=100&_=" + ag, { muteHttpExceptions: true });
     if (r.getResponseCode() !== 200) return;
     (JSON.parse(r.getContentText()).events || []).forEach(function (ev) {
       var c = (ev.competitions || [])[0]; if (!c) return; var H, A;
       (c.competitors || []).forEach(function (t) { if (t.homeAway === "home") H = t; else A = t; }); if (!H || !A) return;
-      var ty = ((ev.status || c.status || {}).type) || {}; if (ty.state !== "in" && ty.state !== "post") return;
+      var ty = ((ev.status || c.status || {}).type) || {}, fim = ty.state === "post" && ty.completed === true; if (ty.state !== "in" && !fim) return;
       var nh = [H.team.displayName, H.team.shortDisplayName, H.team.name, H.team.location], na = [A.team.displayName, A.team.shortDisplayName, A.team.name, A.team.location];
       vivos.forEach(function (v) {
         var j = v[0]; if (!igual_(j.casa, nh) || !igual_(j.fora, na) || Math.abs(Date.parse(ev.date) - Date.parse(j.ini)) > 36 * 3600000) return;
         var g1 = parseInt(H.score, 10), g2 = parseInt(A.score, 10); if (isNaN(g1) || isNaN(g2)) return;
-        var key = "g_" + D.concurso + "_" + (v[1] + 1), ant = P.getProperty(key), cur = g1 + "-" + g2;
-        if (ant === cur) return; P.setProperty(key, cur);
-        if (ant === null) { if (cur === "0-0") return; ant = (ag - Date.parse(j.ini) < 8 * 60000) ? "0-0" : cur; if (ant === cur) return; }   /* pegou o jogo andando: só anota */
-        var a = ant.split("-"), res = g1 > g2 ? "1" : g1 < g2 ? "2" : "X", bate = j.b.indexOf(res) >= 0;
-        var quem = g1 > +a[0] ? j.casa : g2 > +a[1] ? j.fora : null;
-        times.push(quem);
-        msgs.push((quem ? "" : "Gol anulado: ") + j.casa + " " + g1 + " x " + g2 + " " + j.fora + " · palpite " + j.b + (bate ? " ✅" : " ❌"));
+        var n = v[1] + 1, key = "g_" + D.concurso + "_" + n, ant = P.getProperty(key), cur = g1 + "-" + g2;
+        var res = g1 > g2 ? "1" : g1 < g2 ? "2" : "X", bate = j.b.indexOf(res) >= 0, placar = j.casa + " " + g1 + " x " + g2 + " " + j.fora;
+        if (ant !== cur) {
+          P.setProperty(key, cur);
+          if (ant === null) ant = (cur === "0-0" || ag - Date.parse(j.ini) < 8 * 60000) ? "0-0" : cur;   /* pegou o jogo andando: só anota */
+          if (ant !== cur) {
+            var a = ant.split("-"), quem = g1 > +a[0] ? j.casa : g2 > +a[1] ? j.fora : null;
+            times.push(quem); msgs.push((quem ? "" : "Gol anulado: ") + placar + " · palpite " + j.b + (bate ? " ✅" : " ❌"));
+          }
+        }
+        if (fim && !P.getProperty("f_" + D.concurso + "_" + n)) {
+          P.setProperty("f_" + D.concurso + "_" + n, res + "|" + g1 + " x " + g2);
+          fins.push("Fim: " + placar + " · palpite " + j.b + (bate ? " ✅ acertamos" : " ❌ erramos")); dias[j.ini.slice(0, 10)] = 1;
+        }
       });
     });
   });
-  if (!msgs.length) return;
-  avisa_("loteca", { titulo: msgs.length === 1 ? (times[0] ? "⚽ Gol do " + times[0] + "!" : "🚫 Gol anulado") : "⚽ Gols na Loteca " + D.concurso, texto: msgs.join("\n"), url: "/#grade" });
+  var resumo = []; Object.keys(dias).forEach(function (d) { var t = resumo_(D, P, d); if (t) resumo.push(t); });
+  var linhas = msgs.concat(fins).concat(resumo.map(function (x) { return x[1]; })); if (!linhas.length) return;
+  var titulo = resumo.length ? resumo[0][0]
+    : fins.length && !msgs.length ? (fins.length === 1 ? "🏁 Fim de jogo" : "🏁 Fim dos jogos")
+    : !fins.length && msgs.length === 1 ? (times[0] ? "⚽ Gol do " + times[0] + "!" : "🚫 Gol anulado")
+    : "⚽ Loteca " + D.concurso;
+  avisa_("loteca", { titulo: titulo, texto: linhas.join("\n"), url: "/#grade" });
+}
+
+/* resumo do dia: sai junto com o fim do último jogo do dia */
+function resumo_(D, P, dia) {
+  var key = "r_" + D.concurso + "_" + dia; if (P.getProperty(key)) return null;
+  function res(j, i) { return j.r || (P.getProperty("f_" + D.concurso + "_" + (i + 1)) || "").split("|")[0]; }
+  var hoje = 0, hojeOk = 0, feitos = 0, ok = 0, falta = false;
+  D.jogos.forEach(function (j, i) {
+    var r = res(j, i), doDia = (j.ini || "").slice(0, 10) === dia;
+    if (doDia && !r) falta = true;
+    if (r) { feitos++; if (j.b && j.b.indexOf(r) >= 0) ok++; }
+    if (doDia && r) { hoje++; if (j.b && j.b.indexOf(r) >= 0) hojeOk++; }
+  });
+  if (falta || !hoje) return null;
+  P.setProperty(key, "1");
+  var p = dia.split("-"), nome = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+  var total = D.jogos.length, erros = feitos - ok, t;
+  if (feitos >= total) t = "Fim dos " + total + " jogos: nosso bolão fez " + ok + " pontos." + (ok >= 13 ? " Agora é aguardar o resultado oficial da Caixa." : "");
+  else t = "Resumo de " + nome + ": " + hojeOk + " de " + hoje + (hojeOk === 1 ? " acerto" : " acertos") + ". No concurso: " + ok + " de " + feitos + (total - feitos === 1 ? ". Falta 1 jogo." : ". Faltam " + (total - feitos) + " jogos.") +
+    (erros === 0 ? " Seguimos na briga pelos 14." : erros === 1 ? " Ainda dá para fazer 13 pontos." : "");
+  return ["📋 Resumo de " + nome + " · Loteca " + D.concurso, t];
 }
 
 /* ---------- início dos sorteios dos bolões da Lotérica da Avenida ---------- */

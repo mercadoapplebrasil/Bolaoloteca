@@ -473,6 +473,15 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .hc .sq i.ok{background:#2E7D4F}.hc .sq i.er{background:#8A2B26}.hc .sq i.vv{background:none;border:1.5px solid var(--gold,#F5C842)}
 .hc .tg{display:table;width:auto;margin-top:8px;font-size:12.5px;font-weight:800;border-radius:99px;padding:2px 10px;background:#1E3A24;color:#C9F2D8}
 </style>
+<style>
+.avs{background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:16px}
+.avs h3{margin:0 0 6px;font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}
+.avs p{margin:0 0 12px;font-size:16px;line-height:1.4;color:var(--mut)}
+.avs ol{margin:0 0 4px;padding-left:22px;font-size:16px;line-height:1.5}
+.avs button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.avs button[disabled]{background:#1FA855;opacity:1;cursor:default}
+.avs .er{color:#ff8a80;margin:10px 0 0}
+</style>
 </head>
 <body>
 
@@ -572,6 +581,20 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
   <div class="conf" id="conf" hidden></div>
   <p class="sub" id="gradeSub">Em vermelho, o palpite do nosso bolão. 1 = casa · X = empate · 2 = visitante. Vale o placar do tempo normal, sem prorrogação nem pênaltis.</p>
   <div class="box"><ol class="jogos" id="listaGrade"></ol></div>
+</section>
+
+<section class="w" id="avisos" hidden>
+  <div class="avs">
+    <h3>🔔 Receba os avisos</h3>
+    <p id="avTxt">Bolão novo, última chamada e placar final direto no seu celular.</p>
+    <ol id="avPassos" hidden>
+      <li>Toque em <b>Compartilhar</b> no Safari (quadrado com a seta).</li>
+      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+      <li>Abra o <b>Bolão Loteca</b> pelo ícone novo e toque em <b>Ativar avisos</b>.</li>
+    </ol>
+    <button type="button" id="avBtn" hidden>Ativar avisos</button>
+    <p class="er" id="avErr" hidden></p>
+  </div>
 </section>
 
 <section class="w" id="placar" hidden>
@@ -1291,6 +1314,37 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
     idx.forEach(function(i,p){ var e=li[i]; e.style.order=p; e.classList.toggle("ult",p===idx.length-1); e.classList.toggle("nult",p!==idx.length-1); });
   } finally { ocup=false; } }
   new MutationObserver(function(){ ordena(); }).observe(lg,{childList:true}); ordena(); setTimeout(ordena,3000);
+})();
+</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+/* avisos (web push pelo OneSignal). No iPhone só funciona com o site na Tela de Início. */
+(function(){
+  var sec=document.getElementById("avisos"), btn=document.getElementById("avBtn"), pas=document.getElementById("avPassos"), txt=document.getElementById("avTxt"), err=document.getElementById("avErr");
+  if(!sec) return;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  var pode=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
+  if(ios&&!app){ sec.hidden=false; pas.hidden=false; txt.textContent="No iPhone os avisos funcionam com o site na Tela de Início. É rápido:"; return; }
+  if(!pode) return;
+  function pinta(on){ sec.hidden=false; btn.hidden=false; btn.disabled=!!on; btn.textContent=on?"Avisos ativados ✓":"Ativar avisos"; }
+  function falha(m){ err.hidden=false; err.textContent=m; }
+  if(Notification.permission==="denied"){ sec.hidden=false; falha("Os avisos estão bloqueados neste aparelho. Libere nos Ajustes para ativar."); return; }
+  pinta(false);
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(function(OneSignal){
+    Promise.resolve(OneSignal.init({appId:"50be7771-8504-4e72-a007-7f282e1ea8bd"})).then(function(){
+      function est(){ try{ return !!(OneSignal.User.PushSubscription.optedIn); }catch(e){ return false; } }
+      pinta(est());
+      try{ OneSignal.User.PushSubscription.addEventListener("change",function(){ pinta(est()); }); }catch(e){}
+      btn.addEventListener("click",function(){ err.hidden=true;
+        Promise.resolve(OneSignal.Notifications.requestPermission()).then(function(){
+          try{ if(OneSignal.Notifications.permission && !est()) OneSignal.User.PushSubscription.optIn(); }catch(e){}
+          setTimeout(function(){ pinta(est()); if(Notification.permission==="denied") falha("Você não permitiu os avisos. Dá para liberar depois nos Ajustes."); },1200);
+        }).catch(function(){ falha("Não deu para ativar agora. Tente de novo em instantes."); });
+      });
+    }).catch(function(){ falha("Não deu para carregar os avisos agora."); });
+  });
 })();
 </script>
 </body>

@@ -40,3 +40,4 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - [ ] Próximo concurso: valor da cota igual ao da Caixa (centavos do arredondamento).
 - [ ] Medição de acessos (precisa do Vila criar/aprovar a conta) — base para retomar palpite da galera e ranking.
 - [ ] Uma fonte só para os dados (hoje: dados.json + JSON embutido no index.html). Fazer fora de dia de jogo.
+- [x] 05/12 Avisos por notificação (OneSignal, plano gratuito, conta do Vila): seção "Receba os avisos", arquivo OneSignalSDKWorker.js na raiz. No iPhone só com o site na Tela de Início. Envio pelo painel do OneSignal (a chave REST não fica no repositório).

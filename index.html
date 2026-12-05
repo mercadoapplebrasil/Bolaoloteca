@@ -1319,7 +1319,7 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
 <script>
 /* avisos próprios (web push, sem serviço de terceiros). No iPhone só funciona com o site na Tela de Início. */
 (function(){
-  var URL_AVISOS="", CHAVE="BIbqZOeHNv7P6ah093Mc4qJOd7WSk34LeLr9NHfVtKasyPUOHuAhdECie8Bbvx1ivdTJ3UOUup7iLcXeKRYl1a8";
+  var URL_AVISOS="https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec", CHAVE="BP3mwAw_Cx5-83M1JYOlnMAJ0fv8g3hyv7MVThqGEl4BeL98MdwdPLU9Um1q1laZitIfcnqsvvOGoZaqeN5eSPw";
   var sec=document.getElementById("avisos"), btn=document.getElementById("avBtn"), pas=document.getElementById("avPassos"), txt=document.getElementById("avTxt"), err=document.getElementById("avErr");
   if(!sec||!URL_AVISOS) return;
   var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);

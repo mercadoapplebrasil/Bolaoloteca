@@ -1,0 +1,34 @@
+# Padrão do site Bolão Loteca — rotina de cada concurso
+
+Quem mexer no site (qualquer sessão) segue esta ordem. Sempre `git pull --rebase` antes de editar e antes do push.
+Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">`): atualizar os dois.
+
+## 1. Bolão registrado
+- `concurso`, `premio`, `fechamento` (sábado 16h), `prazos`, `bolao` (formato, cotas, restam, valor).
+- 14 jogos com `casa`, `fora`, `quando`, `ini` (horário de Brasília) e `b` (palpite do bolão).
+- `analise` e `zebras` da turma da Dona Zebra.
+
+## 2. Até o fechamento
+- "Confere": ler a página da lotérica na Caixa e acertar `restam`.
+
+## 3. Fechou (sábado 16h) — automático
+- Contador vira "Bolão encerrado", botão de reserva some.
+- Grade dos 14 jogos sobe para o topo, em ordem de horário (jogos de sábado primeiro; o número oficial do jogo não muda).
+
+## 4. Placarzinho (não esquecer)
+- Durante os jogos o placar ao vivo vem sozinho (ESPN, a cada 60 s e no botão Atualizar).
+- Ao fim de CADA bloco de jogos (sábado à noite; domingo de manhã, tarde e noite): gravar em cada jogo encerrado
+  `r` ("1", "X" ou "2", só os 90 minutos) e `placar` (ex.: "2 x 1"). Assim o placar fica fixo mesmo sem a ESPN.
+- O resumo dos 14 quadradinhos (verde acertou, vermelho errou) e a linha de acertos aparecem sozinhos com esses dados.
+- Avisar o Vila com o placarzinho: quantos acertos até agora e o que falta.
+
+## 5. Fim dos 14 jogos
+- Conferir os 14 `r` e `placar` com fonte oficial.
+- Incluir o concurso no topo de `historico` (`concurso`, `formato`, `chance`, `linha` de 14 dígitos: 1 acertou, 0 errou) — painel "Nosso placar", SEM valor de prêmio.
+- Planilha "Bolões · Banco de Dados", aba "Loteca Jogos": colunas O (resultado) e P (placar).
+- Só declarar prêmio e fechar o concurso depois do rateio oficial da Caixa.
+
+## Regras fixas de conteúdo
+- Prêmio só com 13 ou 14; não destacar o número 13.
+- Painel de acertos nunca mostra valor de prêmio.
+- Compra on-line da Loteca até sábado 16h.

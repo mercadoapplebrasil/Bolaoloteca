@@ -127,7 +127,12 @@ function gols_() {
           if (ant === null) ant = (cur === "0-0" || ag - Date.parse(j.ini) < 8 * 60000) ? "0-0" : cur;   /* pegou o jogo andando: só anota */
           if (ant !== cur) {
             var a = ant.split("-"), quem = g1 > +a[0] ? j.casa : g2 > +a[1] ? j.fora : null;
-            times.push(quem); msgs.push((quem ? "" : "Gol anulado: ") + placar + " · palpite " + j.b + (bate ? " ✅" : " ❌"));
+            var T = g1 > +a[0] ? H : g2 > +a[1] ? A : null, autor = "";
+            if (T) {   /* autor e minuto, quando a fonte já registrou o lance */
+              var ds = (c.details || []).filter(function (d) { return d.scoringPlay && d.team && d.team.id === T.team.id; }), d = ds[ds.length - 1], at = d && (d.athletesInvolved || [])[0];
+              if (at && ds.length >= parseInt(T.score, 10)) autor = (at.shortName || at.displayName) + (d.clock && d.clock.displayValue ? ", " + d.clock.displayValue : "") + (d.penaltyKick ? " (pênalti)" : d.ownGoal ? " (contra)" : "") + " · ";
+            }
+            times.push(quem); msgs.push((quem ? autor : "Gol anulado: ") + placar + " · palpite " + j.b + (bate ? " ✅" : " ❌"));
           }
         }
         if (fim && !P.getProperty("f_" + D.concurso + "_" + n)) {

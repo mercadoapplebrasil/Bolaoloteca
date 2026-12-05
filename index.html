@@ -430,7 +430,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .pk .tm.g,.pk.emp .tm,.jg.vivo .pk .tm{color:var(--tx)}.pk .tm.g{font-weight:800}
 .pk .tm.g span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:8px;vertical-align:middle}
 .jg.pj .jq{margin-top:4px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.aov{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;border-radius:99px;padding:2px 10px}
+.jq .mn{font-family:Oswald,Impact,sans-serif;font-size:18px;line-height:1;color:var(--gold);font-weight:700}.jq .mn:empty{display:none} .aov{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;border-radius:99px;padding:2px 10px}
 .aov::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:aov 1.2s ease-in-out infinite}
 @keyframes aov{50%{opacity:.25}}
 .jg.pj .vol b{margin-left:4px;border-radius:99px;padding:3px 11px;font-size:14px}
@@ -761,7 +761,7 @@ window.blVivo=function(d,cb){
           x.jogos.forEach(function(j){ if(j.r||!j.ini||!igual(j.casa,nh)||!igual(j.fora,na)) return; if(Math.abs(Date.parse(ev.date)-Date.parse(j.ini))>36*3600000) return;
             var g1=parseInt(H.score,10), g2=parseInt(A.score,10); if(isNaN(g1)||isNaN(g2)) return; j.placar=g1+" x "+g2;
             if(ty.state==="post"){ j.r=g1>g2?"1":g1<g2?"2":"X"; delete j.vivo; }
-            else j.vivo = /^HT|half/i.test(ty.shortDetail||ty.description||"") ? "Intervalo" : st.period>=2 ? "2º tempo" : "1º tempo"; });
+            else { j.vivo = /^HT|half/i.test(ty.shortDetail||ty.description||"") ? "Intervalo" : st.period>=2 ? "2º tempo" : "1º tempo"; var mn=String(st.displayClock||"").replace(/\s/g,""); if(j.vivo!=="Intervalo" && /^\d/.test(mn)) j.min=mn; else delete j.min; } });
         }); }).catch(function(){}).then(function(){ if(--falta===0){ if(ok){ var h=new Date(); x.aoVivo=true; x.atualizado=h.getHours()+"h"+(h.getMinutes()<10?"0":"")+h.getMinutes(); } fim(); } }); });
     setTimeout(fim,3500);
   }catch(e){ fim(); }
@@ -895,7 +895,7 @@ J.forEach(function(j,i){ var l=linhaJogo(j,i), q=el("div","jq"); l.id="j"+(i+1);
     l.replaceChild(pk,l.querySelector(".jt"));
     var lig=(j.quando||"").split(" · ").pop();
     if(j.r) q.textContent="Encerrado"+(lig?" · "+lig:"");
-    else { q.appendChild(el("span","aov","AO VIVO")); q.appendChild(document.createTextNode(j.vivo+(lig?" · "+lig:""))); }
+    else { q.appendChild(el("span","aov","AO VIVO")); var mnE=el("b","mn",j.min||""); mnE.setAttribute("aria-label",j.min?"minuto "+j.min.replace(/\D+$/,""):""); q.appendChild(mnE); var hi=""; if(j.ini){ var h0=j.ini.slice(11,16).split(":"); hi=" · início "+(+h0[0])+"h"+(h0[1]==="00"?"":h0[1]); } q.appendChild(document.createTextNode(j.vivo+(lig?" · "+lig:"")+hi)); }
   } else { var tx=j.quando||"";
     if(j.ini){ var hm=j.ini.slice(11,16).split(":"), hr=(+hm[0])+"h"+(hm[1]==="00"?"":hm[1]), pp=tx.split(" · "); pp.splice(1,0,hr); tx=pp.join(" · "); }
     q.textContent=tx;
@@ -1007,7 +1007,9 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
       var bt=el("button",null,"↻ Atualizar"); bt.type="button"; bt.addEventListener("click",function(){ location.reload(); }); a2.appendChild(bt); cf.appendChild(a2);
       if(!TESTE && window.fetch && !window.__blPoll){ window.__blPoll=setInterval(function(){ if(document.hidden) return;
         fetch("dados.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(!d) return;
-          window.blVivo(d,function(x){ if(JSON.stringify(x.jogos)!==JSON.stringify(LOTECA.jogos) && !(window.speechSynthesis&&speechSynthesis.speaking)) location.reload(); }); }).catch(function(){}); },60000); } }
+          window.blVivo(d,function(x){ var sem=function(L){ return JSON.stringify(L.map(function(j){ var c={}; for(var k in j) if(k!=="min") c[k]=j[k]; return c; })); };
+            x.jogos.forEach(function(j,i){ var e=document.querySelector("#j"+(i+1)+" .mn"); if(e&&j.min&&e.textContent!==j.min) e.textContent=j.min; LOTECA.jogos[i]&&(LOTECA.jogos[i].min=j.min); });
+            if(sem(x.jogos)!==sem(LOTECA.jogos) && !(window.speechSynthesis&&speechSynthesis.speaking)) location.reload(); }); }).catch(function(){}); },60000); } }
     if(com.length){ var cp=el("button","cfc","Compartilhar o placar"); cp.type="button"; cp.addEventListener("click",function(){
         compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+": "+(fim ? "nosso bolão fez "+ac+" pontos nos 14 jogos." : ac+" de "+com.length+" acertos até agora. Acompanhe os placares:"), url:CONFIG.site+"/"}); });
       cf.appendChild(cp); }

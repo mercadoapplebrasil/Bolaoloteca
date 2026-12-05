@@ -50,3 +50,6 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 
 ## Lista de sonhos (sem data; só quando o Vila mandar)
 - App na App Store (Bolão Loteca e Lotérica da Avenida). Avaliado em 05/12/2026: conta de desenvolvedor US$ 99/ano, Mac com Xcode e revisão rígida da Apple para loteria; caminho mais realista é um app só de acompanhamento (placar, resultados, notificações), sem venda. Vale reavaliar quando os inscritos crescerem.
+
+## Básico de UX que todo jogo ao vivo tem de mostrar
+- Placar, selo AO VIVO, MINUTO do jogo, tempo (1º/2º/intervalo), campeonato e horário de início. Jogo a jogar: dia, hora e "começa em". Jogo encerrado: placar final e se acertamos.

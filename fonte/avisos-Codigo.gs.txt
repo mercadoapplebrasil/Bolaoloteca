@@ -18,7 +18,9 @@ var HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "updates.push.services.
 
 function conta_(p) { return Object.keys(PropertiesService.getScriptProperties().getProperties()).filter(function (k) { return k.indexOf(p) === 0; }).length; }
 
-function doGet() {
+function doGet(e) {
+  var site = e && e.parameter && e.parameter.site;
+  if (site && SITES[site]) return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty("aviso_" + site) || "{}").setMimeType(ContentService.MimeType.JSON);
   chaves_();
   return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: conta_("s_"), avenida: conta_("v_"), chave: PUB })).setMimeType(ContentService.MimeType.JSON);
 }
@@ -34,8 +36,17 @@ function doPost(e) {
   return ContentService.createTextOutput("ok");
 }
 
-/* roda sozinho a cada 5 minutos: se um site publicou um aviso novo, envia para os inscritos dele */
+/* roda sozinho a cada minuto: aviso publicado no site, gols da Loteca e início dos sorteios */
 function verificar() {
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(500)) return;
+  try {
+    if (new Date().getMinutes() % 3 === 0) publicados_();
+    try { gols_(); } catch (x) { Logger.log("gols: " + x); }
+    try { sorteios_(); } catch (x) { Logger.log("sorteios: " + x); }
+  } finally { lock.releaseLock(); }
+}
+
+function publicados_() {
   var P = PropertiesService.getScriptProperties();
   Object.keys(SITES).forEach(function (n) {
     var S = SITES[n];
@@ -45,8 +56,82 @@ function verificar() {
       var a = JSON.parse(r.getContentText()), ant = P.getProperty(S.u);
       if (!a.id || a.id === ant) return;
       P.setProperty(S.u, String(a.id));
-      if (ant !== null) enviar_(S.p);   /* na primeira vez só anota, não envia */
+      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url });   /* na primeira vez só anota */
     } catch (x) {}
+  });
+}
+
+/* guarda o texto (o celular busca aqui na hora de mostrar) e dispara */
+function avisa_(nome, a) {
+  a.id = String(Date.now());
+  PropertiesService.getScriptProperties().setProperty("aviso_" + nome, JSON.stringify(a));
+  enviar_(SITES[nome].p);
+}
+
+function dados_(nome) {
+  var C = CacheService.getScriptCache(), k = "d_" + nome, t = C.get(k);
+  if (!t) {
+    var r = UrlFetchApp.fetch(SITES[nome].url + "/dados.json?t=" + Date.now(), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null;
+    t = r.getContentText(); try { C.put(k, t, 600); } catch (x) {}
+  }
+  return JSON.parse(t);
+}
+
+/* ---------- gols dos jogos do bolão da Loteca ---------- */
+var LIGAS = { "Brasileirão": "bra.1", "Copa do Brasil": "bra.copa_do_brazil", "Série B": "bra.2", "Inglês": "eng.1", "Espanhol": "esp.1", "Italiano": "ita.1", "Alemão": "ger.1", "Francês": "fra.1", "Português": "por.1", "Argentino": "arg.1" };
+function nm_(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, "").replace(/\b(de|da|do|fc|cf|club|clube)\b/g, " ").replace(/ +/g, " ").trim(); }
+function igual_(a, nomes) { var b = nm_(a).replace(/ /g, ""); return nomes.some(function (n) { var c = nm_(n).replace(/ /g, ""); return c && (c === b || c.indexOf(b) >= 0 || b.indexOf(c) >= 0); }); }
+
+function gols_() {
+  var D = dados_("loteca"); if (!D || !D.jogos) return;
+  var ag = Date.now(), ped = {}, vivos = [];
+  D.jogos.forEach(function (j, i) {
+    if (j.r || !j.ini || !j.b) return; var t = Date.parse(j.ini); if (isNaN(t) || ag < t - 2 * 60000 || ag > t + 190 * 60000) return;
+    var lg = LIGAS[(j.quando || "").split(" · ").pop()]; if (!lg) return;
+    ped[lg + "|" + j.ini.slice(0, 10).replace(/-/g, "")] = 1; vivos.push([j, i]);
+  });
+  var ks = Object.keys(ped); if (!ks.length) return;
+  var P = PropertiesService.getScriptProperties(), msgs = [], times = [];
+  ks.forEach(function (k) {
+    var p = k.split("|"), r = UrlFetchApp.fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + p[0] + "/scoreboard?dates=" + p[1] + "&limit=100&_=" + ag, { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return;
+    (JSON.parse(r.getContentText()).events || []).forEach(function (ev) {
+      var c = (ev.competitions || [])[0]; if (!c) return; var H, A;
+      (c.competitors || []).forEach(function (t) { if (t.homeAway === "home") H = t; else A = t; }); if (!H || !A) return;
+      var ty = ((ev.status || c.status || {}).type) || {}; if (ty.state !== "in" && ty.state !== "post") return;
+      var nh = [H.team.displayName, H.team.shortDisplayName, H.team.name, H.team.location], na = [A.team.displayName, A.team.shortDisplayName, A.team.name, A.team.location];
+      vivos.forEach(function (v) {
+        var j = v[0]; if (!igual_(j.casa, nh) || !igual_(j.fora, na) || Math.abs(Date.parse(ev.date) - Date.parse(j.ini)) > 36 * 3600000) return;
+        var g1 = parseInt(H.score, 10), g2 = parseInt(A.score, 10); if (isNaN(g1) || isNaN(g2)) return;
+        var key = "g_" + D.concurso + "_" + (v[1] + 1), ant = P.getProperty(key), cur = g1 + "-" + g2;
+        if (ant === cur) return; P.setProperty(key, cur);
+        if (ant === null) { if (cur === "0-0") return; ant = (ag - Date.parse(j.ini) < 8 * 60000) ? "0-0" : cur; if (ant === cur) return; }   /* pegou o jogo andando: só anota */
+        var a = ant.split("-"), res = g1 > g2 ? "1" : g1 < g2 ? "2" : "X", bate = j.b.indexOf(res) >= 0;
+        var quem = g1 > +a[0] ? j.casa : g2 > +a[1] ? j.fora : null;
+        times.push(quem);
+        msgs.push((quem ? "" : "Gol anulado: ") + j.casa + " " + g1 + " x " + g2 + " " + j.fora + " · palpite " + j.b + (bate ? " ✅" : " ❌"));
+      });
+    });
+  });
+  if (!msgs.length) return;
+  avisa_("loteca", { titulo: msgs.length === 1 ? (times[0] ? "⚽ Gol do " + times[0] + "!" : "🚫 Gol anulado") : "⚽ Gols na Loteca " + D.concurso, texto: msgs.join("\n"), url: "/#grade" });
+}
+
+/* ---------- início dos sorteios dos bolões da Lotérica da Avenida ---------- */
+var LOTS = { mega: "Mega-Sena", lotofacil: "Lotofácil", quina: "Quina", timemania: "Timemania", duplasena: "Dupla Sena", milionaria: "+Milionária", diadesorte: "Dia de Sorte", supersete: "Super Sete", lotomania: "Lotomania", federal: "Federal" };
+function sorteios_() {
+  var D = dados_("avenida"); if (!D || !D.boloes) return;
+  var ag = Date.now(), P = PropertiesService.getScriptProperties(), porHora = {};
+  D.boloes.forEach(function (b) {
+    if (b.lot === "loteca" || !b.quando) return; var t = Date.parse(b.quando); if (isNaN(t) || ag < t || ag > t + 12 * 60000) return;
+    var nome = (b.nome || LOTS[b.lot] || b.lot) + " " + b.concurso + (b.premio ? " (" + b.premio + ")" : "");
+    (porHora[b.quando] = porHora[b.quando] || []); if (porHora[b.quando].indexOf(nome) < 0) porHora[b.quando].push(nome);
+  });
+  Object.keys(porHora).forEach(function (q) {
+    var key = "st_" + q; if (P.getProperty(key)) return; P.setProperty(key, "1");
+    var L = porHora[q];
+    avisa_("avenida", { titulo: "🍀 Hora do sorteio!", texto: (L.length === 1 ? "Começa agora: " : "Começam agora: ") + L.join(", ") + ". Boa sorte a quem está nos bolões!", url: "/boloes/" });
   });
 }
 
@@ -65,12 +150,12 @@ function enviar_(pre) {
   Logger.log(pre + " enviados: " + ok);
 }
 
-/* rodar UMA vez: liga o relógio de 5 minutos */
+/* rodar UMA vez: liga o relógio de 1 minuto */
 function instalar() {
   chaves_();
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger("verificar").timeBased().everyMinutes(5).create();
-  verificar();
+  ScriptApp.newTrigger("verificar").timeBased().everyMinutes(1).create();
+  publicados_();
   Logger.log("Pronto. Avisos ligados.");
 }
 

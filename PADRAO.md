@@ -19,7 +19,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 ## 4. Placarzinho (não esquecer)
 - Durante os jogos o placar ao vivo vem sozinho (ESPN, a cada 60 s e no botão Atualizar).
 - Ao fim de CADA bloco de jogos (sábado à noite; domingo de manhã, tarde e noite): gravar em cada jogo encerrado
-  `r` ("1", "X" ou "2", só os 90 minutos) e `placar` (ex.: "2 x 1"). Assim o placar fica fixo mesmo sem a ESPN.
+  `r` ("1", "X" ou "2", só os 90 minutos), `placar` (ex.: "2 x 1") e `gols` (lista de textos, ex.: ["Gavi 42'", "A. Gordon 57'"]) para o site continuar mostrando quem marcou. Assim o placar fica fixo mesmo sem a ESPN.
 - O resumo dos 14 quadradinhos (verde acertou, vermelho errou) e a linha de acertos aparecem sozinhos com esses dados.
 - Avisar o Vila com o placarzinho: quantos acertos até agora e o que falta.
 

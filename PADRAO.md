@@ -75,3 +75,8 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 2. Cartão "Ative as notificações" no topo: gerar com fonte/bl_notifica.py (funções bloco() e script(), site "santos", cores do site). Precisa de manifest com display standalone.
 3. `aviso.json` na raiz: {"id","titulo","texto","url"}. A primeira leitura do script só anota o id; a partir daí, cada id NOVO publicado dispara a notificação em até 3 minutos. Quando atualizar as notícias, publicar junto um aviso.json com id novo e o resumo.
 4. Conferir inscritos em URL_AVISOS (campo `santos`).
+
+## Google Search Console (05/12/2026)
+- Conta lucasgvilela@gmail.com. Propriedades por prefixo de URL, verificadas pelo arquivo `google5dd4744fd3b29297.html` na raiz de cada site (NÃO apagar esse arquivo) e com sitemap.xml enviado: bolaoloteca.com.br, lotoavenida.com.br, goldopeixe.com.br, mercadoapplebrasil.com.br, jcledmidia.com.br.
+- Pendente: carnitabbq.com.br (o GitHub Pages do ramo gh-pages não publicou as mudanças de 05/12; conferir a configuração do Pages antes de cadastrar).
+- Site novo: colocar o mesmo arquivo na raiz, adicionar a propriedade "Prefixo do URL" e enviar o sitemap.

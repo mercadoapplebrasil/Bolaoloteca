@@ -226,7 +226,8 @@ footer a{color:var(--rosa)}
 .conf span{font-size:17px;font-weight:600;line-height:1.35}
 .conf.prem{border-color:var(--gold);background:#2A2410}
 .vol i.res{box-shadow:0 0 0 3px var(--gold)}
-.vol{flex-wrap:wrap}.vol span{white-space:nowrap}
+.vol{flex-wrap:wrap}
+.jsh{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:7px;min-height:40px;margin-top:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}.jsh svg{width:16px;height:16px}.jsh:active{opacity:.6}.vol span{white-space:nowrap}
 .vol b{margin-left:6px;font-size:14px;white-space:nowrap}
 .vol b.ok{color:#5BD48A}.vol b.er{color:var(--mut)}
 dialog.av{border:1px solid var(--line);border-radius:18px;padding:0;width:min(440px,calc(100vw - 28px));background:var(--bg2);color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.6)}
@@ -1017,6 +1018,11 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
     if(rr){ var ok=j.b.indexOf(rr)>=0; v.appendChild(el("b", (ok?"ok":"er")+pv, j.r ? (ok?"✓ Acertamos":"✗ Erramos") : (ok?"Agora: batendo":"Agora: ainda não bate"))); }
     v.setAttribute("role","group"); v.setAttribute("aria-label","Palpite do bolão: "+j.b.split("").join(" e "));
     li[i].appendChild(v);
+    /* compartilhar só este jogo */
+    var sh=el("button","jsh"); sh.type="button"; sh.setAttribute("aria-label","Compartilhar o jogo "+j.casa+" x "+j.fora);
+    sh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'; sh.appendChild(document.createTextNode("Compartilhar"));
+    sh.addEventListener("click",function(){ compartilhar({title:j.casa+" x "+j.fora, text:textoJogo(j,i), url:CONFIG.site+"/"}); });
+    li[i].appendChild(sh);
     var t = j.b.length===3 ? tagBicho("zeb","Jogo aberto. Fomos de triplo.")
           : j.b==="1" ? tagBicho("dono","Confiamos no "+j.casa+" em casa.")
           : j.b==="2" ? tagBicho("cav","O "+j.fora+" entra e leva.")
@@ -1155,6 +1161,11 @@ if(av && av.showModal){
   av.addEventListener("click",function(e){if(e.target===av)av.close();});
 }
 }
+function textoJogo(j,i){ var nomes={"1":j.casa,"X":"empate","2":j.fora}, pal=j.b.length===3?"triplo (qualquer resultado)":j.b.split("").map(function(o){ return nomes[o]; }).join(" ou ");
+  var pl=(j.placar||"").split(" x "), tem=pl.length===2, cab="Jogo "+(i+1)+" da Loteca "+LOTECA.concurso+"\n";
+  if(j.r) return cab+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+" (encerrado)\nNosso palpite: "+pal+". "+(j.b.indexOf(j.r)>=0?"Acertamos ✅":"Erramos ❌");
+  if(j.vivo&&tem){ var rr=parcial(j); return cab+"AO VIVO"+(j.min?" · "+j.min:"")+"\n"+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+"\nNosso palpite: "+pal+". "+(j.b.indexOf(rr)>=0?"Por enquanto, batendo.":"Por enquanto, não bate."); }
+  return cab+j.casa+" x "+j.fora+" · "+(j.quando||"")+"\nNosso palpite no bolão: "+pal+"."; }
 function compartilhar(x){ if(navigator.share){ navigator.share(x).catch(function(){}); return; }
   window.open("https://wa.me/?text="+encodeURIComponent(x.text+"\n"+x.url),"_blank","noopener"); }
 /* vitrine: bolões abertos agora, lidos da Lotérica da Avenida */

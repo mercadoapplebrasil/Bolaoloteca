@@ -77,6 +77,6 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 4. Conferir inscritos em URL_AVISOS (campo `santos`).
 
 ## Google Search Console (05/12/2026)
-- Conta lucasgvilela@gmail.com. Propriedades por prefixo de URL, verificadas pelo arquivo `google5dd4744fd3b29297.html` na raiz de cada site (NÃO apagar esse arquivo) e com sitemap.xml enviado: bolaoloteca.com.br, lotoavenida.com.br, goldopeixe.com.br, mercadoapplebrasil.com.br, jcledmidia.com.br.
-- Pendente: carnitabbq.com.br (o GitHub Pages do ramo gh-pages não publicou as mudanças de 05/12; conferir a configuração do Pages antes de cadastrar).
+- Conta lucasgvilela@gmail.com. Propriedades por prefixo de URL, verificadas pelo arquivo `google5dd4744fd3b29297.html` na raiz de cada site (NÃO apagar esse arquivo) e com sitemap.xml enviado: bolaoloteca.com.br, lotoavenida.com.br, goldopeixe.com.br, mercadoapplebrasil.com.br, jcledmidia.com.br, carnitabbq.com.br.
+- carnitabbq.com.br também verificado e com sitemap (05/12). O repositório dele é **mercadoapplebrasil/Carnitabbq1, ramo main**; o antigo "carnitabbq" (gh-pages) não existe mais, não usar.
 - Site novo: colocar o mesmo arquivo na raiz, adicionar a propriedade "Prefixo do URL" e enviar o sitemap.

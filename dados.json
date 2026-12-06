@@ -30,8 +30,14 @@
    "r": "X",
    "placar": "1 x 1",
    "gols": [
-    "E. Haaland 45' (p)",
-    "I. Thiago 88'"
+    [
+     2,
+     "E. Haaland 45' (p)"
+    ],
+    [
+     1,
+     "I. Thiago 88'"
+    ]
    ]
   },
   {
@@ -43,11 +49,26 @@
    "r": "1",
    "placar": "4 x 1",
    "gols": [
-    "Gavi 42'",
-    "A. Gordon 57'",
-    "Raphinha 68'",
-    "Raphinha 81'",
-    "W. Swedberg 89'"
+    [
+     1,
+     "Gavi 42'"
+    ],
+    [
+     1,
+     "A. Gordon 57'"
+    ],
+    [
+     1,
+     "Raphinha 68'"
+    ],
+    [
+     1,
+     "Raphinha 81'"
+    ],
+    [
+     2,
+     "W. Swedberg 89'"
+    ]
    ]
   },
   {

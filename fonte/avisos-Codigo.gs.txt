@@ -12,7 +12,7 @@ function chaves_() {
   var Q = mult_(BigInt("0x" + PRIV), EG); PUB = b64u_(hexBytes_("04" + pad_(Q[0]) + pad_(Q[1])));
 }
 /* um cadastro por site: p = prefixo dos inscritos, u = guarda o último aviso enviado */
-var SITES = { loteca: { url: "https://bolaoloteca.com.br", p: "s_", u: "ultimo" }, avenida: { url: "https://lotoavenida.com.br", p: "v_", u: "ultimoAvenida" } };
+var SITES = { loteca: { url: "https://bolaoloteca.com.br", p: "s_", u: "ultimo" }, avenida: { url: "https://lotoavenida.com.br", p: "v_", u: "ultimoAvenida" }, santos: { url: "https://goldopeixe.com.br", p: "p_", u: "ultimoSantos" } };
 var CONTATO = "mailto:lucasgvilela@gmail.com";
 var HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "updates.push.services.mozilla.com", "notify.windows.com"];
 
@@ -22,7 +22,7 @@ function doGet(e) {
   var site = e && e.parameter && e.parameter.site;
   if (site && SITES[site]) return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty("aviso_" + site) || "{}").setMimeType(ContentService.MimeType.JSON);
   chaves_();
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: conta_("s_"), avenida: conta_("v_"), chave: PUB })).setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: conta_("s_"), avenida: conta_("v_"), santos: conta_("p_"), chave: PUB })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {

@@ -68,3 +68,10 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - Bolão do nosso site que não aparece em nenhuma das ~30 leituras está sem cota on-line: gravar `restam` 0 (o site mostra "Esgotado") e AVISAR o Vila, porque também pode ter sido retirado da venda.
 - No dados.json do lotoavenida, trocar só o número de `restam` de cada bolão (edição pontual no texto); não regravar o arquivo inteiro, para não brigar com a outra sessão.
 - O valor da cota na Caixa já inclui a tarifa e pode diferir em centavos do valor do site; na notificação usar o valor da Caixa.
+
+## Notificações em outro site (ex.: goldopeixe.com.br)
+O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). Para ligar num site novo, a sessão que cuida dele faz:
+1. `sw.js` na raiz: copiar o do Bolaoloteca trocando `site=loteca` por `site=santos`, o título padrão e o ícone.
+2. Cartão "Ative as notificações" no topo: gerar com fonte/bl_notifica.py (funções bloco() e script(), site "santos", cores do site). Precisa de manifest com display standalone.
+3. `aviso.json` na raiz: {"id","titulo","texto","url"}. A primeira leitura do script só anota o id; a partir daí, cada id NOVO publicado dispara a notificação em até 3 minutos. Quando atualizar as notícias, publicar junto um aviso.json com id novo e o resumo.
+4. Conferir inscritos em URL_AVISOS (campo `santos`).

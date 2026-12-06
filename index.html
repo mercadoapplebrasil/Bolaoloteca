@@ -650,7 +650,6 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 <section class="w" id="grade">
   <h2>Os <i>14</i> jogos</h2>
   <div class="conf" id="conf" hidden></div>
-  <p class="sub" id="gradeSub">Em vermelho, o palpite do nosso bolão. 1 = casa · X = empate · 2 = visitante. Vale o placar do tempo normal, sem prorrogação nem pênaltis.</p>
   <div class="box"><ol class="jogos" id="listaGrade"></ol></div>
 </section>
 
@@ -1057,7 +1056,6 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
   (function sobe(){ var g=document.getElementById("grade"), h=document.querySelector(".hero"); if(!g||!h||TESTE) return;
     if((FECHA&&Date.now()>=FECHA.getTime())||J.some(function(j){ return j.r||j.vivo||(j.ini&&Date.now()>=Date.parse(j.ini)); })){ if(g.nextElementSibling!==h) h.parentNode.insertBefore(g,h); g.classList.add("topo"); }
     else setTimeout(sobe,30000); })();
-  document.getElementById("gradeSub").textContent="Em vermelho, o palpite do nosso bolão. 1 = casa · X = empate · 2 = visitante. Vale o placar do tempo normal, sem prorrogação nem pênaltis.";
 })();
 
 function pct(n,t){return t?Math.round(n*100/t):0;}

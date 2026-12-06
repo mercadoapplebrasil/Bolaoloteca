@@ -86,3 +86,11 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 - bolaoloteca e lotoavenida: já no cabeçalho. goldopeixe, carnitabbq, mercadoapplebrasil e jcledmidia: gerado por `fonte/rld.py` (bloco entre `<!--rld-->` e `<!--/rld-->`; no Mercado Apple o script fica em `rld.js` por causa da CSP).
 - **Mercado Apple tem build:** nunca editar o `index.html` direto. Mudar `tools/index.src.html`, rodar `python3 tools/build.py` e `python3 tools/check.py` antes do push; o GitHub repete a conferência e avisa "Run failed" se o build não estiver em dia.
 - Site novo: incluir no `CFG` do `rld.py`, rodar e testar em 320, 375, 390 e 430 px no modo app (sem estourar a largura).
+
+## Lições da Loteca 1287 (6 pontos, 06/12/2026) — valem na montagem da 1288
+1. Duplo em jogo equilibrado leva o empate (1X ou X2). "12" só quando o empate for mesmo o menos provável dos três. Na 1287 os três "12" (jogos 2, 6 e 8) deram empate.
+2. Favorito visitante em clássico não vai seco (Real Madrid e Arsenal empataram). Se faltar verba, o duplo sai de um favorito de casa mais firme.
+3. Toda troca em relação ao que o método deu fica anotada com o motivo e quem sugeriu. Na 1287 a troca dos jogos 1 e 10 (X2 no Palmeiras, seco no Arsenal) foi sugestão do Claude, combinada com o Vila; custou 1 ponto.
+4. Ajuste manual das probabilidades só com fato novo (escalação, desfalque). Sem isso, vale o mercado.
+5. Cotas pela venda real: a carteira absorveu 8 de 12. Montar com 10 cotas ou começar a vender antes.
+6. Uma rodada não muda a régua. Revisão do método depois de uns 10 concursos medidos (1285, 1286 e 1287 já estão na planilha).

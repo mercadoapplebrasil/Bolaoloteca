@@ -84,4 +84,5 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 ## Botão atualizar (padrão de TODOS os sites, 05/12/2026)
 - Todo site tem um botão discreto de atualizar no topo, visível só quando aberto como app (Tela de Início), e recarrega sozinho ao voltar depois de 3 min em segundo plano.
 - bolaoloteca e lotoavenida: já no cabeçalho. goldopeixe, carnitabbq, mercadoapplebrasil e jcledmidia: gerado por `fonte/rld.py` (bloco entre `<!--rld-->` e `<!--/rld-->`; no Mercado Apple o script fica em `rld.js` por causa da CSP).
+- **Mercado Apple tem build:** nunca editar o `index.html` direto. Mudar `tools/index.src.html`, rodar `python3 tools/build.py` e `python3 tools/check.py` antes do push; o GitHub repete a conferência e avisa "Run failed" se o build não estiver em dia.
 - Site novo: incluir no `CFG` do `rld.py`, rodar e testar em 320, 375, 390 e 430 px no modo app (sem estourar a largura).

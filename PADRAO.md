@@ -61,3 +61,10 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 ## Revisão de UX antes de cada rodada (fazer sem o Vila pedir)
 - Abrir o site com dados simulados nos quatro estados (a jogar, ao vivo, intervalo, encerrado), nos dois modos (claro e escuro) e no modo app, e comparar com um placar de referência (ge, ESPN, SofaScore): o que eles mostram e o nosso não mostra? Corrigir antes de a bola rolar.
 - Pendências conhecidas: jogo adiado/cancelado ainda não tem selo próprio; escudos dos times não são usados (marca dos clubes).
+
+## Como fazer o "confere" na página da Caixa (ATENÇÃO, mudou em 05/12/2026)
+- A página https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926 mostra só 4 bolões por vez, e um conjunto diferente a cada carregamento. Ler uma vez só dá lista incompleta.
+- Jeito certo: clicar em "todas as modalidades" umas 30 vezes (esperando ~1,5 s cada), lendo os cartões a cada vez (separar o texto por "Colocar no Carrinho") e juntando os bolões distintos (modalidade + concurso + formato + valor da cota). Parar quando várias leituras seguidas não trouxerem bolão novo.
+- Bolão do nosso site que não aparece em nenhuma das ~30 leituras está sem cota on-line: gravar `restam` 0 (o site mostra "Esgotado") e AVISAR o Vila, porque também pode ter sido retirado da venda.
+- No dados.json do lotoavenida, trocar só o número de `restam` de cada bolão (edição pontual no texto); não regravar o arquivo inteiro, para não brigar com a outra sessão.
+- O valor da cota na Caixa já inclui a tarifa e pode diferir em centavos do valor do site; na notificação usar o valor da Caixa.

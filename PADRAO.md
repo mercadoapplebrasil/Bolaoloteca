@@ -52,6 +52,12 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - App na App Store (Bolão Loteca e Lotérica da Avenida). Avaliado em 05/12/2026: conta de desenvolvedor US$ 99/ano, Mac com Xcode e revisão rígida da Apple para loteria; caminho mais realista é um app só de acompanhamento (placar, resultados, notificações), sem venda. Vale reavaliar quando os inscritos crescerem.
 
 ## Básico de UX que todo jogo ao vivo tem de mostrar
+- Ordem da lista: ao vivo primeiro, depois os próximos por horário, encerrados no fim.
+- Gols por time (autor e minuto, pênalti e contra marcados) e expulsões por time.
 - Placar, selo AO VIVO, MINUTO do jogo, tempo (1º/2º/intervalo), campeonato e horário de início. Jogo a jogar: dia, hora e "começa em". Jogo encerrado: placar final e se acertamos.
 - Modo claro e escuro: segue o aparelho, e o botão sol/lua no topo troca e guarda a escolha. Bolão Loteca: escuro é o original, claro em fonte/tema_loteca_extra.css. Lotérica da Avenida: claro é o original; o escuro é gerado por fonte/tema_avenida.py (rodar de novo sempre que mudar o CSS de lá). Toda tela nova tem de ser conferida nos dois modos.
 - Rotina diária às 22h47 (tarefa agendada "Cotas da véspera — Lotérica da Avenida"): se houver sorteio no dia seguinte, faz o confere na Caixa, acerta `restam` no lotoavenida e publica a notificação das cotas que faltam às 23h. Precisa do computador do Vila ligado com o app do Claude aberto.
+
+## Revisão de UX antes de cada rodada (fazer sem o Vila pedir)
+- Abrir o site com dados simulados nos quatro estados (a jogar, ao vivo, intervalo, encerrado), nos dois modos (claro e escuro) e no modo app, e comparar com um placar de referência (ge, ESPN, SofaScore): o que eles mostram e o nosso não mostra? Corrigir antes de a bola rolar.
+- Pendências conhecidas: jogo adiado/cancelado ainda não tem selo próprio; escudos dos times não são usados (marca dos clubes).

@@ -802,6 +802,7 @@ window.blVivo=function(d,cb){
               var bate=function(){ return G.filter(function(x){return x.t===1;}).length===g1 && G.filter(function(x){return x.t===2;}).length===g2; };
               if(!bate()){ G.forEach(function(x){ if(x.og) x.t=3-x.t; }); }   /* gol contra conta para o outro time */
               if(bate()) j.gols=G.map(function(x){ return [x.t,x.n]; }); else delete j.gols; }catch(e){ delete j.gols; }
+            try{ j.verm=(c.details||[]).filter(function(d){ return d.redCard || /red card/i.test((d.type&&d.type.text)||""); }).map(function(d){ var at=(d.athletesInvolved||[])[0]; return [(d.team&&d.team.id===H.team.id)?1:2, (at?(at.shortName||at.displayName):"Expulsão")+(d.clock&&d.clock.displayValue?" "+d.clock.displayValue:"")]; }); if(!j.verm.length) delete j.verm; }catch(e){ delete j.verm; }
             if(ty.state==="post"){ j.r=g1>g2?"1":g1<g2?"2":"X"; delete j.vivo; }
             else { j.vivo = /^HT|half/i.test(ty.shortDetail||ty.description||"") ? "Intervalo" : st.period>=2 ? "2º tempo" : "1º tempo"; var mn=String(st.displayClock||"").replace(/\s/g,""); if(j.vivo!=="Intervalo" && /^\d/.test(mn)) j.min=mn; else delete j.min; } });
         }); }).catch(function(){}).then(function(){ if(--falta===0){ if(ok){ var h=new Date(); x.aoVivo=true; x.atualizado=h.getHours()+"h"+(h.getMinutes()<10?"0":"")+h.getMinutes(); } fim(); } }); });
@@ -942,7 +943,7 @@ J.forEach(function(j,i){ var l=linhaJogo(j,i), q=el("div","jq"); l.id="j"+(i+1);
     if(j.ini){ var hm=j.ini.slice(11,16).split(":"), hr=(+hm[0])+"h"+(hm[1]==="00"?"":hm[1]), pp=tx.split(" · "); pp.splice(1,0,hr); tx=pp.join(" · "); }
     q.textContent=tx;
     if(j.ini){ var ft=el("span","falta"); ft.setAttribute("data-ini",j.ini); q.appendChild(document.createTextNode(" ")); q.appendChild(ft); } }
-  l.appendChild(q); if(j.gols&&j.gols.length){ [[1,j.casa],[2,j.fora]].forEach(function(tm){ var L=j.gols.filter(function(g){ return g&&g[0]===tm[0]; }).map(function(g){ return g[1]; }); if(!L.length) return; var gl=el("div","jgl"); gl.appendChild(el("b","",tm[1])); gl.appendChild(document.createTextNode(" ⚽ "+L.join(" · "))); l.appendChild(gl); }); } lg.appendChild(l); });
+  l.appendChild(q); if((j.gols&&j.gols.length)||(j.verm&&j.verm.length)){ [[1,j.casa],[2,j.fora]].forEach(function(tm){ var f=function(A){ return (A||[]).filter(function(g){ return g&&g[0]===tm[0]; }).map(function(g){ return g[1]; }); }, L=f(j.gols), V=f(j.verm); if(!L.length&&!V.length) return; var gl=el("div","jgl"); gl.appendChild(el("b","",tm[1])); gl.appendChild(document.createTextNode((L.length?" ⚽ "+L.join(" · "):"")+(V.length?" 🟥 "+V.join(" · "):""))); l.appendChild(gl); }); } lg.appendChild(l); });
 
 var lp=document.getElementById("listaPal"), fEnv=document.getElementById("fEnv"), fConta=document.getElementById("fConta"), fMsg=document.getElementById("fMsg");
 J.forEach(function(j,i){ var l=linhaJogo(j,i), g=el("div","op3"); g.setAttribute("role","radiogroup"); g.setAttribute("aria-label","Jogo "+(i+1)+": "+j.casa+" x "+j.fora);
@@ -1371,7 +1372,8 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
 (function(){ var lg=document.getElementById("listaGrade"); if(!lg) return; var ocup=false;
   function ordena(){ if(ocup) return; ocup=true; try{
     var J=(window.LOTECA&&LOTECA.jogos)||[], li=lg.children; if(li.length!==J.length||!J.length) return;
-    var idx=J.map(function(j,i){return i;}).sort(function(a,b){ var x=Date.parse(J[a].ini)||0, y=Date.parse(J[b].ini)||0; return (x-y)||(a-b); });
+    var idx=J.map(function(j,i){return i;}).sort(function(a,b){ var gr=function(i){ var c=li[i].classList; return c.contains("vivo")?0:c.contains("enc")?2:1; };   /* ao vivo primeiro, depois os próximos, encerrados no fim */
+      var x=Date.parse(J[a].ini)||0, y=Date.parse(J[b].ini)||0; return (gr(a)-gr(b))||(x-y)||(a-b); });
     idx.forEach(function(i,p){ var e=li[i]; e.style.order=p; e.classList.toggle("ult",p===idx.length-1); e.classList.toggle("nult",p!==idx.length-1); });
   } finally { ocup=false; } }
   new MutationObserver(function(){ ordena(); }).observe(lg,{childList:true}); ordena(); setTimeout(ordena,3000);

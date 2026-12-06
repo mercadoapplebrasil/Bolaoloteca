@@ -330,6 +330,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .vt{margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa)}
 .vi{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--c,#D5261F);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx)}
 .vi.eg{opacity:.7}
+.vw{display:grid;gap:6px}.vsh{grid-column:1;justify-self:end;margin-top:0;min-height:36px}
 .vi:hover{border-color:var(--rosa)}
 .vn{font-weight:700;font-size:18px;line-height:1.25}
 .vp{font-family:Oswald,Impact,sans-serif;font-size:20px;color:var(--gold);text-align:right;white-space:nowrap}
@@ -1171,14 +1172,21 @@ function compartilhar(x){ if(navigator.share){ navigator.share(x).catch(function
 /* vitrine: bolões abertos agora, lidos da Lotérica da Avenida */
 function vitrine(alvo, opt){
   if(!alvo || !window.fetch) return; opt = opt || {};
-  var BASE="https://lotoavenida.com.br/boloes/", LOTN={mega:["Mega-Sena","#209869"],quina:["Quina","#5B2A86"],loteca:["Loteca","#C8102E"],milionaria:["+Milionária","#1F2A6B"],dupla:["Dupla Sena","#A6193C"],timemania:["Timemania","#00813C"],lotofacil:["Lotofácil","#930089"]};
+  var BASE="https://lotoavenida.com.br/boloes/", LOTN={mega:["Mega-Sena","#209869"],quina:["Quina","#5B2A86"],loteca:["Loteca","#C8102E"],milionaria:["+Milionária","#1F2A6B"],dupla:["Dupla Sena","#A6193C"],duplasena:["Dupla Sena","#A6193C"],diadesorte:["Dia de Sorte","#CB852B"],supersete:["Super Sete","#A8CF45"],lotomania:["Lotomania","#F78100"],timemania:["Timemania","#00813C"],lotofacil:["Lotofácil","#930089"]};
   var DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
   function num(v){ return parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."))||0; }
   function dd(n){ return (n<10?"0":"")+n; }
   function nb(v){ return String(v).replace("R$ ","R$\u00a0"); }
   function rot(q, loteca){ var l=new Date(new Date(q).getTime()-108e5); return DIAS[l.getUTCDay()]+" "+dd(l.getUTCDate())+"/"+dd(l.getUTCMonth()+1)+(loteca?" · apostas até ":" · sorteio ")+l.getUTCHours()+"h"+(l.getUTCMinutes()?dd(l.getUTCMinutes()):""); }
-  function item(href, cor, nome, premio, linha){ var a=document.createElement("a"); a.className="vi"; a.href=href; a.style.setProperty("--c",cor);
-    [["vn",nome],["vp",premio||""],["vd",linha]].forEach(function(x){ var s=document.createElement("span"); s.className=x[0]; s.textContent=x[1]; a.appendChild(s); }); return a; }
+  function item(href, cor, nome, premio, linha, texto){ var a=document.createElement("a"); a.className="vi"; a.href=href; a.style.setProperty("--c",cor);
+    [["vn",nome],["vp",premio||""],["vd",linha]].forEach(function(x){ var s=document.createElement("span"); s.className=x[0]; s.textContent=x[1]; a.appendChild(s); });
+    if(!texto) return a;
+    /* compartilhar este bolão: bloco enxuto (loteria, prêmio, sorteio, formato, total de cotas e valor da cota) */
+    var w=document.createElement("div"); w.className="vw"; w.appendChild(a);
+    var sh=document.createElement("button"); sh.type="button"; sh.className="jsh vsh"; sh.setAttribute("aria-label","Compartilhar o bolão "+nome);
+    sh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'; sh.appendChild(document.createTextNode("Compartilhar"));
+    sh.addEventListener("click",function(){ compartilhar({title:"Bolão "+nome, text:texto, url:href}); }); w.appendChild(sh); return w; }
+  function bloco(b){ return (b.nome?b.nome+": ":"")+b.formato+"\n"+b.cotas+" cotas · "+b.valor+" a cota"; }
   fetch("https://lotoavenida.com.br/dados.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(D){
     if(opt.aoCarregar){ try{ opt.aoCarregar(D); }catch(e){} }
     var agora=Date.now(), g={}, ordem=[];
@@ -1190,10 +1198,12 @@ function vitrine(alvo, opt){
     ordem.slice(0, opt.max||4).forEach(function(k){ var L=g[k], b0=L[0], ab=L.filter(function(b){return b.restam>0;}), LN=LOTN[b0.lot]||[b0.lot,"#0E7A3E"];
       var menor=ab.slice().sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
       var preco = menor ? (ab.length>1?"cota a partir de ":"cota de ")+nb(menor.valor) : "esgotado";
-      lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], (b0.nome||LN[0])+" "+b0.concurso, b0.premio, rot(b0.quando, b0.lot==="loteca")+" · "+preco)); if(!menor) lista[lista.length-1].className+=" eg"; });
+      var nm=(b0.nome||LN[0])+" "+b0.concurso, tx=menor ? "Bolão "+nm+"\nPrêmio estimado: "+b0.premio+"\n"+rot(b0.quando, b0.lot==="loteca")+"\n\n"+ab.map(bloco).join("\n\n") : "";
+      lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], nm, b0.premio, rot(b0.quando, b0.lot==="loteca")+" · "+preco, tx)); if(!menor) lista[lista.length-1].className+=" eg"; });
     var V=D.virada; if(V && V.boloes && V.boloes.length && opt.virada!==false){
       var vm=V.boloes.filter(function(b){return b.restam>0;}).sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
-      if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor))); }
+      if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor),
+        "Bolões da Mega da Virada\nPrêmio estimado: "+V.premio+"\nSorteio em 1º/01/2027\n\n"+V.boloes.filter(function(b){return b.restam>0;}).map(bloco).join("\n\n"))); }
     if(!lista.length) return;
     alvo.textContent=""; if(opt.titulo){ var h=document.createElement("p"); h.className="vt"; h.textContent=opt.titulo; alvo.appendChild(h); }
     lista.forEach(function(a){ alvo.appendChild(a); }); alvo.hidden=false;

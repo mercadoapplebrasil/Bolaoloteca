@@ -1164,7 +1164,7 @@ if(av && av.showModal){
 function textoJogo(j,i){ var nomes={"1":j.casa,"X":"empate","2":j.fora}, pal=j.b.length===3?"triplo (qualquer resultado)":j.b.split("").map(function(o){ return nomes[o]; }).join(" ou ");
   var pl=(j.placar||"").split(" x "), tem=pl.length===2, cab="Jogo "+(i+1)+" da Loteca "+LOTECA.concurso+"\n";
   if(j.r) return cab+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+" (encerrado)\nNosso palpite: "+pal+". "+(j.b.indexOf(j.r)>=0?"Acertamos ✅":"Erramos ❌");
-  if(j.vivo&&tem){ var rr=parcial(j); return cab+"AO VIVO"+(j.min?" · "+j.min:"")+"\n"+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+"\nNosso palpite: "+pal+". "+(j.b.indexOf(rr)>=0?"Por enquanto, batendo.":"Por enquanto, não bate."); }
+  if(j.vivo&&tem){ var g1=parseInt(pl[0],10), g2=parseInt(pl[1],10), rr=g1>g2?"1":g1<g2?"2":"X"; return cab+"AO VIVO"+(j.min?" · "+j.min:"")+"\n"+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+"\nNosso palpite: "+pal+". "+(j.b.indexOf(rr)>=0?"Por enquanto, batendo.":"Por enquanto, não bate."); }
   return cab+j.casa+" x "+j.fora+" · "+(j.quando||"")+"\nNosso palpite no bolão: "+pal+"."; }
 function compartilhar(x){ if(navigator.share){ navigator.share(x).catch(function(){}); return; }
   window.open("https://wa.me/?text="+encodeURIComponent(x.text+"\n"+x.url),"_blank","noopener"); }

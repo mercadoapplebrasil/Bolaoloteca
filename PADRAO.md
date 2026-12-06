@@ -88,9 +88,11 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 - Site novo: incluir no `CFG` do `rld.py`, rodar e testar em 320, 375, 390 e 430 px no modo app (sem estourar a largura).
 
 ## Lições da Loteca 1287 (6 pontos, 06/12/2026) — valem na montagem da 1288
+Os 14 palpites e as justificativas foram do Claude. Dois erros de critério dele: manteve "12" no Brentford x City quando o Vila perguntou pelo empate (deu 1 x 1) e sugeriu o Arsenal seco (deu 1 x 1).
 1. Duplo em jogo equilibrado leva o empate (1X ou X2). "12" só quando o empate for mesmo o menos provável dos três. Na 1287 os três "12" (jogos 2, 6 e 8) deram empate.
 2. Favorito visitante em clássico não vai seco (Real Madrid e Arsenal empataram). Se faltar verba, o duplo sai de um favorito de casa mais firme.
 3. Toda troca em relação ao que o método deu fica anotada com o motivo e quem sugeriu. Na 1287 a troca dos jogos 1 e 10 (X2 no Palmeiras, seco no Arsenal) foi sugestão do Claude, combinada com o Vila; custou 1 ponto.
 4. Ajuste manual das probabilidades só com fato novo (escalação, desfalque). Sem isso, vale o mercado.
 5. Cotas pela venda real: a carteira absorveu 8 de 12. Montar com 10 cotas ou começar a vender antes.
 6. Uma rodada não muda a régua. Revisão do método depois de uns 10 concursos medidos (1285, 1286 e 1287 já estão na planilha).
+7. Quando o Vila questionar um palpite, refazer a conta com a alternativa dele e mostrar os dois números lado a lado (chance de 14 e custo), em vez de só defender o palpite.

@@ -76,35 +76,115 @@
    "fora": "Torino",
    "quando": "Dom 06/12 · Italiano",
    "b": "1X",
-   "ini": "2026-12-06T08:30:00-03:00"
+   "ini": "2026-12-06T08:30:00-03:00",
+   "r": "X",
+   "placar": "2 x 2",
+   "gols": [
+    [
+     2,
+     "C. Casadei 13'"
+    ],
+    [
+     1,
+     "H. Traoré 35'"
+    ],
+    [
+     1,
+     "J. Messias 61'"
+    ],
+    [
+     2,
+     "P. Pellegri 89'"
+    ]
+   ]
   },
   {
    "casa": "Osasuna",
    "fora": "Elche",
    "quando": "Dom 06/12 · Espanhol",
    "b": "1X",
-   "ini": "2026-12-06T10:00:00-03:00"
+   "ini": "2026-12-06T10:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 0",
+   "gols": [
+    [
+     1,
+     "A. Oroz 3'"
+    ],
+    [
+     1,
+     "A. Budimir 50' (p)"
+    ]
+   ]
   },
   {
    "casa": "Everton",
    "fora": "Fulham",
    "quando": "Dom 06/12 · Inglês",
    "b": "12",
-   "ini": "2026-12-06T11:00:00-03:00"
+   "ini": "2026-12-06T11:00:00-03:00",
+   "r": "X",
+   "placar": "2 x 2",
+   "gols": [
+    [
+     1,
+     "T. Barry 19'"
+    ],
+    [
+     2,
+     "H. Larsson 22'"
+    ],
+    [
+     1,
+     "K. Dewsbury-Hall 68'"
+    ],
+    [
+     2,
+     "K. Tete 82'"
+    ]
+   ]
   },
   {
    "casa": "Newcastle",
    "fora": "Sunderland",
    "quando": "Dom 06/12 · Inglês",
    "b": "1",
-   "ini": "2026-12-06T11:00:00-03:00"
+   "ini": "2026-12-06T11:00:00-03:00",
+   "r": "2",
+   "placar": "0 x 1",
+   "gols": [
+    [
+     2,
+     "T. Hume 45'+5' (p)"
+    ]
+   ]
   },
   {
    "casa": "Lazio",
    "fora": "Atalanta",
    "quando": "Dom 06/12 · Italiano",
    "b": "12",
-   "ini": "2026-12-06T11:00:00-03:00"
+   "ini": "2026-12-06T11:00:00-03:00",
+   "r": "X",
+   "placar": "2 x 2",
+   "gols": [
+    [
+     2,
+     "F. Kessié 20' (p)"
+    ],
+    [
+     2,
+     "N. Krstovic 27'"
+    ],
+    [
+     1,
+     "R. Floriani 35'"
+    ],
+    [
+     1,
+     "M. Zaccagni 46'"
+    ]
+   ]
   },
   {
    "casa": "Athletic Bilbao",

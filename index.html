@@ -330,7 +330,7 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .vt{margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa)}
 .vi{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--c,#D5261F);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx)}
 .vi.eg{opacity:.7}
-.vw{display:grid;gap:6px}.vsh{grid-column:1;justify-self:end;margin-top:0;min-height:36px}
+.vw{display:grid;gap:6px}.vw>.lk{height:100%}.vwi{margin-top:12px}.vwi>.ind{margin-top:0}.links>.vw{grid-template-rows:1fr auto}.vsh{grid-column:1;justify-self:end;margin-top:0;min-height:36px}
 .vi:hover{border-color:var(--rosa)}
 .vn{font-weight:700;font-size:18px;line-height:1.25}
 .vp{font-family:Oswald,Impact,sans-serif;font-size:20px;color:var(--gold);text-align:right;white-space:nowrap}
@@ -743,7 +743,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
     <a class="lk" id="lkCx" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926" target="_blank" rel="noopener"><b>Comprar na Caixa</b><span>Página oficial dos bolões da lotérica: Vilela &amp; Granhani Ltda Me, código 001926.</span><em>loteriasonline.caixa.gov.br ›</em></a>
     <a class="lk" id="lkLo" href="https://lotoavenida.com.br/" target="_blank" rel="noopener"><b>Lotérica da Avenida</b><span>A lotérica parceira, em Pirassununga/SP. Lá estão todos os bolões abertos, com o valor da cota e quantas restam.</span><em>lotoavenida.com.br ›</em></a>
   </div>
-  <a class="lk ind" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" target="_blank" rel="sponsored noopener">
+  <a class="lk ind" id="lkTp" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" target="_blank" rel="sponsored noopener">
     <img src="/torcedor-premiado.jpg" width="84" height="84" alt="Logo do Torcedor Premiado" loading="lazy">
     <div><i>Indicação</i><b>Torcedor Premiado</b><span>Clube de sorteios por assinatura, de outra empresa: iPhone, prêmios em dinheiro e carro, com apuração pelos resultados da Loteria Federal.</span><em>Conhecer ›</em></div>
     <span class="av">Link de indicação: a gente ganha uma comissão se você assinar. Assinatura recorrente, pode cancelar quando quiser. Só para maiores de 18. Promoção da Torcedor Premiado Clube Ltda., Certificados de Autorização SPA/MF nº 04.051941/2026 e nº 04.051576/2026. Consulte os regulamentos no site deles.</span>
@@ -1209,6 +1209,14 @@ function vitrine(alvo, opt){
     lista.forEach(function(a){ alvo.appendChild(a); }); alvo.hidden=false;
   }).catch(function(){});
 }
+/* compartilhar também os cards de Comprar na Caixa, Lotérica da Avenida e Torcedor Premiado */
+(function(){ [["lkCx","Bolões da Lotérica da Avenida na Caixa","Bolões oficiais da Caixa da Lotérica da Avenida (código 001926). Dá para comprar a cota pelo site ou app das Loterias Caixa:"],
+  ["lkLo","Lotérica da Avenida","Lotérica da Avenida, em Pirassununga/SP: todos os bolões abertos, com o valor da cota e quantas restam."],
+  ["lkTp","Torcedor Premiado","Torcedor Premiado: clube de sorteios por assinatura (iPhone, prêmios em dinheiro e carro), com apuração pela Loteria Federal. Só para maiores de 18. Link de indicação:"]
+ ].forEach(function(x){ var a=document.getElementById(x[0]); if(!a) return; var w=document.createElement("div"); w.className="vw"+(x[0]==="lkTp"?" vwi":""); a.parentNode.insertBefore(w,a); w.appendChild(a);
+    var sh=document.createElement("button"); sh.type="button"; sh.className="jsh vsh"; sh.setAttribute("aria-label","Compartilhar: "+x[1]);
+    sh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'; sh.appendChild(document.createTextNode("Compartilhar"));
+    sh.addEventListener("click",function(){ compartilhar({title:x[1], text:x[2], url:a.href}); }); w.appendChild(sh); }); })();
 vitrine(document.getElementById("vit"), {excluir:["loteca"], max:4, titulo:"Abertos agora na Lotérica da Avenida",
   /* as cotas que restam vêm do dados.json da Lotérica da Avenida (fonte única, conferida na Caixa) */
   aoCarregar:function(D){ var bo=LOTECA.bolao; if(!bo) return; var m=(D.boloes||[]).filter(function(x){return x.lot==="loteca"&&x.concurso===LOTECA.concurso;})[0]; if(!m||m.restam===bo.restam) return; bo.restam=m.restam;

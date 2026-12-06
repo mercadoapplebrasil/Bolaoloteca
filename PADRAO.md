@@ -96,3 +96,11 @@ Os 14 palpites e as justificativas foram do Claude. Dois erros de critério dele
 5. Cotas pela venda real: a carteira absorveu 8 de 12. Montar com 10 cotas ou começar a vender antes.
 6. Uma rodada não muda a régua. Revisão do método depois de uns 10 concursos medidos (1285, 1286 e 1287 já estão na planilha).
 7. Quando o Vila questionar um palpite, refazer a conta com a alternativa dele e mostrar os dois números lado a lado (chance de 14 e custo), em vez de só defender o palpite.
+
+## Revisão do método depois da 1287 (06/12/2026) — conta em `fonte/revisao_metodo_1287.py`
+Medido nos 42 jogos de 1285, 1286 e 1287 (amostra pequena, serve de sinal, não de prova):
+- Empate: mercado previa 23%, saiu 29% (12 de 42). Nos jogos de favorito entre 45% e 60% (20 jogos): previa 25%, saiu 40%.
+- Favorito acima de 60% (12 jogos): previa 70% de vitória, saiu 83%. Seco nesses segue certo.
+- Regra nova do duplo ("quase empate"): se a 2ª e a 3ª opção do jogo estão a até 5 pontos uma da outra e o empate é uma delas, o duplo leva o empate. Custa pouco na chance de 14 no papel (1287: de 1 em 145 para 1 em 172) e nos três concursos nunca fez menos pontos que o método puro: 9/13/10 contra 9/13/7 (o bilhete registrado fez 8/13/6).
+- "Duplo sempre com empate" é pior: custa mais chance e fez menos na 1285.
+- Rever com 10 concursos: se o empate nos jogos de 45% a 60% continuar acima de 30%, subir o limite de 5 para 8 pontos.

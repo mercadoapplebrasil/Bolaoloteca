@@ -19,7 +19,23 @@
    "fora": "Palmeiras",
    "quando": "Dom 06/12 · Copa do Brasil",
    "b": "X2",
-   "ini": "2026-12-06T16:00:00-03:00"
+   "ini": "2026-12-06T16:00:00-03:00",
+   "r": "2",
+   "placar": "1 x 2",
+   "gols": [
+    [
+     2,
+     "J. López 26' (p)"
+    ],
+    [
+     2,
+     "J. Arias 40'"
+    ],
+    [
+     1,
+     "Wallace 79'"
+    ]
+   ]
   },
   {
    "casa": "Brentford",
@@ -279,14 +295,70 @@
    "fora": "Parma",
    "quando": "Dom 06/12 · Italiano",
    "b": "1",
-   "ini": "2026-12-06T16:45:00-03:00"
+   "ini": "2026-12-06T16:45:00-03:00",
+   "r": "1",
+   "placar": "1 x 0",
+   "gols": [
+    [
+     1,
+     "A. Jashari 83'"
+    ]
+   ]
   },
   {
    "casa": "Atlético Madrid",
    "fora": "Real Betis",
    "quando": "Dom 06/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-06T17:00:00-03:00"
+   "ini": "2026-12-06T17:00:00-03:00",
+   "r": "2",
+   "placar": "5 x 6",
+   "gols": [
+    [
+     1,
+     "M. Pubill 6'"
+    ],
+    [
+     1,
+     "G. Simeone 31'"
+    ],
+    [
+     2,
+     "Isco 39'"
+    ],
+    [
+     2,
+     "A. Ezzalzouli 46'"
+    ],
+    [
+     2,
+     "C. Hernández 51'"
+    ],
+    [
+     2,
+     "N. Deossa 55'"
+    ],
+    [
+     1,
+     "Á. Baena 64'"
+    ],
+    [
+     1,
+     "J. David 67'"
+    ],
+    [
+     1,
+     "A. Grimaldo 81' (p)"
+    ],
+    [
+     2,
+     "T. Parrott 86'"
+    ],
+    [
+     2,
+     "A. Ezzalzouli 90'+9'"
+    ]
+   ]
   }
  ],
  "analise": [
@@ -300,6 +372,12 @@
   12
  ],
  "historico": [
+  {
+   "concurso": 1287,
+   "formato": "7 duplos",
+   "chance": "1 em 173",
+   "linha": "10111000001010"
+  },
   {
    "concurso": 1286,
    "formato": "7 duplos",

@@ -80,3 +80,8 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 - Conta lucasgvilela@gmail.com. Propriedades por prefixo de URL, verificadas pelo arquivo `google5dd4744fd3b29297.html` na raiz de cada site (NÃO apagar esse arquivo) e com sitemap.xml enviado: bolaoloteca.com.br, lotoavenida.com.br, goldopeixe.com.br, mercadoapplebrasil.com.br, jcledmidia.com.br, carnitabbq.com.br.
 - carnitabbq.com.br também verificado e com sitemap (05/12). O repositório dele é **mercadoapplebrasil/Carnitabbq1, ramo main**; o antigo "carnitabbq" (gh-pages) não existe mais, não usar.
 - Site novo: colocar o mesmo arquivo na raiz, adicionar a propriedade "Prefixo do URL" e enviar o sitemap.
+
+## Botão atualizar (padrão de TODOS os sites, 05/12/2026)
+- Todo site tem um botão discreto de atualizar no topo, visível só quando aberto como app (Tela de Início), e recarrega sozinho ao voltar depois de 3 min em segundo plano.
+- bolaoloteca e lotoavenida: já no cabeçalho. goldopeixe, carnitabbq, mercadoapplebrasil e jcledmidia: gerado por `fonte/rld.py` (bloco entre `<!--rld-->` e `<!--/rld-->`; no Mercado Apple o script fica em `rld.js` por causa da CSP).
+- Site novo: incluir no `CFG` do `rld.py`, rodar e testar em 320, 375, 390 e 430 px no modo app (sem estourar a largura).

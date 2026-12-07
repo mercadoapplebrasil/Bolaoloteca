@@ -95,8 +95,8 @@ function inicio_() {
 }
 
 /* ---------- gols dos jogos do bolão da Loteca ---------- */
-var LIGAS = { "Brasileirão": "bra.1", "Copa do Brasil": "bra.copa_do_brazil", "Série B": "bra.2", "Inglês": "eng.1", "Espanhol": "esp.1", "Italiano": "ita.1", "Alemão": "ger.1", "Francês": "fra.1", "Português": "por.1", "Argentino": "arg.1" };
-function nm_(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, "").replace(/\b(de|da|do|fc|cf|club|clube)\b/g, " ").replace(/ +/g, " ").trim(); }
+var LIGAS = { "Brasileirão": "bra.1", "Copa do Brasil": "bra.copa_do_brazil", "Série B": "bra.2", "Inglês": "eng.1", "Espanhol": "esp.1", "Italiano": "ita.1", "Alemão": "ger.1", "Francês": "fra.1", "Português": "por.1", "Argentino": "arg.1", "Champions": "uefa.champions", "Intercontinental": "fifa.intercontinental_cup" };
+function nm_(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, "").replace(/\b(de|da|do|fc|cf|club|clube)\b/g, " ").replace(/\bpraga\b/g, "prague").replace(/\bmilao\b/g, "milan").replace(/ +/g, " ").trim(); }
 function igual_(a, nomes) { var b = nm_(a).replace(/ /g, ""); return nomes.some(function (n) { var c = nm_(n).replace(/ /g, ""); return c && (c === b || c.indexOf(b) >= 0 || b.indexOf(c) >= 0); }); }
 
 function gols_() {

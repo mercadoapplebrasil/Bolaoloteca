@@ -330,7 +330,8 @@ svg.dz.papo .dz-cab{animation:dz-papoc .52s ease-in-out infinite alternate}
 .vt{margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa)}
 .vi{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--c,#D5261F);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx)}
 .vi.eg{opacity:.7}
-.vw{display:grid;gap:6px}.vw>.lk{height:100%}.vwi{margin-top:12px}.vwi>.ind{margin-top:0}.links>.vw{grid-template-rows:1fr auto}.vsh{grid-column:1;justify-self:end;margin-top:0;min-height:36px}
+.vw{display:grid;gap:6px}
+.estudo{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--mut)}.vw>.lk{height:100%}.vwi{margin-top:12px}.vwi>.ind{margin-top:0}.links>.vw{grid-template-rows:1fr auto}.vsh{grid-column:1;justify-self:end;margin-top:0;min-height:36px}
 .vi:hover{border-color:var(--rosa)}
 .vn{font-weight:700;font-size:18px;line-height:1.25}
 .vp{font-family:Oswald,Impact,sans-serif;font-size:20px;color:var(--gold);text-align:right;white-space:nowrap}
@@ -583,8 +584,8 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 <div class="hero">
   <div class="w">
     <p class="eye" id="hEye">Loteca da semana</p>
-    <h1 id="hTit">Loteca <small id="hConc">Concurso 1286</small></h1>
-    <div class="d hp" id="hPremio">Prêmio estimado R$ 600 mil</div>
+    <h1 id="hTit">Loteca <small id="hConc">Concurso 1288</small></h1>
+    <div class="d hp" id="hPremio"></div>
     <p class="hs" id="hSub">14 jogos · acerte 13 ou 14 para ganhar</p>
     <div class="cd" id="hCd" hidden></div>
     <a class="final" id="final" href="#grade" hidden></a>
@@ -597,7 +598,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 
 <main>
 <section class="w" id="bolao">
-  <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca 1287</h2><p class="resumo">7 duplos · 12 cotas</p><div class="cota">R$ 28,80<small> a cota</small></div><div class="rest">Restam 11 de 12 cotas</div><div class="barra2" aria-hidden="true"><i style="width: 8%;"></i></div><p class="fim">Bolão encerrado. A conferência sai aqui depois dos jogos.</p><div class="acts"><button class="btn s2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Compartilhar</button></div></div>
+  <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca 1288</h2><p>O bolão desta semana está sendo montado.</p></div>
 </section>
 
 <section class="w zb" aria-label="Dona Zebra">
@@ -782,13 +783,13 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 <script>
 /* placar ao vivo: nos jogos em andamento, busca o placar na hora (fonte pública da ESPN). Se a fonte falhar, vale o que está no dados.json. */
 window.blVivo=function(d,cb){
-  var LIG={"Brasileirão":"bra.1","Copa do Brasil":"bra.copa_do_brazil","Série B":"bra.2","Inglês":"eng.1","Espanhol":"esp.1","Italiano":"ita.1","Alemão":"ger.1","Francês":"fra.1","Português":"por.1","Argentino":"arg.1"};
+  var LIG={"Brasileirão":"bra.1","Copa do Brasil":"bra.copa_do_brazil","Série B":"bra.2","Inglês":"eng.1","Espanhol":"esp.1","Italiano":"ita.1","Alemão":"ger.1","Francês":"fra.1","Português":"por.1","Argentino":"arg.1","Champions":"uefa.champions","Intercontinental":"fifa.intercontinental_cup"};
   var feito=false, x; function fim(){ if(feito) return; feito=true; cb(x||d); }
   try{ x=JSON.parse(JSON.stringify(d)); var ag=Date.now(), ped={};
     (x.jogos||[]).forEach(function(j){ if(j.r||!j.ini) return; var t=Date.parse(j.ini); if(isNaN(t)||ag<t-3*60000||ag>t+5*3600000) return;
       var lg=LIG[(j.quando||"").split(" · ").pop()]; if(lg) ped[lg+"|"+j.ini.slice(0,10).replace(/-/g,"")]=1; });
     var ks=Object.keys(ped); if(!ks.length||!window.fetch){ fim(); return; }
-    var nm=function(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").replace(/\b(de|da|do|fc|cf|club|clube)\b/g," ").replace(/ +/g," ").trim(); };
+    var nm=function(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").replace(/\b(de|da|do|fc|cf|club|clube)\b/g," ").replace(/\bpraga\b/g,"prague").replace(/\bmilao\b/g,"milan").replace(/ +/g," ").trim(); };
     var igual=function(a,nomes){ a=nm(a); var a1=a.split(" ")[0]; return nomes.some(function(n){ n=nm(n); if(!n) return false; var c=n.replace(/ /g,""), b=a.replace(/ /g,"");
       return c===b || c.indexOf(b)>=0 || b.indexOf(c)>=0; }); };
     var falta=ks.length, ok=0;
@@ -836,7 +837,7 @@ window.blHist=function(L){ var H=(L&&L.historico)||[], sec=document.getElementBy
     O.appendChild(li); });
   sec.hidden=false; };
 </script>
-<script type="application/json" id="dados">{"concurso": 1287, "premio": "R$ 600 mil", "especial": false, "fechamento": "2026-12-05T16:00:00-03:00", "prazos": ["Retirada na lotérica: até sábado 05/12, 12h", "Compra on-line: até sábado 05/12, 16h"], "bolao": {"formato": "7 duplos", "cotas": 12, "restam": 4, "valor": "R$ 28,80"}, "jogos": [{"casa": "Grêmio", "fora": "Palmeiras", "quando": "Dom 06/12 · Copa do Brasil", "b": "X2", "ini": "2026-12-06T16:00:00-03:00", "r": "2", "placar": "1 x 2", "gols": [[2, "J. López 26' (p)"], [2, "J. Arias 40'"], [1, "Wallace 79'"]]}, {"casa": "Brentford", "fora": "Manchester City", "quando": "Sáb 05/12 · Inglês", "b": "12", "ini": "2026-12-05T17:00:00-03:00", "r": "X", "placar": "1 x 1", "gols": [[2, "E. Haaland 45' (p)"], [1, "I. Thiago 88'"]]}, {"casa": "Barcelona", "fora": "Celta de Vigo", "quando": "Sáb 05/12 · Espanhol", "b": "1", "ini": "2026-12-05T17:00:00-03:00", "r": "1", "placar": "4 x 1", "gols": [[1, "Gavi 42'"], [1, "A. Gordon 57'"], [1, "Raphinha 68'"], [1, "Raphinha 81'"], [2, "W. Swedberg 89'"]]}, {"casa": "Genoa", "fora": "Torino", "quando": "Dom 06/12 · Italiano", "b": "1X", "ini": "2026-12-06T08:30:00-03:00", "r": "X", "placar": "2 x 2", "gols": [[2, "C. Casadei 13'"], [1, "H. Traoré 35'"], [1, "J. Messias 61'"], [2, "P. Pellegri 89'"]]}, {"casa": "Osasuna", "fora": "Elche", "quando": "Dom 06/12 · Espanhol", "b": "1X", "ini": "2026-12-06T10:00:00-03:00", "r": "1", "placar": "2 x 0", "gols": [[1, "A. Oroz 3'"], [1, "A. Budimir 50' (p)"]]}, {"casa": "Everton", "fora": "Fulham", "quando": "Dom 06/12 · Inglês", "b": "12", "ini": "2026-12-06T11:00:00-03:00", "r": "X", "placar": "2 x 2", "gols": [[1, "T. Barry 19'"], [2, "H. Larsson 22'"], [1, "K. Dewsbury-Hall 68'"], [2, "K. Tete 82'"]]}, {"casa": "Newcastle", "fora": "Sunderland", "quando": "Dom 06/12 · Inglês", "b": "1", "ini": "2026-12-06T11:00:00-03:00", "r": "2", "placar": "0 x 1", "gols": [[2, "T. Hume 45'+5' (p)"]]}, {"casa": "Lazio", "fora": "Atalanta", "quando": "Dom 06/12 · Italiano", "b": "12", "ini": "2026-12-06T11:00:00-03:00", "r": "X", "placar": "2 x 2", "gols": [[2, "F. Kessié 20' (p)"], [2, "N. Krstovic 27'"], [1, "R. Floriani 35'"], [1, "M. Zaccagni 46'"]]}, {"casa": "Athletic Bilbao", "fora": "Real Madrid", "quando": "Dom 06/12 · Espanhol", "b": "2", "ini": "2026-12-06T12:15:00-03:00", "r": "X", "placar": "1 x 1", "gols": [[1, "A. Laporte 51'"], [2, "D. Huijsen 56'"]]}, {"casa": "Tottenham", "fora": "Arsenal", "quando": "Dom 06/12 · Inglês", "b": "2", "ini": "2026-12-06T13:30:00-03:00", "r": "X", "placar": "1 x 1", "gols": [[1, "M. Kudus 37'"], [2, "G. Magalhães 74'"]]}, {"casa": "Juventus", "fora": "Udinese", "quando": "Dom 06/12 · Italiano", "b": "1", "ini": "2026-12-06T14:00:00-03:00", "r": "1", "placar": "4 x 0", "gols": [[1, "C. Kabasele 17' (contra)"], [1, "N. Woltemade 51'"], [1, "K. Alajbegovic 77'"], [1, "J. Boga 80'"]]}, {"casa": "Getafe", "fora": "Valencia", "quando": "Dom 06/12 · Espanhol", "b": "1X", "ini": "2026-12-06T14:30:00-03:00", "r": "2", "placar": "0 x 3", "gols": [[2, "Pepelu 65' (p)"], [2, "A. Danjuma 68'"], [2, "A. Danjuma 78'"]]}, {"casa": "Milan", "fora": "Parma", "quando": "Dom 06/12 · Italiano", "b": "1", "ini": "2026-12-06T16:45:00-03:00", "r": "1", "placar": "1 x 0", "gols": [[1, "A. Jashari 83'"]]}, {"casa": "Atlético Madrid", "fora": "Real Betis", "quando": "Dom 06/12 · Espanhol", "b": "1", "ini": "2026-12-06T17:00:00-03:00", "r": "2", "placar": "5 x 6", "gols": [[1, "M. Pubill 6'"], [1, "G. Simeone 31'"], [2, "Isco 39'"], [2, "A. Ezzalzouli 46'"], [2, "C. Hernández 51'"], [2, "N. Deossa 55'"], [1, "Á. Baena 64'"], [1, "J. David 67'"], [1, "A. Grimaldo 81' (p)"], [2, "T. Parrott 86'"], [2, "A. Ezzalzouli 90'+9'"]]}], "analise": ["Rodada quase toda europeia, com a final da Copa do Brasil fechando o domingo, às quatro da tarde, em Brasília.", "Os favoritos mais firmes são Barcelona, Milan e Juventus, todos jogando em casa.", "Os jogos mais abertos são Everton contra Fulham, Getafe contra Valencia e Genoa contra Torino."], "zebras": [4, 6, 12], "historico": [{"concurso": 1287, "formato": "7 duplos", "chance": "1 em 173", "linha": "10111000001010"}, {"concurso": 1286, "formato": "7 duplos", "chance": "1 em 149", "linha": "11111110111111"}, {"concurso": 1285, "formato": "2 triplos + 4 duplos", "chance": "1 em 605", "linha": "10001111011100"}]}</script>
+<script type="application/json" id="dados">{"concurso": 1288, "premio": "", "especial": false, "estudo": true, "fechamento": "2026-12-08T13:00:00-03:00", "prazos": ["Compra on-line: até terça 08/12, 13h"], "bolao": null, "jogos": [{"casa": "Palmeiras", "fora": "Toluca", "quando": "Qua 09/12 · Intercontinental", "b": "1X2", "ini": "2026-12-09T14:00:00-03:00"}, {"casa": "Viking", "fora": "Feyenoord", "quando": "Ter 08/12 · Champions", "b": "12", "ini": "2026-12-08T14:45:00-03:00"}, {"casa": "Roma", "fora": "Sporting", "quando": "Ter 08/12 · Champions", "b": "1", "ini": "2026-12-08T17:00:00-03:00"}, {"casa": "Aston Villa", "fora": "PSG", "quando": "Ter 08/12 · Champions", "b": "2", "ini": "2026-12-08T17:00:00-03:00"}, {"casa": "Barcelona", "fora": "Manchester City", "quando": "Ter 08/12 · Champions", "b": "1", "ini": "2026-12-08T17:00:00-03:00"}, {"casa": "Bayern de Munique", "fora": "Slavia Praga", "quando": "Ter 08/12 · Champions", "b": "1", "ini": "2026-12-08T17:00:00-03:00"}, {"casa": "Manchester United", "fora": "RB Leipzig", "quando": "Ter 08/12 · Champions", "b": "1", "ini": "2026-12-08T17:00:00-03:00"}, {"casa": "Napoli", "fora": "Club Brugge", "quando": "Ter 08/12 · Champions", "b": "1", "ini": "2026-12-08T17:00:00-03:00"}, {"casa": "Real Betis", "fora": "Como", "quando": "Qua 09/12 · Champions", "b": "12", "ini": "2026-12-09T14:45:00-03:00"}, {"casa": "Arsenal", "fora": "Real Madrid", "quando": "Qua 09/12 · Champions", "b": "12", "ini": "2026-12-09T17:00:00-03:00"}, {"casa": "Dortmund", "fora": "Inter de Milão", "quando": "Qua 09/12 · Champions", "b": "12", "ini": "2026-12-09T17:00:00-03:00"}, {"casa": "LASK", "fora": "Fenerbahçe", "quando": "Qua 09/12 · Champions", "b": "1X2", "ini": "2026-12-09T17:00:00-03:00"}, {"casa": "Liverpool", "fora": "Porto", "quando": "Qua 09/12 · Champions", "b": "1", "ini": "2026-12-09T17:00:00-03:00"}, {"casa": "PSV", "fora": "Atlético de Madrid", "quando": "Qua 09/12 · Champions", "b": "2", "ini": "2026-12-09T17:00:00-03:00"}], "analise": ["Rodada de Champions League na terça e na quarta, mais Palmeiras x Toluca pela Copa Intercontinental, em Doha.", "Os favoritos mais firmes são Bayern, Liverpool e Roma, todos jogando em casa.", "Os jogos mais abertos são Palmeiras x Toluca, Dortmund x Inter e LASK x Fenerbahçe."], "zebras": [1, 11, 12], "historico": [{"concurso": 1287, "formato": "7 duplos", "chance": "1 em 173", "linha": "10111000001010"}, {"concurso": 1286, "formato": "7 duplos", "chance": "1 em 149", "linha": "11111110111111"}, {"concurso": 1285, "formato": "2 triplos + 4 duplos", "chance": "1 em 605", "linha": "10001111011100"}]}</script>
 <script>
 /* ====== EDITAR AQUI ====== */
 var CONFIG = {
@@ -1012,8 +1013,9 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
 (function(){ // palpite do bolão na grade, com o selo da turma
   if(TESTE || !J.some(function(j){return j.b;})) return;
   var li=document.querySelectorAll("#listaGrade > li");
+  if(LOTECA.estudo){ var lg0=document.getElementById("listaGrade"); if(lg0&&!document.getElementById("estudoNota")){ var nt=el("p","estudo","Palpites em estudo: o bilhete ainda não foi registrado e pode mudar até o fechamento."); nt.id="estudoNota"; lg0.parentNode.insertBefore(nt,lg0); } }
   J.forEach(function(j,i){ if(!j.b||!li[i]) return;
-    var v=el("div","vol"); v.appendChild(el("span",null,"Nosso palpite"));
+    var v=el("div","vol"); v.appendChild(el("span",null,LOTECA.estudo?"Palpite em estudo":"Nosso palpite"));
     var rr=j.r||(j.vivo?parcial(j):""), pv=j.r?"":" pv";
     ["1","X","2"].forEach(function(o){ v.appendChild(el("i", ((j.b.indexOf(o)>=0?"on":"")+(rr===o?" res"+pv:"")).trim(), o)); });
     if(rr){ var ok=j.b.indexOf(rr)>=0; v.appendChild(el("b", (ok?"ok":"er")+pv, j.r ? (ok?"✓ Acertamos":"✗ Erramos") : (ok?"Agora: batendo":"Agora: ainda não bate"))); }
@@ -1024,10 +1026,10 @@ function tagBicho(k,extra){ var d=el("div","tag "+k); d.innerHTML=BICHO[k]; var 
     sh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'; sh.appendChild(document.createTextNode("Compartilhar"));
     sh.addEventListener("click",function(){ compartilhar({title:j.casa+" x "+j.fora, text:textoJogo(j,i), url:CONFIG.site+"/"}); });
     li[i].appendChild(sh);
-    var t = j.b.length===3 ? tagBicho("zeb","Jogo aberto. Fomos de triplo.")
+    var t = j.b.length===3 ? tagBicho("zeb",(LOTECA.estudo?"Jogo aberto. Pensando em triplo.":"Jogo aberto. Fomos de triplo."))
           : j.b==="1" ? tagBicho("dono","Confiamos no "+j.casa+" em casa.")
           : j.b==="2" ? tagBicho("cav","O "+j.fora+" entra e leva.")
-          : j.b.indexOf("X")>=0 ? tagBicho("bic","Pode empatar. Fomos de duplo.") : null;
+          : j.b.indexOf("X")>=0 ? tagBicho("bic",(LOTECA.estudo?"Pode empatar. Pensando em duplo.":"Pode empatar. Fomos de duplo.")) : null;
     if(t && !j.r && !j.vivo) li[i].appendChild(t); });
   var com=J.filter(function(j){return j.r&&j.b;}), ac=com.filter(function(j){return j.b.indexOf(j.r)>=0;}).length, cf=document.getElementById("conf");
   var viv=J.filter(function(j){return !j.r&&j.vivo&&j.placar;}).length, er=com.length-ac, falt=J.length-com.length;
@@ -1166,7 +1168,7 @@ function textoJogo(j,i){ var nomes={"1":j.casa,"X":"empate","2":j.fora}, pal=j.b
   var pl=(j.placar||"").split(" x "), tem=pl.length===2, cab="Jogo "+(i+1)+" da Loteca "+LOTECA.concurso+"\n";
   if(j.r) return cab+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+" (encerrado)\nNosso palpite: "+pal+". "+(j.b.indexOf(j.r)>=0?"Acertamos ✅":"Erramos ❌");
   if(j.vivo&&tem){ var g1=parseInt(pl[0],10), g2=parseInt(pl[1],10), rr=g1>g2?"1":g1<g2?"2":"X"; return cab+"AO VIVO"+(j.min?" · "+j.min:"")+"\n"+j.casa+" "+pl[0]+" x "+pl[1]+" "+j.fora+"\nNosso palpite: "+pal+". "+(j.b.indexOf(rr)>=0?"Por enquanto, batendo.":"Por enquanto, não bate."); }
-  return cab+j.casa+" x "+j.fora+" · "+(j.quando||"")+"\nNosso palpite no bolão: "+pal+"."; }
+  return cab+j.casa+" x "+j.fora+" · "+(j.quando||"")+(LOTECA.estudo?"\nPalpite em estudo: ":"\nNosso palpite no bolão: ")+pal+"."; }
 function compartilhar(x){ if(navigator.share){ navigator.share(x).catch(function(){}); return; }
   window.open("https://wa.me/?text="+encodeURIComponent(x.text+"\n"+x.url),"_blank","noopener"); }
 /* vitrine: bolões abertos agora, lidos da Lotérica da Avenida */
@@ -1259,7 +1261,7 @@ function ligaSom(b,au,inicia,ativo){
     else L.jogos.forEach(function(j){ if(j.b&&j.b.length>=2&&ab.length<3) ab.push(j.casa+" x "+j.fora); });
     if(ab.length) F.push("Onde pode dar zebra nessa rodada? "+lista(ab,3)+". Nesses a gente se protegeu!");
     var q=[]; if(nt) q.push(nt+(nt>1?" triplos":" triplo")); if(nd) q.push(nd+(nd>1?" duplos":" duplo"));
-    if(q.length) F.push("O nosso bolão vai com "+q.join(" e ")+". Se der zebra, eu avisei!");
+    if(q.length) F.push((L.estudo?"Estamos pensando em ":"O nosso bolão vai com ")+q.join(" e ")+". Se der zebra, eu avisei!");
     if(L.falas) F=F.concat(L.falas);
     return F.length?F:["Aqui o palpite é sério. Se der zebra, eu avisei!"]; }
   function show(comVoz){

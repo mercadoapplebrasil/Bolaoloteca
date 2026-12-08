@@ -2,15 +2,15 @@
  "concurso": 1288,
  "premio": "R$ 1 milhão",
  "especial": false,
- "fechamento": "2026-12-08T12:40:00-03:00",
+ "fechamento": "2026-12-08T13:00:00-03:00",
  "prazos": [
   "Compra on-line: até terça 08/12, 13h"
  ],
  "bolao": {
-  "formato": "5 duplos + 1 triplo",
+  "formato": "8 simples + 5 duplos + 1 triplo",
   "cotas": 7,
-  "valor": "R$ 37,03",
-  "restam": 0
+  "valor": "R$ 37,07",
+  "restam": 2
  },
  "jogos": [
   {

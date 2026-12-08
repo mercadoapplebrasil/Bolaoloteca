@@ -25,49 +25,168 @@
    "fora": "Feyenoord",
    "quando": "Ter 08/12 · Champions",
    "b": "12",
-   "ini": "2026-12-08T14:45:00-03:00"
+   "ini": "2026-12-08T14:45:00-03:00",
+   "r": "1",
+   "placar": "3 x 2",
+   "gols": [
+    [
+     1,
+     "Askildsen 13'"
+    ],
+    [
+     1,
+     "Christiansen 19'"
+    ],
+    [
+     2,
+     "Read 25'"
+    ],
+    [
+     1,
+     "Stensness 77'"
+    ],
+    [
+     2,
+     "Valente 87'"
+    ]
+   ]
   },
   {
    "casa": "Roma",
    "fora": "Sporting",
    "quando": "Ter 08/12 · Champions",
    "b": "1",
-   "ini": "2026-12-08T17:00:00-03:00"
+   "ini": "2026-12-08T17:00:00-03:00",
+   "r": "X",
+   "placar": "0 x 0",
+   "gols": []
   },
   {
    "casa": "Aston Villa",
    "fora": "PSG",
    "quando": "Ter 08/12 · Champions",
    "b": "2",
-   "ini": "2026-12-08T17:00:00-03:00"
+   "ini": "2026-12-08T17:00:00-03:00",
+   "r": "X",
+   "placar": "1 x 1",
+   "gols": [
+    [
+     1,
+     "Goretzka 35'"
+    ],
+    [
+     2,
+     "Pacho 88'"
+    ]
+   ]
   },
   {
    "casa": "Barcelona",
    "fora": "Manchester City",
    "quando": "Ter 08/12 · Champions",
    "b": "1",
-   "ini": "2026-12-08T17:00:00-03:00"
+   "ini": "2026-12-08T17:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1",
+   "gols": [
+    [
+     1,
+     "Fermín López 34'"
+    ],
+    [
+     2,
+     "Haaland 73'"
+    ],
+    [
+     1,
+     "Raphinha 78'"
+    ]
+   ]
   },
   {
    "casa": "Bayern de Munique",
    "fora": "Slavia Praga",
    "quando": "Ter 08/12 · Champions",
    "b": "1",
-   "ini": "2026-12-08T17:00:00-03:00"
+   "ini": "2026-12-08T17:00:00-03:00",
+   "r": "2",
+   "placar": "3 x 5",
+   "gols": [
+    [
+     1,
+     "Ito 5'"
+    ],
+    [
+     2,
+     "Jurásek 19'"
+    ],
+    [
+     2,
+     "Kubiak 40'"
+    ],
+    [
+     2,
+     "Jurásek 45+1'"
+    ],
+    [
+     1,
+     "Karl 49'"
+    ],
+    [
+     2,
+     "Kubiak 64'"
+    ],
+    [
+     1,
+     "Olise 76'"
+    ],
+    [
+     2,
+     "Suleiman 78'"
+    ]
+   ]
   },
   {
    "casa": "Manchester United",
    "fora": "RB Leipzig",
    "quando": "Ter 08/12 · Champions",
    "b": "1",
-   "ini": "2026-12-08T17:00:00-03:00"
+   "ini": "2026-12-08T17:00:00-03:00",
+   "r": "X",
+   "placar": "1 x 1",
+   "gols": [
+    [
+     1,
+     "Mount 33'"
+    ],
+    [
+     2,
+     "Baku 63'"
+    ]
+   ]
   },
   {
    "casa": "Napoli",
    "fora": "Club Brugge",
    "quando": "Ter 08/12 · Champions",
    "b": "1",
-   "ini": "2026-12-08T17:00:00-03:00"
+   "ini": "2026-12-08T17:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1",
+   "gols": [
+    [
+     1,
+     "Højlund 10'"
+    ],
+    [
+     2,
+     "Tresoldi 36'"
+    ],
+    [
+     1,
+     "De Bruyne 81' (pênalti)"
+    ]
+   ]
   },
   {
    "casa": "Real Betis",

@@ -7,6 +7,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - `concurso`, `premio`, `fechamento` (sábado 16h), `prazos`, `bolao` (formato, cotas, restam, valor).
 - 14 jogos com `casa`, `fora`, `quando`, `ini` (horário de Brasília) e `b` (palpite do bolão).
 - `analise` e `zebras` da turma da Dona Zebra.
+- O valor da cota vale o do bilhete: a Caixa corta (não arredonda) a cota e a tarifa no centavo e cobra o resíduo na última cota. Na 1288 a conta dava R$ 37,03 e o bilhete saiu R$ 37,01 (R$ 27,42 + R$ 9,59).
 - Antes do registro na Caixa: `bolao.registrado: false` e sem `restam` — o cartão mostra a nota de registro e o botão "On-line em breve". Quando o Vila avisar que registrou: `python3 fonte/bolao_registro.py <restam> "<valor da cota na Caixa>"` (tira o registrado, grava restam e valor e publica o aviso.json "à venda"), depois commit e push.
 - OBRIGATÓRIO antes dos jogos: conferir se os 14 confrontos casam com os nomes da fonte do placar ao vivo (ESPN), um por um. Nome que não casa fica sem placar no site e sem notificação (aconteceu com "Celta de Vigo" em 05/12).
 

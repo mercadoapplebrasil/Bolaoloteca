@@ -10,7 +10,7 @@
   "formato": "8 simples + 5 duplos + 1 triplo",
   "cotas": 7,
   "valor": "R$ 37,07",
-  "restam": 2
+  "restam": 0
  },
  "jogos": [
   {
@@ -141,5 +141,6 @@
    "chance": "1 em 605",
    "linha": "10001111011100"
   }
- ]
+ ],
+ "encerrado": true
 }

@@ -516,6 +516,16 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 
 #tma{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#8F887D;margin-left:auto;margin-right:-6px} #tma + #rld{margin-left:0}#tma svg{width:20px;height:20px}
 </style>
+<style id="telaLarga">
+/* computador: aproveita a largura; no celular nada muda */
+@media(min-width:1000px){
+ .w{max-width:1120px}
+ #listaGrade,#listaPal,#listaPovo{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:stretch}
+ #listaGrade>li,#listaPal>li,#listaPovo>li{align-content:start}
+ #listaGrade>li,#listaPal>li,#listaPovo>li{min-width:0}
+ .hlist{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+}
+</style>
 </head>
 <body>
 

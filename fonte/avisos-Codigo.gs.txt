@@ -31,7 +31,15 @@ function doPost(e) {
     var m = ep.match(/^https:\/\/([^\/]+)\//);
     if (!S || !m || ep.length > 900 || !HOSTS.some(function (h) { return m[1] === h || m[1].slice(-h.length - 1) === "." + h; })) throw 0;
     var P = PropertiesService.getScriptProperties(), k = S.p + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ep));
-    if (d.acao === "sai") P.deleteProperty(k); else P.setProperty(k, ep);
+    if (d.acao === "sai") { P.deleteProperty(k); P.deleteProperty("o_" + k); }
+    else {
+      P.setProperty(k, ep);
+      /* preferências: d.off = lista dos tipos de aviso que este aparelho NÃO quer receber */
+      if (d.off !== undefined) {
+        var off = (Array.isArray(d.off) ? d.off : []).filter(function (t) { return /^[a-z]{2,12}$/.test(t); }).slice(0, 8).join(",");
+        if (off) P.setProperty("o_" + k, off); else P.deleteProperty("o_" + k);
+      }
+    }
   } catch (x) {}
   return ContentService.createTextOutput("ok");
 }
@@ -58,16 +66,17 @@ function publicados_() {
       var a = JSON.parse(r.getContentText()), ant = P.getProperty(S.u);
       if (!a.id || a.id === ant) return;
       P.setProperty(S.u, String(a.id));
-      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url });   /* na primeira vez só anota */
+      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url }, /^[a-z]{2,12}$/.test(a.tipo || "") ? a.tipo : (n === "santos" ? "noticia" : "aviso"));   /* na primeira vez só anota */
     } catch (x) {}
   });
 }
 
 /* guarda o texto (o celular busca aqui na hora de mostrar) e dispara */
-function avisa_(nome, a) {
+/* tipo: texto ou lista; quem desligou todos os tipos do aviso não recebe */
+function avisa_(nome, a, tipo) {
   a.id = String(Date.now());
   PropertiesService.getScriptProperties().setProperty("aviso_" + nome, JSON.stringify(a));
-  enviar_(SITES[nome].p);
+  enviar_(SITES[nome].p, tipo);
 }
 
 function dados_(nome) {
@@ -90,7 +99,7 @@ function inicio_() {
   });
   Object.keys(porHora).forEach(function (q) {
     var key = "k_" + D.concurso + "_" + q; if (P.getProperty(key)) return; P.setProperty(key, "1");
-    avisa_("loteca", { titulo: "⚽ Bola rolando na Loteca " + D.concurso + "!", texto: porHora[q].join("\n"), url: "/#grade" });
+    avisa_("loteca", { titulo: "⚽ Bola rolando na Loteca " + D.concurso + "!", texto: porHora[q].join("\n"), url: "/#grade" }, "inicio");
   });
 }
 
@@ -148,7 +157,8 @@ function gols_() {
     : fins.length && !msgs.length ? (fins.length === 1 ? "🏁 Fim de jogo" : "🏁 Fim dos jogos")
     : !fins.length && msgs.length === 1 ? (times[0] ? "⚽ Gol do " + times[0] + "!" : "🚫 Gol anulado")
     : "⚽ Loteca " + D.concurso;
-  avisa_("loteca", { titulo: titulo, texto: linhas.join("\n"), url: "/#grade" });
+  var tipos = []; if (msgs.length) tipos.push("gol"); if (fins.length || resumo.length) tipos.push("fim");
+  avisa_("loteca", { titulo: titulo, texto: linhas.join("\n"), url: "/#grade" }, tipos);
 }
 
 /* resumo do dia: sai junto com o fim do último jogo do dia */
@@ -188,7 +198,7 @@ function sorteios_() {
     D.boloes.forEach(function (b) { if (b.quando !== q || b.lot === "loteca" || !SLUG[b.lot]) return; if (!pend.some(function (x) { return x.lot === b.lot && x.c === b.concurso; })) pend.push({ lot: b.lot, c: b.concurso, t: Date.parse(q) }); });
     P.setProperty("pend", JSON.stringify(pend));
     var L = porHora[q];
-    avisa_("avenida", { titulo: "🍀 Hora do sorteio!", texto: (L.length === 1 ? "Começa agora: " : "Começam agora: ") + L.join(", ") + ". Boa sorte a quem está nos bolões!", url: "/boloes/" });
+    avisa_("avenida", { titulo: "🍀 Hora do sorteio!", texto: (L.length === 1 ? "Começa agora: " : "Começam agora: ") + L.join(", ") + ". Boa sorte a quem está nos bolões!", url: "/boloes/" }, "sorteio");
   });
 }
 
@@ -231,19 +241,22 @@ function resultados_() {
   P.setProperty("pend", JSON.stringify(resto));
   if (!linhas.length) return;
   var corpo = linhas.length === 1 ? linhas[0][1] : linhas.map(function (l) { return l[0] + ": " + l[1]; }).join("\n");
-  avisa_("avenida", { titulo: linhas.length === 1 ? "🍀 Resultado " + linhas[0][0] : "🍀 Resultados dos sorteios", texto: corpo + "\nEstamos conferindo os bolões. Resultado oficial no site da Caixa.", url: "/boloes/" });
+  avisa_("avenida", { titulo: linhas.length === 1 ? "🍀 Resultado " + linhas[0][0] : "🍀 Resultados dos sorteios", texto: corpo + "\nEstamos conferindo os bolões. Resultado oficial no site da Caixa.", url: "/boloes/" }, "resultado");
 }
 
-function enviar_(pre) {
+function enviar_(pre, tipo) {
+  var tipos = tipo ? [].concat(tipo) : [];
   chaves_();
   var P = PropertiesService.getScriptProperties(), todos = P.getProperties(), tok = {}, ok = 0;
   Object.keys(todos).forEach(function (k) {
     if (k.indexOf(pre) !== 0) return;
+    var off = todos["o_" + k];
+    if (off && tipos.length && tipos.every(function (t) { return ("," + off + ",").indexOf("," + t + ",") >= 0; })) return;
     var ep = todos[k], aud = ep.match(/^https:\/\/[^\/]+/)[0];
     if (!tok[aud]) tok[aud] = jwt_(aud);
     try {
       var c = UrlFetchApp.fetch(ep, { method: "post", muteHttpExceptions: true, headers: { TTL: "43200", Urgency: "normal", Authorization: "vapid t=" + tok[aud] + ", k=" + PUB } }).getResponseCode();
-      if (c === 404 || c === 410) P.deleteProperty(k); else if (c < 300) ok++;
+      if (c === 404 || c === 410) { P.deleteProperty(k); P.deleteProperty("o_" + k); } else if (c < 300) ok++;
     } catch (x) {}
   });
   Logger.log(pre + " enviados: " + ok);

@@ -115,7 +115,14 @@ Medido nos 42 jogos de 1285, 1286 e 1287 (amostra pequena, serve de sinal, não 
 - Sites que eram só escuros (Mercado Apple e JC LED) ganharam o claro e um botão "Modo escuro" no rodapé; no Mercado Apple o script do tema é o tema.js, por causa da CSP.
 - Time no Vermelho: o padrão está no gerador (scripts/gerar-paginas.mjs, TEMA_INI); mexer lá, não só nas páginas.
 
-## Lições da Loteca 1288 (em aberto: juntar com os jogos de quarta 09/12 e rever com o Vila antes da 1289)
+## ANTES DE MONTAR A PRÓXIMA LOTECA (ler primeiro; o Vila pediu em 09/12/2026)
+1. Seco só com favorito acima de 50%. Abaixo disso o jogo leva cobertura; se faltar, ela sai do duplo "12" mais folgado.
+2. Mostrar dois jogos lado a lado antes de fechar, com chance de 14 e custo: o do método puro e um com mais empates cobertos. O Vila escolhe.
+3. Olhar desfalques e escalação dos secos mais fracos antes de fechar (o United da 1288 tinha seis fora e ficou seco).
+4. Formato e número de cotas fechados na véspera, não na madrugada do registro.
+5. Nota da 1288: 4 de 10 (palpites 3, operação 8). 1287 e 1288 fecharam com 6 acertos e empates bem acima do esperado.
+
+## Lições da Loteca 1288 (fechada em 09/12/2026)
 Terça 08/12: 3 acertos em 7 (esperado 4,35; ficar em 3 ou menos tinha 24% de chance). O bilhete era o ótimo do método (1 em 320).
 1. Três dos quatro erros foram empate em jogo seco (Roma, Aston Villa x PSG, United); eram esperados 1,4 empates nos 7 jogos e vieram 3. O quarto foi zebra de 5% (Slavia no Bayern).
 2. Os dois secos abaixo de 50% que erraram (United 49%, PSG 52% fora... e United com 6 desfalques já conhecidos) terminaram empatados. O método trata todo seco igual.

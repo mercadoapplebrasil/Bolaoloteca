@@ -123,6 +123,11 @@ Terça 08/12: 3 acertos em 7 (esperado 4,35; ficar em 3 ou menos tinha 24% de ch
 4. Para a 1289, montar dois jogos lado a lado (chance de 14 e custo): método puro e um com mais empates cobertos.
 5. A regra do quase empate (1287) não entrou em nenhum jogo da 1288: nos cinco duplos o visitante estava bem à frente do empate.
 6. Valor da cota: o da Caixa corta centavos (R$ 37,01, não R$ 37,03).
+Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
+7. Empates: 6 nos 14 jogos (esperado cerca de 3,3). Dos 8 erros, 6 foram empate; os outros 2 foram zebra de visitante (Slavia no Bayern, Porto no Liverpool).
+8. Os duplos "12" acertaram 3 de 5 (Viking, Arsenal, Dortmund); os dois que erraram (Betis, LASK) deram empate. O triplo acertou.
+9. Secos: acertaram Barcelona (49%) e Napoli (56%); erraram Roma (66%), PSG (52%), Bayern (86%), United (49%), Liverpool (65%), Atlético (49%). Ou seja, 2 acertos em 8 secos.
+10. Duas rodadas seguidas com 6 acertos e empates bem acima do esperado. Com 28 jogos ainda é pouco para dizer que o mercado erra o empate, mas reforça as propostas 3 e 4: seco só acima de 50% e comparar um jogo com mais empates cobertos.
 
 ## Configurar notificações por tipo (desde 09/12/2026)
 - Bolão Loteca, Lotérica da Avenida (início e /boloes/) e Gol do Peixe têm o menu "Configurar notificações" antes do rodapé, só para quem já ativou. Bloco <!--ntfcfg-->, posto pelo fonte/ntfcfg.py (arquivo e site).

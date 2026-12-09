@@ -219,35 +219,127 @@
    "fora": "Real Madrid",
    "quando": "Qua 09/12 · Champions",
    "b": "12",
-   "ini": "2026-12-09T17:00:00-03:00"
+   "ini": "2026-12-09T17:00:00-03:00",
+   "r": "2",
+   "placar": "2 x 4",
+   "gols": [
+    [
+     2,
+     "Mbappé 2'"
+    ],
+    [
+     2,
+     "Diomande 4'"
+    ],
+    [
+     1,
+     "Ødegaard 13'"
+    ],
+    [
+     2,
+     "Mbappé 19'"
+    ],
+    [
+     1,
+     "Gyökeres 38'"
+    ],
+    [
+     2,
+     "Bellingham 45+3'"
+    ]
+   ]
   },
   {
    "casa": "Dortmund",
    "fora": "Inter de Milão",
    "quando": "Qua 09/12 · Champions",
    "b": "12",
-   "ini": "2026-12-09T17:00:00-03:00"
+   "ini": "2026-12-09T17:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1",
+   "gols": [
+    [
+     2,
+     "Dimarco 44'"
+    ],
+    [
+     1,
+     "Guirassy 63' (pênalti)"
+    ],
+    [
+     1,
+     "Beier 90+5'"
+    ]
+   ]
   },
   {
    "casa": "LASK",
    "fora": "Fenerbahçe",
    "quando": "Qua 09/12 · Champions",
    "b": "12",
-   "ini": "2026-12-09T17:00:00-03:00"
+   "ini": "2026-12-09T17:00:00-03:00",
+   "r": "X",
+   "placar": "2 x 2",
+   "gols": [
+    [
+     2,
+     "Guendouzi 26'"
+    ],
+    [
+     1,
+     "Adeniran 58'"
+    ],
+    [
+     2,
+     "Greenwood 76'"
+    ],
+    [
+     1,
+     "Lang 83'"
+    ]
+   ]
   },
   {
    "casa": "Liverpool",
    "fora": "Porto",
    "quando": "Qua 09/12 · Champions",
    "b": "1",
-   "ini": "2026-12-09T17:00:00-03:00"
+   "ini": "2026-12-09T17:00:00-03:00",
+   "r": "2",
+   "placar": "1 x 2",
+   "gols": [
+    [
+     1,
+     "Wirtz 60'"
+    ],
+    [
+     2,
+     "Pepê 80'"
+    ],
+    [
+     2,
+     "Borja Sainz 89'"
+    ]
+   ]
   },
   {
    "casa": "PSV",
    "fora": "Atlético de Madrid",
    "quando": "Qua 09/12 · Champions",
    "b": "2",
-   "ini": "2026-12-09T17:00:00-03:00"
+   "ini": "2026-12-09T17:00:00-03:00",
+   "r": "X",
+   "placar": "1 x 1",
+   "gols": [
+    [
+     2,
+     "Grimaldo 20' (pênalti)"
+    ],
+    [
+     1,
+     "Pepi 85'"
+    ]
+   ]
   }
  ],
  "analise": [
@@ -261,6 +353,12 @@
   12
  ],
  "historico": [
+  {
+   "concurso": 1288,
+   "formato": "5 duplos + 1 triplo",
+   "chance": "1 em 320",
+   "linha": "11001001011000"
+  },
   {
    "concurso": 1287,
    "formato": "7 duplos",

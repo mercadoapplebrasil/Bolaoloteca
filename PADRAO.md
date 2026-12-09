@@ -114,3 +114,12 @@ Medido nos 42 jogos de 1285, 1286 e 1287 (amostra pequena, serve de sinal, não 
 - Não usar a preferência do sistema (prefers-color-scheme) para decidir o padrão.
 - Sites que eram só escuros (Mercado Apple e JC LED) ganharam o claro e um botão "Modo escuro" no rodapé; no Mercado Apple o script do tema é o tema.js, por causa da CSP.
 - Time no Vermelho: o padrão está no gerador (scripts/gerar-paginas.mjs, TEMA_INI); mexer lá, não só nas páginas.
+
+## Lições da Loteca 1288 (em aberto: juntar com os jogos de quarta 09/12 e rever com o Vila antes da 1289)
+Terça 08/12: 3 acertos em 7 (esperado 4,35; ficar em 3 ou menos tinha 24% de chance). O bilhete era o ótimo do método (1 em 320).
+1. Três dos quatro erros foram empate em jogo seco (Roma, Aston Villa x PSG, United); eram esperados 1,4 empates nos 7 jogos e vieram 3. O quarto foi zebra de 5% (Slavia no Bayern).
+2. Os dois secos abaixo de 50% que erraram (United 49%, PSG 52% fora... e United com 6 desfalques já conhecidos) terminaram empatados. O método trata todo seco igual.
+3. Proposta para a 1289 (a confirmar com o Vila): nenhum seco abaixo de 50%; se faltar cobertura, ela sai do duplo "12" mais folgado. Mostrar quanto isso custa em chance de 14.
+4. Para a 1289, montar dois jogos lado a lado (chance de 14 e custo): método puro e um com mais empates cobertos.
+5. A regra do quase empate (1287) não entrou em nenhum jogo da 1288: nos cinco duplos o visitante estava bem à frente do empate.
+6. Valor da cota: o da Caixa corta centavos (R$ 37,01, não R$ 37,03).

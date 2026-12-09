@@ -123,3 +123,9 @@ Terça 08/12: 3 acertos em 7 (esperado 4,35; ficar em 3 ou menos tinha 24% de ch
 4. Para a 1289, montar dois jogos lado a lado (chance de 14 e custo): método puro e um com mais empates cobertos.
 5. A regra do quase empate (1287) não entrou em nenhum jogo da 1288: nos cinco duplos o visitante estava bem à frente do empate.
 6. Valor da cota: o da Caixa corta centavos (R$ 37,01, não R$ 37,03).
+
+## Configurar notificações por tipo (desde 09/12/2026)
+- Bolão Loteca, Lotérica da Avenida (início e /boloes/) e Gol do Peixe têm o menu "Configurar notificações" antes do rodapé, só para quem já ativou. Bloco <!--ntfcfg-->, posto pelo fonte/ntfcfg.py (arquivo e site).
+- Tipos: loteca = inicio, gol, fim, aviso · avenida = sorteio, resultado, aviso · santos = noticia, jogo.
+- A escolha fica no Apps Script (propriedade "o_" + chave do inscrito = tipos desligados) e o envio pula quem desligou todos os tipos daquele aviso. Versão 5 da implantação.
+- aviso.json aceita "tipo"; sem tipo vale "aviso" (no Santos, "noticia").

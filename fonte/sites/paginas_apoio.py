@@ -240,6 +240,8 @@ footer a{{color:var(--fi);font-weight:600}}
                 '<meta property="og:site_name" content="%s">' % c['nome'], '<meta property="og:locale" content="pt_BR">',
                 '<meta property="og:title" content="%s">' % titulo, '<meta property="og:description" content="%s">' % desc,
                 '<meta property="og:url" content="%s">' % canon]
+        ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': titulo, 'description': desc, 'url': canon, 'inLanguage': 'pt-BR', 'isPartOf': {'@type': 'WebSite', 'name': c['nome'], 'url': c['url']}}
+        meta.append('<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
         if og_img:
             meta += ['<meta property="og:image" content="%s">' % og_img, '<meta name="twitter:card" content="summary_large_image">',
                      '<meta name="twitter:title" content="%s">' % titulo, '<meta name="twitter:description" content="%s">' % desc,

@@ -93,6 +93,9 @@ SITES = {
                  "border:1.5px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;margin-left:auto;-webkit-tap-highlight-color:transparent}"
                  ".ntfMini:hover{border-color:var(--ink)}.ntfMini svg{width:20px;height:20px;%s}html.app header.top .ntfMini{margin-left:0}" % TRACO))),
 }
+# 10/12/2026 (madrugada): o sino saiu do topo; todos os sites ganharam o menu ☰ (menu_lateral.py) e "Notificações" fica dentro dele
+for _k in ("folhinha", "bettrack", "tnv", "mercado", "rooster", "carnitas", "jcled"):
+    SITES[_k]["entrada"] = "menu"
 __doc__ += ", ".join(SITES)
 
 # topo apertado no celular depois do sino: ajustes só abaixo de 430px de largura (10/12/2026, medidos a 360, 390 e 414)

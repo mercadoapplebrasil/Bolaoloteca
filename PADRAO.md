@@ -150,6 +150,11 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 - Na vitrine do JC LED cada cartão leva o ícone do site ao lado do nome (pf/ic/<site>.png, 96 px).
 - Todo rodapé (menos o do Mercado Apple) diz "Site feito pela JC Mídia", com link para o JC LED.
 
+## Menu ☰ em todos os sites (10/12/2026)
+- Regra: todo site tem o botão ☰ à direita do topo, que abre a gaveta igual à da Lotérica: ícone e nome do site, as partes da página, "Notificações", os links de fora (WhatsApp, Instagram) e uma linha de informação no pé.
+- Gerador: fonte/menu_lateral.py (bloco <!--mnl-->, logo antes do <!--ntfcfg-->). Bolão Loteca, Lotérica e Gol do Peixe já tinham menu; os outros 7 ganharam este. O sino saiu do topo: "Notificações" fica dentro do menu (ntfcfg.py, entrada "menu").
+- Folhinha e BetTrack guardam o bloco em tools/menu.html e o aplicar-padrao.py o devolve. Mercado Apple: o script fica em /menu.js (CSP) e, no celular, o Instagram sai do topo (está no menu).
+
 ## Notificações em todos os sites (desde 10/12/2026)
 - Regra: TODO site tem notificação e a entrada "Notificações" (no menu, onde há menu; senão, um sino no topo). Site novo nasce com isso: `python3 fonte/ntfcfg.py --sw <pasta> <site>` (sw.js e aviso.json) e `python3 fonte/ntfcfg.py <index.html> <site>` (painel), com o site cadastrado em SITES no ntfcfg.py e no Apps Script.
 - Servidor: Apps Script "Avisos Bolão Loteca", versão 6 (10/12): SITES com loteca, avenida, santos, folhinha, bettrack, tnv, mercado, rooster, carnitas e jcled; busca todos os aviso.json em paralelo a cada 3 minutos. Site só entra em SITES depois que o domínio estiver no ar (Mercado X e Hexa 2026 entram quando abrirem). /exec mostra os inscritos de cada site.

@@ -78,7 +78,7 @@ SITES = {
     attr='data-tema', claro='claro', escuro='escuro', key='carnitas-tema', tc=('#6b1616', '#6b1616'),
     light=dict(bg='#efe9de', card='#e4dccd', ink='#1d1513', mute='#54463f', line='#cfc4b2', ac='#6b1616', hb='#6b1616', hi='#efe9de', fb='#6b1616', fi='#efe9de', btn='#6b1616', btni='#efe9de'),
     dark=dict(bg='#17110f', card='#221a17', ink='#efe9de', mute='#b8aa9e', line='#3a2e29', ac='#e58b78', hb='#6b1616', hi='#efe9de', fb='#6b1616', fi='#efe9de', btn='#e58b78', btni='#17110f'),
-    fonts='google:Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700', disp='Anton', body='Barlow', dispcase=True,
+    fonts='google:Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700', disp='Anton', body='Barlow', dispcase=True, h1w='400',
     desc='O que o site do Carnitas BBQ guarda no seu navegador e quais serviços de terceiros ele usa.',
     lead='O site do Carnitas BBQ não pede cadastro, não tem formulário e não usa cookies de rastreamento nem ferramentas de análise ou de anúncios.',
     secs=[
@@ -189,7 +189,7 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb-body
 a{{color:var(--ac)}}
 a:focus-visible,button:focus-visible{{outline:3px solid var(--ac);outline-offset:2px}}
 .wrap{{max-width:760px;margin:0 auto;width:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-header{{background:var(--hb);color:var(--hi)}}
+header{{background:var(--hb);color:var(--hi);border-bottom:1px solid color-mix(in srgb,var(--hi) 12%,transparent)}}
 .top{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}}
 .marca{{font-family:var(--fd);font-size:24px;line-height:1.1;{caps}text-decoration:none;color:var(--hi);letter-spacing:.01em}}
 .marca b{{font-weight:inherit;color:var(--hi);opacity:.82}}
@@ -198,7 +198,7 @@ header{{background:var(--hb);color:var(--hi)}}
 .tbtn .sol{{display:none}}html[{attr}="{es}"] .tbtn .lua{{display:none}}html[{attr}="{es}"] .tbtn .sol{{display:block}}
 .pular{{position:absolute;left:12px;top:-80px;z-index:99999;background:#fff;color:#111;padding:10px 16px;border-radius:10px;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}}.pular:focus{{top:12px;outline:3px solid #1a73e8}}
 main{{flex:1;padding-block:10px 40px}}
-h1{{font-family:var(--fd);{caps}font-size:clamp(34px,8vw,52px);line-height:1.05;margin:18px 0 12px;font-weight:800}}
+h1{{font-family:var(--fd);{caps}font-size:clamp(34px,8vw,52px);line-height:1.05;margin:18px 0 12px;font-weight:{c.get('h1w', '800')}}}
 h2{{font-size:21px;line-height:1.25;margin:0 0 8px;font-weight:700}}
 .lead{{font-size:18px;margin:0 0 6px}}
 p,li{{max-width:68ch}}

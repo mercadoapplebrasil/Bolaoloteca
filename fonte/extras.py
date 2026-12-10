@@ -10,7 +10,7 @@ Rodar de novo não duplica (marca <!--xtr-->). Mudou o extras.js? Suba V para o 
 import os, shutil, subprocess, sys
 
 BASE = '/home/claude'
-V = '2'
+V = '4'
 TAG = '<!--xtr--><script src="/extras.js?v=%s" defer></script>' % V
 
 SITES = {

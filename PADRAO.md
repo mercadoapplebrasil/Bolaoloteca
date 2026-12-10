@@ -137,6 +137,9 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 9. Secos: acertaram Barcelona (49%) e Napoli (56%); erraram Roma (66%), PSG (52%), Bayern (86%), United (49%), Liverpool (65%), Atlético (49%). Ou seja, 2 acertos em 8 secos.
 10. Duas rodadas seguidas com 6 acertos e empates bem acima do esperado. Com 28 jogos ainda é pouco para dizer que o mercado erra o empate, mas reforça as propostas 3 e 4: seco só acima de 50% e comparar um jogo com mais empates cobertos.
 
+## Hora de Brasília (10/12/2026)
+- Sites de informação (Folhinha, BetTrack, Time no Vermelho e Gol do Peixe) mostram no topo "Agora: 03h26 em Brasília", sempre no fuso de Brasília e atualizada sozinha. Gerador: fonte/hora_br.py (bloco <!--hora-->); Folhinha e BetTrack guardam em tools/hora.html e o aplicar-padrao.py devolve.
+
 ## Cartão de site padrão (10/12/2026)
 - Regra: onde um site indica outro, o cartão é sempre o mesmo: símbolo do site num quadrado branco, nome, uma linha do que é, domínio e seta, com fundo na cor do site. Gerador: fonte/cartoes_sites.py (bloco <!--sc-->). Hoje: "Acompanhe também" na Folhinha, no BetTrack e no Time no Vermelho; Folhinha e BetTrack guardam o bloco em tools/cartoes.html e o aplicar-padrao.py o devolve.
 - Na vitrine do JC LED cada cartão leva o ícone do site ao lado do nome (pf/ic/<site>.png, 96 px).

@@ -18,6 +18,7 @@ SITES = {
     'jcled': dict(dir='jcledmidia', key='tema', dark='escuro', pages=['/', '/privacidade/', '/404.html']),
     'timenovermelho': dict(dir='timenovermelho', key='tnv-tema', dark='escuro', pages=['/', '/santos/', '/sobre/', '/privacidade/', '/404.html']),
     'folhinha': dict(dir='folhinhadobrasil', key='folhinha-tema', dark='dark', pages=['/', '/privacidade/', '/404.html']),
+    'rooster': dict(dir='roosterfighterbrasil', key='rooster-tema', dark='escuro', pages=['/', '/privacidade/', '/404.html']),
     'betrack': dict(dir='betrack', key='bettrack-tema', dark='dark', pages=['/', '/privacidade/', '/404.html']),
 }
 

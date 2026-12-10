@@ -84,7 +84,7 @@ O script "Avisos Bolão Loteca" já aceita o site `santos` (goldopeixe.com.br). 
 - Conta lucasgvilela@gmail.com. Propriedades por prefixo de URL, verificadas pelo arquivo `google5dd4744fd3b29297.html` na raiz de cada site (NÃO apagar esse arquivo) e com sitemap.xml enviado: bolaoloteca.com.br, lotoavenida.com.br, goldopeixe.com.br, mercadoapplebrasil.com.br, jcledmidia.com.br, carnitabbq.com.br.
 - carnitabbq.com.br também verificado e com sitemap (05/12). O repositório dele é **mercadoapplebrasil/Carnitabbq1, ramo main**; o antigo "carnitabbq" (gh-pages) não existe mais, não usar.
 - Site novo: colocar o mesmo arquivo na raiz, adicionar a propriedade "Prefixo do URL" e enviar o sitemap.
-- 09/12/2026: timenovermelho.com.br, betrack.com.br e folhinhadobrasil.com.br já têm o arquivo na raiz. Falta adicionar a propriedade e enviar o sitemap (a Folhinha só depois que o domínio responder).
+- 09/12/2026: timenovermelho.com.br, betrack.com.br, folhinhadobrasil.com.br e roosterfighterbrasil.com.br já têm o arquivo na raiz e respondem. Falta adicionar a propriedade e enviar o sitemap.
 
 ## Botão atualizar (padrão de TODOS os sites, 05/12/2026)
 - Todo site tem um botão discreto de atualizar no topo, visível só quando aberto como app (Tela de Início), e recarrega sozinho ao voltar depois de 3 min em segundo plano.
@@ -153,4 +153,5 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 - Repositório: ROADMAP.md (Feito, Próximos, Depois, Checklist) atualizado a cada mudança.
 - Ferramentas em fonte/sites/ (ver LEIA.md lá): padrao_site.py, manifestos.py, icones.py, paginas_apoio.py (Privacidade e 404 dos seis sites simples), qa_sites.py (axe nos dois temas) e auditoria_sites.py.
 - Sites com fonte própria: o Time no Vermelho sai todo do gerador (scripts/gerar-paginas.mjs); o Mercado Apple tem build (tools/index.src.html, build.py, check.py); a Folhinha do Brasil e o BetTrack são espelho de páginas no Claude, então mudar nos dois lados. Nos dois, tools/aplicar-padrao.py devolve o padrão se a página for regravada (na Folhinha o espelhar.py já chama sozinho).
+- Rooster Fighter Brasil (no ar desde 09/12, 22h16): o index.html chega por upload da conversa que monta o site. Os arquivos do padrão já estão no repositório; o ROADMAP.md dele lista o que a próxima versão do index.html precisa trazer.
 - O loterias24horas.com.br segue em pausa e fica fora do padrão até voltar.

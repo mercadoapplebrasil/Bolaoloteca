@@ -124,6 +124,25 @@ SITES = {
       '<li><b>Links:</b> Instagram, Google Maps e os sites da Lotérica da Avenida e de outros parceiros só abrem quando você toca neles e seguem as regras próprias.</li></ul>',
       '<h2>Seus dados</h2><p>O site não guarda dados seus. Se você escrever para o e-mail de contato do site, o e-mail fica com quem recebe, e você pode pedir que seja apagado.</p>',
     ]),
+ 'roosterfighterbrasil': dict(
+    dir='roosterfighterbrasil', url='https://roosterfighterbrasil.com.br/', nome='Rooster Fighter Brasil', marca='Rooster <b>BR</b>',
+    attr='data-tema', claro='claro', escuro='escuro', key='rooster-tema', tc=('#15120f', '#15120f'), sem_tema=True,
+    light=dict(bg='#f5ebd6', card='#fffaf0', ink='#15120f', mute='#5e554a', line='#e3d5b9', ac='#9e1712', hb='#15120f', hi='#f5ebd6', fb='#15120f', fi='#f5ebd6', btn='#9e1712', btni='#ffffff'),
+    dark=dict(bg='#f5ebd6', card='#fffaf0', ink='#15120f', mute='#5e554a', line='#e3d5b9', ac='#9e1712', hb='#15120f', hi='#f5ebd6', fb='#15120f', fi='#f5ebd6', btn='#9e1712', btni='#ffffff'),
+    fonts='links:<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">',
+    disp='Anton', body='Inter', dispcase=True, h1w='400',
+    icones='<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="manifest" href="/manifest.webmanifest">',
+    desc='O que o Rooster Fighter Brasil guarda no seu navegador, como funcionam os links de afiliado e quais serviços de terceiros o site usa.',
+    lead='O Rooster Fighter Brasil é um site de fã, sem vínculo oficial com os autores ou com quem distribui a série. Ele não pede cadastro, não tem formulário e não usa cookies de rastreamento nem ferramentas de análise ou de anúncios.',
+    secs=[
+      '<h2>O que fica no seu navegador</h2><p>Nada. O site não guarda preferências nem dados no seu aparelho.</p>',
+      '<h2>Links de afiliado</h2><p>Alguns links levam ao Mercado Livre e podem render comissão para o site, sem custo extra para você. Quando você toca num deles, o Mercado Livre pode registrar que você veio daqui, pelas regras dele.</p>',
+      '<h2>Serviços de terceiros</h2><ul>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Fontes de letra:</b> vêm do jsDelivr, então ele recebe seu endereço IP quando a fonte é carregada.</li>'
+      '<li><b>Links:</b> Disney+, Mercado Livre e Instagram só abrem quando você toca neles e seguem as regras próprias.</li></ul>',
+      '<h2>Seus dados</h2><p>Como o site não coleta dados pessoais, não há dados seus guardados aqui para consultar, corrigir ou apagar. Dúvidas: fale com o site pelo Instagram @roosterfighterbrasil.</p>',
+    ]),
 }
 
 E404 = {
@@ -133,6 +152,7 @@ E404 = {
  'carnitabbq1': ('Essa página não existe', 'O cardápio e o pedido pelo WhatsApp estão na página inicial.', [('/', 'Ver o cardápio')]),
  'site-mercadoapple': ('Essa página não existe', 'O endereço pode ter mudado. Volte pro início ou chame a loja no WhatsApp.', [('/', 'Ir pro início'), ('https://wa.me/5519998899974?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20loja.', 'Chamar no WhatsApp')]),
  'jcledmidia': ('Essa página apagou', 'O endereço não existe no site da JC LED. Ele pode ter mudado ou ter sido digitado errado.', [('/', 'Voltar para o início')]),
+ 'roosterfighterbrasil': ('Página não encontrada', 'Esse endereço não existe no Rooster Fighter Brasil. Ele pode ter mudado ou ter sido digitado errado.', [('/', 'Voltar para o guia')]),
 }
 
 
@@ -147,6 +167,8 @@ def icones(c):
         if tag not in out:
             out.append(tag)
     og = re.search(r'<meta property="og:image" content="([^"]+)"', head)
+    if c.get('icones'):
+        return c['icones'], (og.group(1) if og else None)
     return '\n'.join(out), (og.group(1) if og else None)
 
 
@@ -166,6 +188,8 @@ def fontes(c):
         link = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                 '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=%s&display=swap">' % f[7:])
         return link, ''
+    if f.startswith('links:'):
+        return f[6:], ''
     return '', ''
 
 
@@ -222,6 +246,8 @@ footer a{{color:var(--fi);font-weight:600}}
            % (attr, es, c['tc'][1], c['tc'][0], attr, es, cl, es, attr, c['key'])) if not externo else ''
     botao_topo = '' if externo else ('<button type="button" class="tbtn" id="bt-tema" aria-label="Mudar para o modo escuro" aria-pressed="false" title="Modo claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true">%s</svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true">%s</svg></button>' % (LUA, SOL))
     botao_rodape = '<button type="button" class="ftema" id="temaBt" aria-label="Mudar para o modo escuro"><span>Modo escuro</span></button>' if externo else ''
+    if c.get('sem_tema'):
+        ini = tog = botao_topo = botao_rodape = ''
     csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'unsafe-inline\'; img-src \'self\' data:; connect-src \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'none\'">\n' if externo else ''
     links_icones, og_img = icones(c)
     if tipo == '404':

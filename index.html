@@ -483,6 +483,7 @@ html{color-scheme:dark}html[data-tema="claro"]{color-scheme:light}
 html[data-tema="claro"]{--bg:#F4EFE7;--bg2:#FFFFFF;--bg3:#F0EAE0;--line:#DDD5C8;--tx:#1B1B1B;--mut:#5E574E;--rosa:#A3000F;--gold:#8A6200}
 html[data-tema="claro"] body{background:var(--bg);color:var(--tx)}
 html[data-tema="claro"] header,html[data-tema="claro"] .hero,html[data-tema="claro"] footer,html[data-tema="claro"] .fixa,html[data-tema="claro"] .bolao{--bg:#121212;--bg2:#1C1C1C;--bg3:#262626;--line:#333;--tx:#F6F2EC;--mut:#B8B2A8;--rosa:#F2B8B5;--gold:#F5C842;color:var(--tx)}
+html[data-tema="claro"] .tag.bic{color:#8A4B00}html[data-tema="claro"] .tag.cav{color:#8F3F0C}
 html[data-tema="claro"] footer{color:var(--mut)}
 html[data-tema="claro"] .hero{background:linear-gradient(180deg,#0A0A0A,#1A0C0C)}
 html[data-tema="claro"] .jn{background:#F2B8B5}
@@ -766,15 +767,43 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
   <h2>Mais <i>bolões</i></h2>
   <p class="sub">Mega-Sena, +Milionária, Quina e Mega da Virada também têm bolão.</p>
   <div class="vit" id="vit" hidden></div>
-  <div class="links">
-    <a class="lk" id="lkCx" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926" target="_blank" rel="noopener"><b>Comprar na Caixa</b><span>Página oficial dos bolões da lotérica: Vilela &amp; Granhani Ltda Me, código 001926.</span><em>loteriasonline.caixa.gov.br ›</em></a>
-    <a class="lk" id="lkLo" href="https://lotoavenida.com.br/" target="_blank" rel="noopener"><b>Lotérica da Avenida</b><span>A lotérica parceira, em Pirassununga/SP. Lá estão todos os bolões abertos, com o valor da cota e quantas restam.</span><em>lotoavenida.com.br ›</em></a>
-  </div>
+  <!--sc:links-->
+<style>
+.sc-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px 0 0;padding:0}
+@media(min-width:720px){.sc-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+a.sc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:2px solid transparent;text-decoration:none;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.35;text-align:left;text-transform:none;letter-spacing:0}
+a.sc:hover,a.sc:focus-visible{border-color:#ffd23f;outline:none}
+a.sc:focus-visible{box-shadow:0 0 0 3px #2f7bf5}
+.sc-ic{flex:none;width:56px;height:56px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sc-ic img{width:40px;height:40px;display:block}
+.sc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+a.sc .sc-tx b{font-size:19px;font-weight:800;line-height:1.2;color:inherit;font-family:inherit;text-transform:none}
+a.sc .sc-tx b i{font-style:normal;color:#ff9a5c}
+a.sc .sc-tx span{font-size:15px;color:inherit;opacity:.95}
+a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
+.sc-seta{flex:none;font-size:22px;line-height:1;opacity:.9}
+</style>
+<div class="sc-lista">
+<a class="sc" id="lkCx" target="_blank" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926" rel="noopener" style="background:#1d1d1f;color:#ffffff"><span class="sc-ic"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjZDQyMzFmIi8+PHBhdGggZD0iTTE4IDMyYTYgNiAwIDAgMSA2LTZoNTJhNiA2IDAgMCAxIDYgNnY5YTkgOSAwIDAgMCAwIDE4djlhNiA2IDAgMCAxLTYgNkgyNGE2IDYgMCAwIDEtNi02di05YTkgOSAwIDAgMCAwLTE4eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02MiAzMHY0MCIgc3Ryb2tlPSIjZDQyMzFmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPjxnIGZpbGw9IiNkNDIzMWYiPjxyZWN0IHg9IjI4IiB5PSI0MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiLz48cmVjdCB4PSIyOCIgeT0iNTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI1IiByeD0iMi41Ii8+PHJlY3QgeD0iMjgiIHk9IjYwIiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgcng9IjIuNSIvPjwvZz48L3N2Zz4K" alt="" width="40" height="40"></span><span class="sc-tx"><b>Comprar na Caixa</b><span>Página oficial dos bolões da lotérica: Vilela &amp; Granhani Ltda Me, código 001926</span><small>loteriasonline.caixa.gov.br</small></span><span class="sc-seta" aria-hidden="true">→</span></a>
+<a class="sc" id="lkLo" target="_blank" href="https://lotoavenida.com.br/" rel="noopener" style="background:#163a8f;color:#ffffff"><span class="sc-ic"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMTYzQThGIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMzgiIGZpbGw9IiNmZmYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDUwIDUwKSI+PGVsbGlwc2UgY3g9IjUwIiBjeT0iMzIiIHJ4PSIxMCIgcnk9IjE2IiBmaWxsPSIjMTYzYThmIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNjgiIHJ4PSIxMCIgcnk9IjE2IiBmaWxsPSIjMTYzYThmIi8+CjxlbGxpcHNlIGN4PSIzMiIgY3k9IjUwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iI2VjN2EzYyIvPjxlbGxpcHNlIGN4PSI2OCIgY3k9IjUwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iI2VjN2EzYyIvPjwvZz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI2IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="" width="40" height="40"></span><span class="sc-tx"><b>Lotérica da Avenida</b><span>A lotérica parceira, em Pirassununga/SP: todos os bolões abertos, com a cota e quantas restam</span><small>lotoavenida.com.br</small></span><span class="sc-seta" aria-hidden="true">→</span></a>
+</div>
+<!--/sc:links-->
   <a class="lk ind" id="lkTp" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" target="_blank" rel="sponsored noopener">
     <img src="/torcedor-premiado.jpg" width="84" height="84" alt="Logo do Torcedor Premiado" loading="lazy">
     <div><i>Indicação</i><b>Torcedor Premiado</b><span>Clube de sorteios por assinatura, de outra empresa: iPhone, prêmios em dinheiro e carro, com apuração pelos resultados da Loteria Federal.</span><em>Conhecer ›</em></div>
     <span class="av">Link de indicação: a gente ganha uma comissão se você assinar. Assinatura recorrente, pode cancelar quando quiser. Só para maiores de 18. Promoção da Torcedor Premiado Clube Ltda., Certificados de Autorização SPA/MF nº 04.051941/2026 e nº 04.051576/2026. Consulte os regulamentos no site deles.</span>
   </a>
+</section>
+<section class="w" id="outros" aria-labelledby="t-out">
+<h2 id="t-out">Acompanhe <i>também</i></h2>
+<p class="sub">Outros sites que a gente faz: os clubes proibidos de contratar e a contagem para o fim das bets no Brasil.</p>
+<!--sc:depois-mais-->
+<div class="sc-lista">
+<a class="sc" href="https://timenovermelho.com.br/" rel="noopener" style="background:#c8102e;color:#ffffff"><span class="sc-ic"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuMDAgMTIwLjAwIj4KPGRlZnM+PGNsaXBQYXRoIGlkPSJ0bnYtYiI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9InRudi1uIj48cGF0aCBkPSJNMCA2OCBDIDE0IDYxLCAyNiA2MSwgNDAgNjggUyA2NiA3NSwgODAgNjggUyAxMDYgNjEsIDEyMCA2OCBWMTIyIEgwIFoiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNGRkZGRkYiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3Rudi1iKSI+PHBhdGggZD0iTTYwLjAwIDQyLjAwIEw2MC4wMCA4LjAwIE03NC4yNyA1Mi4zNiBMMTA5LjQ1IDQzLjkzIE02OC44MiA2OS4xNCBMOTAuNTYgMTAyLjA3IE01MS4xOCA2OS4xNCBMMjkuNDQgMTAyLjA3IE00NS43MyA1Mi4zNiBMMTAuNTUgNDMuOTMgIiBzdHJva2U9IiMxQjE1MTciIHN0cm9rZS13aWR0aD0iNS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNNjAuMDAgNDIuMDAgTDc0LjI3IDUyLjM2IEw2OC44MiA2OS4xNCBMNTEuMTggNjkuMTQgTDQ1LjczIDUyLjM2IFoiIGZpbGw9IiMxQjE1MTciIHN0cm9rZT0iIzFCMTUxNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjdG52LWIpIj48ZyBjbGlwLXBhdGg9InVybCgjdG52LW4pIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMiIgZmlsbD0iI0M4MTAyRSIvPjxwYXRoIGQ9Ik02MC4wMCA0Mi4wMCBMNjAuMDAgOC4wMCBNNzQuMjcgNTIuMzYgTDEwOS40NSA0My45MyBNNjguODIgNjkuMTQgTDkwLjU2IDEwMi4wNyBNNTEuMTggNjkuMTQgTDI5LjQ0IDEwMi4wNyBNNDUuNzMgNTIuMzYgTDEwLjU1IDQzLjkzICIgc3Ryb2tlPSIjOEUwRjIyIiBzdHJva2Utd2lkdGg9IjUuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTYwLjAwIDQyLjAwIEw3NC4yNyA1Mi4zNiBMNjguODIgNjkuMTQgTDUxLjE4IDY5LjE0IEw0NS43MyA1Mi4zNiBaIiBmaWxsPSIjOEUwRjIyIiBzdHJva2U9IiM4RTBGMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L2c+CjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxQjE1MTciIHN0cm9rZS13aWR0aD0iNi41Ii8+PC9zdmc+Cg==" alt="" width="40" height="40"></span><span class="sc-tx"><b>Time no Vermelho</b><span>Os clubes brasileiros proibidos de contratar e as dívidas de cada um</span><small>timenovermelho.com.br</small></span><span class="sc-seta" aria-hidden="true">→</span></a>
+<a class="sc" href="https://betrack.com.br/" rel="noopener" style="background:#16223f;color:#f5f6f9"><span class="sc-ic"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuMDAgMTIwLjAwIj4KPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIgZmlsbD0iIzE2MjIzRiIvPgo8cmVjdCB4PSIxNyIgeT0iMjIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI3NiIgcng9IjkiIGZpbGw9IiNGNUY2RjkiLz4KPHJlY3QgeD0iNjMiIHk9IjIyIiB3aWR0aD0iNDAiIGhlaWdodD0iNzYiIHJ4PSI5IiBmaWxsPSIjRjVGNkY5Ii8+CjxwYXRoIGQ9Ik0xNyA2MCBINTcgVjg5IEE5IDkgMCAwIDEgNDggOTggSDI2IEE5IDkgMCAwIDEgMTcgODkgWiIgZmlsbD0iI0Q5REVFOSIvPgo8cGF0aCBkPSJNNjMgNjAgSDEwMyBWODkgQTkgOSAwIDAgMSA5NCA5OCBINzIgQTkgOSAwIDAgMSA2MyA4OSBaIiBmaWxsPSIjRDlERUU5Ii8+CjxyZWN0IHg9IjExIiB5PSI1NyIgd2lkdGg9Ijk4IiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjRkY3QTMzIi8+CjxjaXJjbGUgY3g9IjEyIiBjeT0iNjAiIHI9IjYiIGZpbGw9IiNGRjdBMzMiLz4KPGNpcmNsZSBjeD0iMTA4IiBjeT0iNjAiIHI9IjYiIGZpbGw9IiNGRjdBMzMiLz4KPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMy4yIiBmaWxsPSIjMTYyMjNGIi8+PC9zdmc+Cg==" alt="" width="40" height="40"></span><span class="sc-tx"><b>Bet<i>Track</i></b><span>A contagem para o fim das bets no Brasil</span><small>betrack.com.br</small></span><span class="sc-seta" aria-hidden="true">→</span></a>
+</div>
+<!--/sc:depois-mais-->
 </section>
 </main>
 
@@ -791,7 +820,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
     <a class="avz" id="avZ" href="https://wa.me/5511914819638" target="_blank" rel="noopener">Não achou? Chame no WhatsApp</a>
   </div>
 </dialog>
-<div class="fixa" id="fixa" hidden><div><b id="fxV"></b><span id="fxR"></span></div><a class="btn p" id="fxB" href="https://wa.me/5511914819638" rel="noopener">Reservar cota</a></div>
+<aside class="fixa" id="fixa" aria-label="Reservar cota do bolão" hidden><div><b id="fxV"></b><span id="fxR"></span></div><a class="btn p" id="fxB" href="https://wa.me/5511914819638" rel="noopener">Reservar cota</a></aside>
 <footer>
   <div class="w">
     <p><b>Bolão Loteca</b> · bolões registrados na Lotérica da Avenida (Vilela &amp; Granhani Ltda Me), Pirassununga/SP · código 001926</p>

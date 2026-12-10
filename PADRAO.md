@@ -142,6 +142,7 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 
 ## Cartão de site padrão (10/12/2026)
 - Regra: onde um site indica outro, o cartão é sempre o mesmo: símbolo do site num quadrado branco, nome, uma linha do que é, domínio e seta, com fundo na cor do site. Gerador: fonte/cartoes_sites.py (bloco <!--sc-->). Hoje: "Acompanhe também" na Folhinha, no BetTrack e no Time no Vermelho; Folhinha e BetTrack guardam o bloco em tools/cartoes.html e o aplicar-padrao.py o devolve.
+- Bolão Loteca (10/12): os cartões de "Mais bolões" (Comprar na Caixa, com ícone de bilhete, e Lotérica da Avenida) e a seção "Acompanhe também" no fim (Time no Vermelho e BetTrack) seguem o padrão. Mais de um bloco na mesma página: marcadores <!--sc:links--> e <!--sc:depois-mais-->. Indicação paga (Torcedor Premiado) fica no cartão próprio, com o aviso de comissão.
 - Na vitrine do JC LED cada cartão leva o ícone do site ao lado do nome (pf/ic/<site>.png, 96 px).
 - Todo rodapé (menos o do Mercado Apple) diz "Site feito pela JC Mídia", com link para o JC LED.
 

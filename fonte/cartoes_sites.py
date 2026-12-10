@@ -6,7 +6,10 @@ O bloco fica entre <!--sc--> e <!--/sc--> (estilo junto) e é igual em todos os 
 Uso: python3 cartoes_sites.py <arquivo.html> <lugar> <site> [<site> ...] [--bloco-em <arquivo>]
   lugar: "sites"  troca o <div class="sites">…</div> da seção #outros (Folhinha e BetTrack)
          "antes-rodape"  cria a seção "Acompanhe também" antes do <footer (Time no Vermelho)
-Sites: folhinha, bettrack, tnv
+         "links"  troca o <div class="links">…</div> da seção #mais (Bolão Loteca)
+         "depois-mais"  cria a seção "Acompanhe também" depois da seção #mais (Bolão Loteca)
+Sites: folhinha, bettrack, tnv, avenida, caixa
+Mais de um bloco no mesmo arquivo: cada lugar tem o seu marcador (<!--sc--> ou <!--sc:lugar-->).
 """
 import sys, re, os, base64, html
 
@@ -18,6 +21,11 @@ CARTOES = {
                      url='https://betrack.com.br/', icone='betrack/favicon.svg', fundo='#16223f', texto='#f5f6f9'),
     'tnv': dict(nome='Time no Vermelho', desc='Os clubes brasileiros proibidos de contratar e as dívidas de cada um',
                 url='https://timenovermelho.com.br/', icone='timenovermelho/favicon.svg', fundo='#c8102e', texto='#ffffff'),
+    'avenida': dict(nome='Lotérica da Avenida', desc='A lotérica parceira, em Pirassununga/SP: todos os bolões abertos, com a cota e quantas restam',
+                    url='https://lotoavenida.com.br/', icone='lotoavenida/logo.svg', fundo='#163a8f', texto='#ffffff', id='lkLo', nova=True),
+    'caixa': dict(nome='Comprar na Caixa', desc='Página oficial dos bolões da lotérica: Vilela & Granhani Ltda Me, código 001926',
+                  url='https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926', dominio='loteriasonline.caixa.gov.br',
+                  icone='bolaoloteca/img/ic-bilhete.svg', fundo='#1d1d1f', texto='#ffffff', id='lkCx', nova=True),
 }
 
 CSS = '''<style>
@@ -46,23 +54,36 @@ def icone(caminho):
 
 def cartao(k):
     c = CARTOES[k]
-    dom = c['url'].split('//')[1].rstrip('/')
-    return ('<a class="sc" href="%s" rel="noopener" style="background:%s;color:%s">'
+    dom = c.get('dominio') or c['url'].split('//')[1].rstrip('/')
+    extra = (' id="%s"' % c['id'] if c.get('id') else '') + (' target="_blank"' if c.get('nova') else '')
+    return ('<a class="sc"' + extra + ' href="%s" rel="noopener" style="background:%s;color:%s">'
             '<span class="sc-ic"><img src="%s" alt="" width="40" height="40"></span>'
             '<span class="sc-tx"><b>%s</b><span>%s</span><small>%s</small></span>'
             '<span class="sc-seta" aria-hidden="true">→</span></a>') % (
         c['url'], c['fundo'], c['texto'], icone(c['icone']), c['nome'], html.escape(c['desc']), dom)
 
 
-def bloco(keys):
-    return '<!--sc-->\n' + CSS + '<div class="sc-lista">\n' + '\n'.join(cartao(k) for k in keys) + '\n</div>\n<!--/sc-->'
+def bloco(keys, marca='sc', css=True):
+    return '<!--%s-->\n' % marca + (CSS if css else '') + '<div class="sc-lista">\n' + '\n'.join(cartao(k) for k in keys) + '\n</div>\n<!--/%s-->' % marca
 
 
 def aplicar(arq, lugar, keys, salvar=None):
     s = open(arq, encoding='utf-8').read()
-    b = bloco(keys)
-    if '<!--sc-->' in s:
-        s = re.sub(r'<!--sc-->.*?<!--/sc-->', lambda m: b, s, count=1, flags=re.S)
+    marca = 'sc' if lugar in ('sites', 'antes-rodape') else 'sc:' + lugar
+    ja_css = '<!--sc-->' in s and marca != 'sc' or re.search(r'<!--sc:(?!%s)' % re.escape(lugar), s)
+    b = bloco(keys, marca, css=not ja_css)
+    if '<!--%s-->' % marca in s:
+        s = re.sub(r'<!--%s-->.*?<!--/%s-->' % (re.escape(marca), re.escape(marca)), lambda m: b, s, count=1, flags=re.S)
+    elif lugar == 'links':
+        i = s.index('id="mais"')
+        m = re.compile(r'<div class="links">.*?</div>', re.S).search(s, i)
+        assert m, 'cartões antigos não achados'
+        s = s[:m.start()] + b + s[m.end():]
+    elif lugar == 'depois-mais':
+        i = s.index('id="mais"'); j = s.index('</section>', i) + len('</section>')
+        sec = ('\n<section class="w" id="outros" aria-labelledby="t-out">\n<h2 id="t-out">Acompanhe <i>também</i></h2>\n'
+               '<p class="sub">Outros sites que a gente faz: os clubes proibidos de contratar e a contagem para o fim das bets no Brasil.</p>\n' + b + '\n</section>')
+        s = s[:j] + sec + s[j:]
     elif lugar == 'sites':
         i = s.index('id="outros"')
         m = re.compile(r'<div class="sites">.*?</div>', re.S).search(s, i)

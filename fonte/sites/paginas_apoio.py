@@ -84,6 +84,7 @@ SITES = {
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro). Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       '<h2>Pedido pelo WhatsApp</h2><p>O botão de pedir abre o WhatsApp com uma mensagem pronta. Nada é enviado antes de você mandar a mensagem por lá. Quem recebe seu número e a mensagem é o Carnitas BBQ, e o que acontece depois segue as regras do WhatsApp.</p>',
+      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades do Carnitas: cardápio, dias de venda e avisos. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
       '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Fontes de letra:</b> vêm do Google Fonts, então o Google recebe seu endereço IP quando a fonte é carregada.</li>'
@@ -101,6 +102,7 @@ SITES = {
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro). Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       '<h2>Montador de orçamento</h2><p>As escolhas e o nome que você digita ficam só na tela do seu aparelho: o site não envia nem guarda nada. Se você tocar em enviar pelo WhatsApp, a mensagem vai para a loja pelo WhatsApp, e o que acontece depois segue as regras dele.</p>',
+      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades da loja: lançamentos e produtos que chegaram. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
       '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Links:</b> WhatsApp, Instagram, Google Maps e Waze só abrem quando você toca neles e seguem as regras próprias.</li>'
@@ -118,6 +120,7 @@ SITES = {
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro). Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       '<h2>Som</h2><p>O som só toca depois que você toca no botão. Ele é um arquivo do próprio site.</p>',
+      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades do painel: vagas para anunciar e avisos. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
       '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Fontes de letra:</b> vêm do Google Fonts, então o Google recebe seu endereço IP quando a fonte é carregada.</li>'
@@ -137,6 +140,7 @@ SITES = {
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Nada. O site não guarda preferências nem dados no seu aparelho.</p>',
       '<h2>Links de afiliado</h2><p>Alguns links levam ao Mercado Livre e podem render comissão para o site, sem custo extra para você. Quando você toca num deles, o Mercado Livre pode registrar que você veio daqui, pelas regras dele.</p>',
+      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades da série: 2ª temporada, mangá e episódios novos. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
       '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Fontes de letra:</b> vêm do jsDelivr, então ele recebe seu endereço IP quando a fonte é carregada.</li>'

@@ -156,6 +156,10 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 - Time no Vermelho: as páginas de cada clube, Sobre, Privacidade e 404 também têm o menu (site "tnv-clube"; o gerar-paginas.mjs lê scripts/menu-clube.html). Lá, "Notificações" leva para /#notificacoes, que abre o painel na página inicial.
 - Folhinha e BetTrack guardam o bloco em tools/menu.html e o aplicar-padrao.py o devolve. Mercado Apple: o script fica em /menu.js (CSP) e, no celular, o Instagram sai do topo (está no menu).
 
+- Mercado X (10/12): menu e notificações como o Mercado Apple (menu.js e notificacoes.js, por causa do CSP); site "mercadox" no servidor (prefixo mx_).
+- Painéis /adm (10/12): também têm o ☰ e "Notificações". Lotérica: gaveta com as abas do painel (lidas na hora), "Notificações" e link para o site (menu_lateral.py, "avenida-adm"). Mercado Apple: ☰ ao lado do Sair abre a lista "Todas as seções", que ganhou "Notificações" (casca.html; o CSP do painel libera script.google.com e o sw.js). Nos dois, as notificações são as do site do mesmo endereço (avenida e mercado).
+- Privacidade: todo site com notificação explica na página de Privacidade o que é enviado (seção "Notificações (opcional)"), também nos geradores (paginas_apoio.py, paginas.py de Folhinha, BetTrack e Mercado X, gerar-paginas.mjs do Time no Vermelho).
+
 ## Notificações em todos os sites (desde 10/12/2026)
 - Regra: TODO site tem notificação e a entrada "Notificações" (no menu, onde há menu; senão, um sino no topo). Site novo nasce com isso: `python3 fonte/ntfcfg.py --sw <pasta> <site>` (sw.js e aviso.json) e `python3 fonte/ntfcfg.py <index.html> <site>` (painel), com o site cadastrado em SITES no ntfcfg.py e no Apps Script.
 - Servidor: Apps Script "Avisos Bolão Loteca", versão 6 (10/12): SITES com loteca, avenida, santos, folhinha, bettrack, tnv, mercado, rooster, carnitas e jcled; busca todos os aviso.json em paralelo a cada 3 minutos. Site só entra em SITES depois que o domínio estiver no ar (Mercado X e Hexa 2026 entram quando abrirem). /exec mostra os inscritos de cada site.

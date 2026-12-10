@@ -6,8 +6,8 @@ Uso: qa_sites.py [site ...] [--shots] [--out /tmp/qa.json] [--w 390,1440]
 import asyncio, sys, json, os, subprocess, time
 from playwright.async_api import async_playwright
 
-ROOT = os.environ.get('SITES_ROOT', '/home/claude')
-AXE = os.environ.get('AXE_JS', '/home/claude/auditor/node_modules/axe-core/axe.min.js')
+ROOT = '/home/claude'
+AXE = '/home/claude/auditor/node_modules/axe-core/axe.min.js'
 # chave de tema, valor claro, valor escuro, atributo
 SITES = {
     'bolaoloteca': dict(dir='bolaoloteca', key='tema', dark='escuro', pages=['/', '/privacidade/', '/404.html']),
@@ -20,6 +20,7 @@ SITES = {
     'folhinha': dict(dir='folhinhadobrasil', key='folhinha-tema', dark='dark', pages=['/', '/privacidade/', '/404.html']),
     'rooster': dict(dir='roosterfighterbrasil', key='rooster-tema', dark='escuro', pages=['/', '/privacidade/', '/404.html']),
     'betrack': dict(dir='betrack', key='bettrack-tema', dark='dark', pages=['/', '/privacidade/', '/404.html']),
+    'mercadox': dict(dir='mercadoxbrasil', key='tema', dark='escuro', pages=['/', '/privacidade/', '/404.html']),
 }
 
 

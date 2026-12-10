@@ -37,10 +37,20 @@ SITES = {
                ('/#dividas', 'Quanto cada clube deve'), ('/#clubes', 'Todos os times'), ('/#entenda', 'Entenda o transfer ban'),
                ('/#notificacoes', 'Notificações'), ('/sobre/', 'Sobre o site')],
         info='Os clubes brasileiros proibidos de contratar, pela lista da Fifa.'),
+    # painel /adm da Lotérica: as abas do painel viram os itens do menu (lidas na hora); notificações da Lotérica
+    'avenida-adm': dict(nome='Painel dos Bolões', icone='/logo.svg', onde='#sair', classe='ico', cores='avenida-adm',
+        abas='nav[role=tablist] [role=tab]', itens=[],
+        fora=[('/', 'Abrir o site da lotérica', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>')],
+        info='Lotérica da Avenida · Vilela &amp; Granhani'),
     'mercado': dict(nome='Mercado Apple', icone='/img/w/logo-96.png', onde='.topo .igTopo', classe='mnTopo',
         itens=[('#presentes', 'Presentes'), ('#produtos', 'Produtos'), ('#orcamento', 'Orçamento'), ('#duvidas', 'Dúvidas'), ('#loja', 'A loja')],
         fora=[('https://wa.me/5519998899974', 'WhatsApp', WA), ('https://www.instagram.com/mercadoapplebrasil', 'Instagram', IG)],
         info='Seg a sáb: 9h às 21h<br>Rua Duque de Caxias, 2032, Sala 3<br>Pirassununga/SP'),
+    'mercadox': dict(nome='Mercado X', icone='/img/w/icon-192.png', onde='.topo .zap', classe='mnTopo', cores='mercadox',
+        itens=[('#produtos', 'Produtos'), ('#orcamento', 'Orçamento'), ('#duvidas', 'Dúvidas'), ('#loja', 'A loja')],
+        fora=[('https://wa.me/5519998899974', 'WhatsApp', WA), ('https://mercadoapplebrasil.com.br/', 'Procurando Apple? Mercado Apple',
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>')],
+        info='Seg a sáb: 9h às 21h · Dom: 9h às 13h<br>Rua Duque de Caxias, 2032, Sala 3<br>Pirassununga/SP'),
     'rooster': dict(nome='Rooster Fighter Brasil', icone='/favicon.svg', onde='#refresh', classe='refresh',
         itens=[('#capa', 'Início'), ('#assistir', 'Onde assistir'), ('#continuar', 'Continuar no mangá'), ('#temporada-2', '2ª temporada'), ('#volumes', 'Volumes')],
         fora=[('https://www.instagram.com/roosterfighterbrasil/', 'Instagram', IG)],
@@ -65,8 +75,12 @@ BOTAO_CSS = {
                 '.topo .igTopo{margin-left:auto}.topo .igTopo+.mnTopo{margin-left:8px}html.app .topo .mnTopo{width:34px;height:34px}'
                 '@media(min-width:860px){.topo .igTopo{margin-left:14px}}'
                 '@media(max-width:430px){.topo .igTopo{display:none}.topo .igTopo~.zap{margin-left:auto}}'),  # no celular o Instagram fica dentro do menu
+    'mercadox': ('.mnTopo{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;padding:0;border-radius:999px;'
+                 'border:1.5px solid var(--linha);background:transparent;color:var(--texto);cursor:pointer;margin-left:8px;-webkit-tap-highlight-color:transparent}'
+                 'html.app .topo .mnTopo{width:34px;height:34px}'),
     'rooster': '#mbtn{margin-left:8px;padding-left:11px;padding-right:11px}#mbtn .ic svg{width:18px;height:18px;display:block}#refresh{margin-left:auto}',
     'carnitas': '',
+    'avenida-adm': '#mbtn.ico svg{width:18px;height:18px}',
     'jcled': ('.mnMini{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;flex:none;padding:0;border-radius:999px;'
               'border:1.5px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;margin-left:10px;-webkit-tap-highlight-color:transparent}'
               '.mnMini:hover{border-color:var(--ink)}header.top .mini{margin-left:auto}'),
@@ -89,7 +103,7 @@ __ALT__
 #gaveta #gx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #gaveta a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:12px;color:var(--mn-tx);font-weight:700;font-size:20px;line-height:1.2;text-decoration:none}
 #gaveta a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#gaveta a:hover,#gaveta a:focus-visible{background:var(--mn-cx);color:var(--mn-ac)}
+#gaveta a:hover,#gaveta a:focus-visible,#gaveta a[aria-current]{background:var(--mn-cx);color:var(--mn-ac)}
 #gaveta a:focus-visible,#gaveta #gx:focus-visible,#mbtn:focus-visible{outline:3px solid #2f7bf5;outline-offset:2px}
 #gaveta .ginfo{margin-top:auto;padding:16px 14px 6px;border-top:1px solid var(--mn-ln);color:var(--mn-mu);font-size:17px;line-height:1.5}
 html.mn-trava,html.mn-trava body{overflow:hidden}
@@ -102,6 +116,10 @@ var ref=D.querySelector(__ONDE__);if(!ref)return;
 var b=D.createElement("button");b.type="button";b.id="mbtn";if(__CLASSE__)b.className=__CLASSE__;b.title="Menu";
 b.setAttribute("aria-label","Abrir menu");b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","gaveta");b.innerHTML=__HTML__;
 ref.parentNode.appendChild(b);
+var ABAS=__ABAS__;
+if(ABAS){var topo=g.querySelector(".mn-top"),ult=topo;D.querySelectorAll(ABAS).forEach(function(ab){var a=D.createElement("a");a.href="#";a.setAttribute("data-aba","");a.textContent=ab.textContent.trim();
+ a.addEventListener("click",function(e){e.preventDefault();ab.click();});ult.after(a);ult=a;});
+ b.addEventListener("click",function(){var L=D.querySelectorAll(ABAS),M=g.querySelectorAll("a[data-aba]");L.forEach(function(ab,i){if(M[i]){if(ab.getAttribute("aria-selected")==="true")M[i].setAttribute("aria-current","page");else M[i].removeAttribute("aria-current");}});});}
 var t=null;
 function abre(){clearTimeout(t);g.hidden=false;f.hidden=false;b.setAttribute("aria-expanded","true");D.documentElement.classList.add("mn-trava");x.focus();}
 function fecha(v){if(g.hidden)return;f.hidden=true;b.setAttribute("aria-expanded","false");D.documentElement.classList.remove("mn-trava");g.hidden=true;if(v!==false)b.focus();}
@@ -122,6 +140,7 @@ def script(site):
     h = ICONE_MENU if site != 'rooster' else '<span class="ic">' + ICONE_MENU + '</span>'
     return (JS.replace('__ONDE__', json.dumps(c['onde']))
               .replace('__CLASSE__', json.dumps(c['classe']))
+              .replace('__ABAS__', json.dumps(c.get('abas', '')))
               .replace('__HTML__', json.dumps(h).replace('</', '<\\/')))
 
 

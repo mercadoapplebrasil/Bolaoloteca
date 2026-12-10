@@ -96,7 +96,17 @@ SITES = {
 # 10/12/2026 (madrugada): o sino saiu do topo; todos os sites ganharam o menu ☰ (menu_lateral.py) e "Notificações" fica dentro dele
 for _k in ("folhinha", "bettrack", "tnv", "mercado", "rooster", "carnitas", "jcled"):
     SITES[_k]["entrada"] = "menu"
-SITES["mercado"]["icone"] = "/img/w/icon-192.png"  # o Mercado Apple guarda os ícones em img/w/
+SITES["mercado"]["icone"] = "/img/w/icon-192.png"
+# Mercado X (10/12/2026): mesmo modelo do Mercado Apple (CSP só aceita script de arquivo)
+SITES["mercadox"] = dict(app="Mercado X", sync=True, js_arquivo="notificacoes.js", entrada="menu", icone="/img/w/icon-192.png",
+    opc=[["novidade", "Novidades da loja", "lançamentos e produtos que chegaram"]],
+    base=dict(bg="var(--sup)", tx="var(--texto)", ln="var(--linha)", mu="var(--apoio)", cx="var(--sup2)", ac="var(--texto)", at="var(--fundo)", er="#B3261E"),
+    alt=('html[data-tema="escuro"]', dict(er="#FF8A80")))
+# painéis /adm (10/12/2026): mesmo canal do site (mesmo endereço, mesmo sw.js); só muda a cor e a entrada
+SITES["avenida-adm"] = dict(SITES["avenida"], app="Bolões", chave_site="avenida", entrada="menu",
+    base=dict(bg="var(--card)", tx="var(--tx)", ln="var(--line)", mu="var(--tx2)", cx="var(--az2)", ac="var(--az)", at="#FFFFFF", er="var(--vm)"), alt=None)
+SITES["mercado-adm"] = dict(SITES["mercado"], app="Painel Loja", chave_site="mercado", entrada="menu", js_arquivo=None,
+    base=dict(bg="var(--color-panel)", tx="var(--color-fg)", ln="var(--color-border-line)", mu="var(--color-fg-muted)", cx="var(--color-border-line)", ac="var(--color-fg)", at="var(--color-bg)", er="var(--color-bad)"), alt=None)  # o Mercado Apple guarda os ícones em img/w/
 __doc__ += ", ".join(SITES)
 
 # topo apertado no celular depois do sino: ajustes só abaixo de 430px de largura (10/12/2026, medidos a 360, 390 e 414)
@@ -282,7 +292,7 @@ def bloco(site, chave):
     extra = '' if ent == 'menu' else ent.get('css', '') + APERTO.get(site, '') + '\n'
     css = CSS.replace('__BASE__', vars_css(cfg['base'])).replace('__ALT__', alt).replace('__EXTRA__', extra)
     ent_js = '"menu"' if ent == 'menu' else json.dumps(dict(antes=ent['antes'], classe=ent['classe'], id=ent['id'], html=ent['html']), ensure_ascii=False)
-    js = (JS.replace('__SITE__', json.dumps(site))
+    js = (JS.replace('__SITE__', json.dumps(cfg.get('chave_site') or site))
             .replace('__APP__', json.dumps(cfg['app'], ensure_ascii=False))
             .replace('__OPC__', json.dumps(cfg['opc'], ensure_ascii=False))
             .replace('__URL__', json.dumps(URL_AV))

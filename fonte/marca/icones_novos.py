@@ -20,7 +20,7 @@ def compor(svgpath, lado, cor, esc):
 for site, (chave, cor, esc, escm) in CFG.items():
     raiz = f'/home/claude/{site}'
     svg, _, _ = simbolo(chave, 'claro')
-    svg = svg.replace(' width="120" height="120"', '')
+    i = svg.index('>'); svg = svg[:i].replace(' width="120" height="120"', '') + svg[i:]   # só na tag <svg>; o quadrado do fundo precisa do tamanho
     open(f'{raiz}/favicon.svg', 'w', encoding='utf-8').write(svg + '\n')
     p = f'{raiz}/favicon.svg'
     render(p, 32).save(f'{raiz}/favicon-32.png')

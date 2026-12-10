@@ -158,6 +158,8 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 
 - Mercado X (10/12): menu e notificações como o Mercado Apple (menu.js e notificacoes.js, por causa do CSP); site "mercadox" no servidor (prefixo mx_).
 - Painéis /adm (10/12): também têm o ☰ e "Notificações". Lotérica: gaveta com as abas do painel (lidas na hora), "Notificações" e link para o site (menu_lateral.py, "avenida-adm"). Mercado Apple: ☰ ao lado do Sair abre a lista "Todas as seções", que ganhou "Notificações" (casca.html; o CSP do painel libera script.google.com e o sw.js). Nos dois, as notificações são as do site do mesmo endereço (avenida e mercado).
+- Lembrete dos painéis (10/12): canal próprio "avenida-adm" e "mercado-adm" (prefixos va_ e mm_, tipo "painel"), ligado em Menu › Notificações de cada painel. Às 8h de Brasília o servidor manda "Bom dia! Tarefas de hoje" (tarefas_): no da Lotérica, os sorteios com bolão do dia e as cotas que faltam (só dado público do dados.json); no da loja, o lembrete de abrir o painel. Conta, cliente e valor nunca vão na notificação.
+- Mesmo endereço, dois canais: o sw.js da Lotérica e o da loja mandam o próprio endereço de entrega (?site=avenida,avenida-adm&ep=…) e o servidor devolve o aviso mais novo só entre os canais em que aquele aparelho está inscrito (doCanal_). Assim cliente nunca vê o lembrete do painel.
 - Privacidade: todo site com notificação explica na página de Privacidade o que é enviado (seção "Notificações (opcional)"), também nos geradores (paginas_apoio.py, paginas.py de Folhinha, BetTrack e Mercado X, gerar-paginas.mjs do Time no Vermelho).
 
 ## Notificações em todos os sites (desde 10/12/2026)

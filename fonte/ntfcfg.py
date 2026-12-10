@@ -97,15 +97,19 @@ SITES = {
 for _k in ("folhinha", "bettrack", "tnv", "mercado", "rooster", "carnitas", "jcled"):
     SITES[_k]["entrada"] = "menu"
 SITES["mercado"]["icone"] = "/img/w/icon-192.png"
+SITES["mercado"]["canais"] = ["mercado", "mercado-adm"]   # o sw.js da loja mostra também o aviso do painel
+SITES["avenida"]["canais"] = ["avenida", "avenida-adm"]
 # Mercado X (10/12/2026): mesmo modelo do Mercado Apple (CSP só aceita script de arquivo)
 SITES["mercadox"] = dict(app="Mercado X", sync=True, js_arquivo="notificacoes.js", entrada="menu", icone="/img/w/icon-192.png",
     opc=[["novidade", "Novidades da loja", "lançamentos e produtos que chegaram"]],
     base=dict(bg="var(--sup)", tx="var(--texto)", ln="var(--linha)", mu="var(--apoio)", cx="var(--sup2)", ac="var(--texto)", at="var(--fundo)", er="#B3261E"),
     alt=('html[data-tema="escuro"]', dict(er="#FF8A80")))
 # painéis /adm (10/12/2026): mesmo canal do site (mesmo endereço, mesmo sw.js); só muda a cor e a entrada
-SITES["avenida-adm"] = dict(SITES["avenida"], app="Bolões", chave_site="avenida", entrada="menu",
+SITES["avenida-adm"] = dict(SITES["avenida"], app="Bolões", proprio=True, sync=False, entrada="menu",
+    opc=[["painel", "Tarefas do dia", "às 8h, os sorteios com bolão e o lembrete da aba Hoje"]],
     base=dict(bg="var(--card)", tx="var(--tx)", ln="var(--line)", mu="var(--tx2)", cx="var(--az2)", ac="var(--az)", at="#FFFFFF", er="var(--vm)"), alt=None)
-SITES["mercado-adm"] = dict(SITES["mercado"], app="Painel Loja", chave_site="mercado", entrada="menu", js_arquivo=None,
+SITES["mercado-adm"] = dict(SITES["mercado"], app="Painel Loja", proprio=True, sync=False, entrada="menu", js_arquivo=None,
+    opc=[["painel", "Tarefas do dia", "às 8h, o lembrete das tarefas da loja no painel"]],
     base=dict(bg="var(--color-panel)", tx="var(--color-fg)", ln="var(--color-border-line)", mu="var(--color-fg-muted)", cx="var(--color-border-line)", ac="var(--color-fg)", at="var(--color-bg)", er="var(--color-bad)"), alt=None)  # o Mercado Apple guarda os ícones em img/w/
 __doc__ += ", ".join(SITES)
 
@@ -169,7 +173,8 @@ __EXTRA__</style>
 '''
 
 JS = r'''<script>/* Notificações: entrada no menu ou sino no topo, e painel para ligar, escolher os tipos e desligar, neste aparelho */(function(){
-var SITE=__SITE__,APP=__APP__,OPC=__OPC__,URL_AV=__URL__,CHAVE=__CHAVE__,ENTRADA=__ENTRADA__,SYNC=__SYNC__,CH="ntf-off-"+SITE,SAI="ntf-sai-"+SITE;
+var SITE=__SITE__,APP=__APP__,OPC=__OPC__,URL_AV=__URL__,CHAVE=__CHAVE__,ENTRADA=__ENTRADA__,SYNC=__SYNC__,PROPRIO=__PROPRIO__,CH="ntf-off-"+SITE,SAI="ntf-sai-"+SITE,ON="ntf-on-"+SITE;
+/* PROPRIO (painéis /adm): o canal divide a inscrição do aparelho com o site do mesmo endereço; liga e desliga só este canal, sem cancelar a inscrição */
 var D=document,H=D.documentElement,T=null;
 var SINO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">__SINO__</svg>';
 var XIS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -230,15 +235,15 @@ function salva(sub,box,s){var l=[];Array.prototype.forEach.call(box.querySelecto
  T=setTimeout(function(){post({acao:"entra",site:SITE,endpoint:sub.endpoint,off:l}).then(function(){s.textContent=l.length===OPC.length?"Salvo. Com tudo desligado, você não recebe nada.":"Salvo neste aparelho.";},function(){s.textContent="Não deu para salvar agora. Confira a internet e tente de novo.";});},450);}
 function ativa(b,er){b.disabled=true;b.textContent="Ativando…";er.hidden=true;
  Promise.resolve(Notification.requestPermission()).then(function(p){if(p!=="granted")throw p==="denied"?"neg":"pul";return inscreve();})
- .then(function(x){ls(SAI,null);return post({acao:"entra",site:SITE,endpoint:x.endpoint,off:off()}).then(function(){return x;});})
+ .then(function(x){ls(SAI,null);return post({acao:"entra",site:SITE,endpoint:x.endpoint,off:off()}).then(function(){if(PROPRIO)ls(ON,"1");return x;});})
  .then(function(x){var c=D.getElementById("ntf");if(c)c.hidden=true;marca(true);pinta("on",x,"Pronto! Ligadas neste aparelho");})
  .catch(function(x){if(x==="neg"){pinta("bloq");return;}b.disabled=false;b.textContent="Ativar notificações";er.hidden=false;
   er.textContent=x==="pul"?"Toque em Ativar e escolha Permitir quando o aparelho perguntar.":"Não deu para ativar agora. Confira a internet e tente de novo.";});}
 function desliga(sub,b,s){b.disabled=true;s.textContent="Desligando…";
- post({acao:"sai",site:SITE,endpoint:sub.endpoint}).catch(function(){}).then(function(){return sub.unsubscribe();})
- .then(function(){ls(SAI,"1");marca(false);pinta("off",null,"Pronto, desligadas neste aparelho");},function(){b.disabled=false;s.textContent="Não deu para desligar agora. Tente de novo.";});}
+ post({acao:"sai",site:SITE,endpoint:sub.endpoint}).catch(function(){}).then(function(){return PROPRIO?null:sub.unsubscribe();})
+ .then(function(){ls(SAI,"1");if(PROPRIO)ls(ON,null);marca(false);pinta("off",null,"Pronto, desligadas neste aparelho");},function(){b.disabled=false;s.textContent="Não deu para desligar agora. Tente de novo.";});}
 function confere(){if(ios&&!app)return pinta("ios");if(!pode)return pinta("nao");if(Notification.permission==="denied")return pinta("bloq");
- pinta("carr");insc().then(function(x){if(x){ls(SAI,null);marca(true);pinta("on",x);}else{marca(false);pinta("off");}});}
+ pinta("carr");insc().then(function(x){if(x&&(!PROPRIO||ls(ON)==="1")){ls(SAI,null);marca(true);pinta("on",x);}else{marca(false);pinta("off");}});}
 function abre(){confere();H.classList.add("nd-trava");if(dlg.showModal){if(!dlg.open)dlg.showModal();}else dlg.setAttribute("open","");}
 window.abreNotificacoes=abre;
 
@@ -275,7 +280,8 @@ self.addEventListener("install", function(){ self.skipWaiting(); });
 self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim()); });
 self.addEventListener("push", function(e){
   var local=function(){ return fetch("/aviso.json?t="+Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }); };
-  e.waitUntil(fetch("__URL__?site=__SITE__&t="+Date.now()).then(function(r){ return r.json(); }).then(function(a){ if(!a||!a.texto) throw 0; return a; }).catch(local).catch(function(){ return {}; }).then(function(a){
+  /* o servidor devolve o aviso mais novo entre os canais deste endereço em que ESTE aparelho está inscrito (site e painel /adm) */
+  e.waitUntil(self.registration.pushManager.getSubscription().then(function(s){ return fetch("__URL__?site="+__CANAIS__.join(",")+"&ep="+encodeURIComponent(s?s.endpoint:"")+"&t="+Date.now()); }).then(function(r){ return r.json(); }).then(function(a){ if(!a||!a.texto) throw 0; return a; }).catch(local).catch(function(){ return {}; }).then(function(a){
     return self.registration.showNotification(a.titulo || "__APP__", { body: a.texto || "Tem novidade no site.", icon: "__ICONE__", badge: "__ICONE__", tag: "__SITE__-"+(a.id||""), data: { url: a.url || "/" } });
   }));
 });
@@ -299,6 +305,7 @@ def bloco(site, chave):
             .replace('__CHAVE__', json.dumps(chave))
             .replace('__ENTRADA__', ent_js.replace('</', '<\\/'))
             .replace('__SYNC__', 'true' if cfg['sync'] else 'false')
+            .replace('__PROPRIO__', 'true' if cfg.get('proprio') else 'false')
             .replace('__SINO__', SINO_PATH))
     if cfg.get('js_arquivo'):
         corpo = js.split('>', 1)[1].rsplit('</script>', 1)[0]
@@ -333,7 +340,7 @@ def pagina(arq, site, salvar=None):
 def sw(pasta, site):
     cfg = SITES[site]
     p = os.path.join(pasta, 'sw.js')
-    open(p, 'w', encoding='utf-8').write(SW.replace('__ICONE__', cfg.get('icone', '/icon-192.png')).replace('__APP__', cfg['app']).replace('__URL__', URL_AV).replace('__SITE__', site))
+    open(p, 'w', encoding='utf-8').write(SW.replace('__CANAIS__', json.dumps(cfg.get('canais', [site]))).replace('__ICONE__', cfg.get('icone', '/icon-192.png')).replace('__APP__', cfg['app']).replace('__URL__', URL_AV).replace('__SITE__', site))
     a = os.path.join(pasta, 'aviso.json')
     if not os.path.exists(a):
         open(a, 'w', encoding='utf-8').write(json.dumps({"id": "inicio", "titulo": cfg['app'], "texto": "", "url": "/", "tipo": cfg['opc'][0][0]}, ensure_ascii=False) + '\n')

@@ -24,7 +24,10 @@ var SITES = {
   rooster: { url: "https://roosterfighterbrasil.com.br", p: "rf_", u: "ultimoRooster", t: "novidade" },
   carnitas: { url: "https://carnitabbq.com.br", p: "cb_", u: "ultimoCarnitas", t: "novidade" },
   jcled: { url: "https://jcledmidia.com.br", p: "jc_", u: "ultimoJcled", t: "novidade" },
-  mercadox: { url: "https://mercadoxbrasil.com.br", p: "mx_", u: "ultimoMercadox", t: "novidade" }
+  mercadox: { url: "https://mercadoxbrasil.com.br", p: "mx_", u: "ultimoMercadox", t: "novidade" },
+  /* painéis /adm: canal próprio no mesmo endereço do site; sem aviso.json, o lembrete das 8h sai daqui (tarefas_) */
+  "avenida-adm": { url: "https://lotoavenida.com.br", p: "va_", u: "ultimoAvenidaAdm", t: "painel", sem: true },
+  "mercado-adm": { url: "https://mercadoapplebrasil.com.br", p: "mm_", u: "ultimoMercadoAdm", t: "painel", sem: true }
   /* site novo: só entra aqui depois que o domínio estiver no ar (endereço que não abre derruba a busca em paralelo) */
 };
 var CONTATO = "mailto:lucasgvilela@gmail.com";
@@ -35,9 +38,22 @@ function conta_(p) { return Object.keys(PropertiesService.getScriptProperties().
 function doGet(e) {
   var site = e && e.parameter && e.parameter.site;
   if (site && SITES[site]) return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty("aviso_" + site) || "{}").setMimeType(ContentService.MimeType.JSON);
+  if (site && site.indexOf(",") > 0) return ContentService.createTextOutput(JSON.stringify(doCanal_(site.split(","), String(e.parameter.ep || "")))).setMimeType(ContentService.MimeType.JSON);
   chaves_();
   var por = {}; Object.keys(SITES).forEach(function (n) { por[n] = conta_(SITES[n].p); });
   return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: por.loteca, avenida: por.avenida, santos: por.santos, sites: por, chave: PUB })).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* vários canais no mesmo endereço (site e painel /adm): o celular manda o próprio endereço de entrega,
+   e volta o aviso mais novo só entre os canais em que ESTE aparelho está inscrito (o lembrete do painel não aparece para cliente) */
+function doCanal_(lista, ep) {
+  var P = PropertiesService.getScriptProperties(), h = ep ? hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ep)) : "", melhor = null;
+  lista.filter(function (n) { return SITES[n]; }).forEach(function (n, i) {
+    if (!(h && P.getProperty(SITES[n].p + h)) && !(i === 0 && !h)) return;
+    var a = {}; try { a = JSON.parse(P.getProperty("aviso_" + n) || "{}"); } catch (x) {}
+    if (a.texto && (!melhor || Number(a.id) > Number(melhor.id))) melhor = a;
+  });
+  return melhor || {};
 }
 
 function doPost(e) {
@@ -68,11 +84,12 @@ function verificar() {
     try { gols_(); } catch (x) { Logger.log("gols: " + x); }
     try { sorteios_(); } catch (x) { Logger.log("sorteios: " + x); }
     try { resultados_(); } catch (x) { Logger.log("resultados: " + x); }
+    try { tarefas_(); } catch (x) { Logger.log("tarefas: " + x); }
   } finally { lock.releaseLock(); }
 }
 
 function publicados_() {
-  var P = PropertiesService.getScriptProperties(), nomes = Object.keys(SITES), rs;
+  var P = PropertiesService.getScriptProperties(), nomes = Object.keys(SITES).filter(function (n) { return !SITES[n].sem; }), rs;
   /* busca os aviso.json de todos os sites de uma vez (em paralelo), para não gastar o tempo do relógio */
   var urls = nomes.map(function (n) { return SITES[n].url + "/aviso.json?t=" + Date.now(); });
   try { rs = UrlFetchApp.fetchAll(urls.map(function (u) { return { url: u, muteHttpExceptions: true }; })); }
@@ -218,6 +235,23 @@ function sorteios_() {
     var L = porHora[q];
     avisa_("avenida", { titulo: "🍀 Hora do sorteio!", texto: (L.length === 1 ? "Começa agora: " : "Começam agora: ") + L.join(", ") + ". Boa sorte a quem está nos bolões!", url: "/boloes/" }, "sorteio");
   });
+}
+
+/* ---------- painéis /adm: lembrete das 8h (horário de Brasília), uma vez por dia ----------
+   Só usa o que já é público (os bolões do site); as contas e as tarefas ficam no painel, que tem senha. */
+function tarefas_() {
+  var tz = "America/Sao_Paulo", agora = new Date(), hoje = Utilities.formatDate(agora, tz, "yyyy-MM-dd");
+  if (Number(Utilities.formatDate(agora, tz, "H")) < 8) return;
+  var P = PropertiesService.getScriptProperties();
+  if (P.getProperty("tf_" + hoje)) return;
+  P.getKeys().forEach(function (k) { if (k.indexOf("tf_") === 0) P.deleteProperty(k); });
+  P.setProperty("tf_" + hoje, "1");
+  var D = null; try { D = dados_("avenida"); } catch (x) {}
+  var L = ((D && D.boloes) || []).filter(function (b) { var t = Date.parse(b.quando || ""); return !isNaN(t) && Utilities.formatDate(new Date(t), tz, "yyyy-MM-dd") === hoje; })
+    .map(function (b) { var h = Utilities.formatDate(new Date(Date.parse(b.quando)), tz, "H:mm").replace(":00", "h").replace(":", "h");
+      return (b.nome || LOTS[b.lot] || b.lot) + " " + b.concurso + " às " + h + (b.cotas ? (b.restam ? " (faltam " + b.restam + " de " + b.cotas + " cotas)" : " (esgotado)") : ""); });
+  avisa_("avenida-adm", { titulo: "☀️ Bom dia! Tarefas de hoje", texto: (L.length ? "Sorteio com bolão hoje: " + L.join(", ") + "." : "Hoje não tem sorteio com bolão.") + " O resto está na aba Hoje do painel.", url: "/adm/" }, "painel");
+  avisa_("mercado-adm", { titulo: "☀️ Bom dia! Tarefas de hoje", texto: "O que resolver hoje está no painel da loja: vendas, entregas e orçamentos.", url: "/adm/" }, "painel");
 }
 
 /* ---------- resultado dos sorteios (dezenas e se acumulou) ----------

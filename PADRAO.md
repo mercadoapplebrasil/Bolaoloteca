@@ -137,6 +137,14 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 9. Secos: acertaram Barcelona (49%) e Napoli (56%); erraram Roma (66%), PSG (52%), Bayern (86%), United (49%), Liverpool (65%), Atlético (49%). Ou seja, 2 acertos em 8 secos.
 10. Duas rodadas seguidas com 6 acertos e empates bem acima do esperado. Com 28 jogos ainda é pouco para dizer que o mercado erra o empate, mas reforça as propostas 3 e 4: seco só acima de 50% e comparar um jogo com mais empates cobertos.
 
+## Notificações em todos os sites (desde 10/12/2026)
+- Regra: TODO site tem notificação e a entrada "Notificações" (no menu, onde há menu; senão, um sino no topo). Site novo nasce com isso: `python3 fonte/ntfcfg.py --sw <pasta> <site>` (sw.js e aviso.json) e `python3 fonte/ntfcfg.py <index.html> <site>` (painel), com o site cadastrado em SITES no ntfcfg.py e no Apps Script.
+- Servidor: Apps Script "Avisos Bolão Loteca", versão 6 (10/12): SITES com loteca, avenida, santos, folhinha, bettrack, tnv, mercado, rooster, carnitas e jcled; busca todos os aviso.json em paralelo a cada 3 minutos. Site só entra em SITES depois que o domínio estiver no ar (Mercado X e Hexa 2026 entram quando abrirem). /exec mostra os inscritos de cada site.
+- Automáticas: Folhinha e BetTrack (ação "Notificar novidades": nova linha em "O que mudou" vira aviso, 8h às 22h; tools/aviso-log.mjs) e Time no Vermelho (passo do atualizar-fifa: clube que entra, sai ou ganha punição; scripts/aviso-fifa.mjs).
+- Manuais: Mercado Apple, Rooster, Carnitas e JC LED. Para mandar: aviso.json com id NOVO, titulo, texto, url e tipo "novidade", e publicar.
+- Mercado Apple: a página só aceita script de arquivo (CSP), então o painel fica em /notificacoes.js, e o connect-src libera script.google.com e script.googleusercontent.com.
+- Folhinha e BetTrack: o bloco fica também em tools/notificacoes.html e o aplicar-padrao.py o devolve se a página vier sem ele (espelho do artefato).
+
 ## Notificações no menu (desde 10/12/2026)
 - Regra: todo site com notificação tem o item "Notificações" no menu. Ele abre um painel que sobe de baixo no celular (no computador, no meio da tela) e serve para todo mundo, ativado ou não:
   - desligadas: lista do que a pessoa recebe e botão Ativar notificações;

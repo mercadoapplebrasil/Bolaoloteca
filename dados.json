@@ -1,6 +1,6 @@
 {
  "concurso": 1289,
- "premio": "R$ 1 milhão",
+ "premio": "R$ 2 milhões",
  "especial": false,
  "fechamento": "2026-12-12T11:00:00-03:00",
  "prazos": [
@@ -10,8 +10,7 @@
   "formato": "7 duplos",
   "cotas": 10,
   "valor": "R$ 34,56",
-  "registrado": false,
-  "quando_registro": "nesta quinta (10/12)"
+  "registrado": true
  },
  "jogos": [
   {

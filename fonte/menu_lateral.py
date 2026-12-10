@@ -31,6 +31,12 @@ SITES = {
         itens=[('#meu-time', 'Seu time'), ('#proibidos', 'Proibidos agora'), ('#mercado', 'Radar de mercado'), ('#dividas', 'Quanto cada clube deve'),
                ('#clubes', 'Todos os times'), ('#entenda', 'Entenda o transfer ban'), ('#outros', 'Outros sites')],
         info='Os clubes brasileiros proibidos de contratar, pela lista da Fifa.'),
+    # páginas de cada clube do Time no Vermelho (geradas pelo gerar-paginas.mjs, que lê scripts/menu-clube.html)
+    'tnv-clube': dict(nome='Time no Vermelho', icone='/favicon.svg', onde='#tema', classe='btn icone', cores='tnv',
+        itens=[('/', 'Início'), ('/#meu-time', 'Seu time'), ('/#proibidos', 'Proibidos agora'), ('/#mercado', 'Radar de mercado'),
+               ('/#dividas', 'Quanto cada clube deve'), ('/#clubes', 'Todos os times'), ('/#entenda', 'Entenda o transfer ban'),
+               ('/#notificacoes', 'Notificações'), ('/sobre/', 'Sobre o site')],
+        info='Os clubes brasileiros proibidos de contratar, pela lista da Fifa.'),
     'mercado': dict(nome='Mercado Apple', icone='/img/w/logo-96.png', onde='.topo .igTopo', classe='mnTopo',
         itens=[('#presentes', 'Presentes'), ('#produtos', 'Produtos'), ('#orcamento', 'Orçamento'), ('#duvidas', 'Dúvidas'), ('#loja', 'A loja')],
         fora=[('https://wa.me/5519998899974', 'WhatsApp', WA), ('https://www.instagram.com/mercadoapplebrasil', 'Instagram', IG)],
@@ -120,9 +126,9 @@ def script(site):
 
 
 def bloco(site):
-    c = SITES[site]; n = ntfcfg.SITES[site]
+    c = SITES[site]; n = ntfcfg.SITES[c.get('cores', site)]
     alt = '' if not n.get('alt') else '%s #gaveta{%s}' % (n['alt'][0], vars_css(n['alt'][1]))
-    extra = BOTAO_CSS.get(site, '') + APERTO.get(site, '').replace('.tools button', '.tools button,.tools #mbtn')
+    extra = BOTAO_CSS.get(c.get('cores', site), '') + APERTO.get(c.get('cores', site), '').replace('.tools button', '.tools button,.tools #mbtn')
     css = CSS.replace('__BASE__', vars_css(n['base'])).replace('__ALT__', alt).replace('__EXTRA__', extra)
     links = '\n'.join('  <a href="%s">%s</a>' % (h, html.escape(t)) for h, t in c['itens'])
     fora = '\n'.join('  <a href="%s" target="_blank" rel="noopener">%s%s</a>' % (h, ic, html.escape(t)) for h, t, ic in c.get('fora', []))

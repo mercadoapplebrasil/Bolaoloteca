@@ -153,6 +153,7 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 ## Menu ☰ em todos os sites (10/12/2026)
 - Regra: todo site tem o botão ☰ à direita do topo, que abre a gaveta igual à da Lotérica: ícone e nome do site, as partes da página, "Notificações", os links de fora (WhatsApp, Instagram) e uma linha de informação no pé.
 - Gerador: fonte/menu_lateral.py (bloco <!--mnl-->, logo antes do <!--ntfcfg-->). Bolão Loteca, Lotérica e Gol do Peixe já tinham menu; os outros 7 ganharam este. O sino saiu do topo: "Notificações" fica dentro do menu (ntfcfg.py, entrada "menu").
+- Time no Vermelho: as páginas de cada clube, Sobre, Privacidade e 404 também têm o menu (site "tnv-clube"; o gerar-paginas.mjs lê scripts/menu-clube.html). Lá, "Notificações" leva para /#notificacoes, que abre o painel na página inicial.
 - Folhinha e BetTrack guardam o bloco em tools/menu.html e o aplicar-padrao.py o devolve. Mercado Apple: o script fica em /menu.js (CSP) e, no celular, o Instagram sai do topo (está no menu).
 
 ## Notificações em todos os sites (desde 10/12/2026)

@@ -203,3 +203,11 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 - Folhinha, BetTrack, Time no Vermelho e Rooster ganharam símbolo novo (09/12); os outros seis tiveram a marca que já existia documentada, sem redesenho.
 - Rodapé padrão: curto, letra 12,5 a 14px, no máximo três linhas no celular, mantendo o que é obrigatório (18+ e "não é site da Caixa" nos de loteria, CNPJ e endereço no Mercado Apple, aviso de independência nos de acompanhamento) e o link de Privacidade.
 
+
+## Extras em todos os sites (10/12/2026)
+- `/extras.js` na raiz de cada site, gerado por `scripts/extras.py` (cópia em `fonte/`). Faz três coisas:
+  - sons curtos da Lotérica (abre/fecha menu, plim nos botões e no menu); não mexe em quem já tem os seus
+  - item "Compartilhar o site" no menu ☰, logo depois de Notificações (no web app não tem a barra do Safari)
+  - página sempre nova: compara a data da página guardada com a do GitHub e busca de novo uma vez
+- Mudou o extras.js: subir `V` no extras.py e rodar de novo.
+- Frase de missão no topo dos sites de informação (`scripts/missao.py`): Folhinha, BetTrack, TNV, Bolão Loteca, Gol do Peixe.

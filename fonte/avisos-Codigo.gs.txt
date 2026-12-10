@@ -12,7 +12,20 @@ function chaves_() {
   var Q = mult_(BigInt("0x" + PRIV), EG); PUB = b64u_(hexBytes_("04" + pad_(Q[0]) + pad_(Q[1])));
 }
 /* um cadastro por site: p = prefixo dos inscritos, u = guarda o último aviso enviado */
-var SITES = { loteca: { url: "https://bolaoloteca.com.br", p: "s_", u: "ultimo" }, avenida: { url: "https://lotoavenida.com.br", p: "v_", u: "ultimoAvenida" }, santos: { url: "https://goldopeixe.com.br", p: "p_", u: "ultimoSantos" } };
+var SITES = {
+  loteca: { url: "https://bolaoloteca.com.br", p: "s_", u: "ultimo" },
+  avenida: { url: "https://lotoavenida.com.br", p: "v_", u: "ultimoAvenida" },
+  santos: { url: "https://goldopeixe.com.br", p: "p_", u: "ultimoSantos", t: "noticia" },
+  /* 10/12/2026: notificações em todos os sites (prefixos de 2 letras, que não batem com as outras chaves) */
+  folhinha: { url: "https://folhinhadobrasil.com.br", p: "fo_", u: "ultimoFolhinha", t: "novidade" },
+  bettrack: { url: "https://betrack.com.br", p: "bt_", u: "ultimoBettrack", t: "novidade" },
+  tnv: { url: "https://timenovermelho.com.br", p: "tv_", u: "ultimoTnv", t: "lista" },
+  mercado: { url: "https://mercadoapplebrasil.com.br", p: "ma_", u: "ultimoMercado", t: "novidade" },
+  rooster: { url: "https://roosterfighterbrasil.com.br", p: "rf_", u: "ultimoRooster", t: "novidade" },
+  carnitas: { url: "https://carnitabbq.com.br", p: "cb_", u: "ultimoCarnitas", t: "novidade" },
+  jcled: { url: "https://jcledmidia.com.br", p: "jc_", u: "ultimoJcled", t: "novidade" }
+  /* site novo: só entra aqui depois que o domínio estiver no ar (endereço que não abre derruba a busca em paralelo) */
+};
 var CONTATO = "mailto:lucasgvilela@gmail.com";
 var HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "updates.push.services.mozilla.com", "notify.windows.com"];
 
@@ -22,7 +35,8 @@ function doGet(e) {
   var site = e && e.parameter && e.parameter.site;
   if (site && SITES[site]) return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty("aviso_" + site) || "{}").setMimeType(ContentService.MimeType.JSON);
   chaves_();
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: conta_("s_"), avenida: conta_("v_"), santos: conta_("p_"), chave: PUB })).setMimeType(ContentService.MimeType.JSON);
+  var por = {}; Object.keys(SITES).forEach(function (n) { por[n] = conta_(SITES[n].p); });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: por.loteca, avenida: por.avenida, santos: por.santos, sites: por, chave: PUB })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
@@ -57,16 +71,19 @@ function verificar() {
 }
 
 function publicados_() {
-  var P = PropertiesService.getScriptProperties();
-  Object.keys(SITES).forEach(function (n) {
-    var S = SITES[n];
+  var P = PropertiesService.getScriptProperties(), nomes = Object.keys(SITES), rs;
+  /* busca os aviso.json de todos os sites de uma vez (em paralelo), para não gastar o tempo do relógio */
+  var urls = nomes.map(function (n) { return SITES[n].url + "/aviso.json?t=" + Date.now(); });
+  try { rs = UrlFetchApp.fetchAll(urls.map(function (u) { return { url: u, muteHttpExceptions: true }; })); }
+  catch (x) { rs = urls.map(function (u) { try { return UrlFetchApp.fetch(u, { muteHttpExceptions: true }); } catch (y) { return null; } }); }   /* um site fora do ar não trava os outros */
+  nomes.forEach(function (n, i) {
+    var S = SITES[n], r = rs[i];
     try {
-      var r = UrlFetchApp.fetch(S.url + "/aviso.json?t=" + Date.now(), { muteHttpExceptions: true });
-      if (r.getResponseCode() !== 200) return;
+      if (!r || r.getResponseCode() !== 200) return;
       var a = JSON.parse(r.getContentText()), ant = P.getProperty(S.u);
       if (!a.id || a.id === ant) return;
       P.setProperty(S.u, String(a.id));
-      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url }, /^[a-z]{2,12}$/.test(a.tipo || "") ? a.tipo : (n === "santos" ? "noticia" : "aviso"));   /* na primeira vez só anota */
+      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url }, /^[a-z]{2,12}$/.test(a.tipo || "") ? a.tipo : (S.t || "aviso"));   /* na primeira vez só anota */
     } catch (x) {}
   });
 }

@@ -10,7 +10,7 @@ Rodar de novo não duplica (marca <!--xtr-->). Mudou o extras.js? Suba V para o 
 import os, shutil, subprocess, sys
 
 BASE = '/home/claude'
-V = '1'
+V = '2'
 TAG = '<!--xtr--><script src="/extras.js?v=%s" defer></script>' % V
 
 SITES = {
@@ -63,6 +63,10 @@ for site, c in SITES.items():
             alvo = '    # 8) notificações (10/12/2026)'
             s = s.replace(alvo, PASSO % TAG + alvo, 1)
             open(ap, 'w', encoding='utf-8').write(s)
+        import re
+        s2 = re.sub(r'/extras\.js\?v=\w+', '/extras.js?v=' + V, open(ap, encoding='utf-8').read())
+        open(ap, 'w', encoding='utf-8').write(s2)
+        msgs.append('index.html: ' + poe_tag(os.path.join(d, 'index.html')))  # troca a versão se já tiver
         r = subprocess.run(['python3', 'tools/aplicar-padrao.py'], cwd=d, capture_output=True, text=True)
         msgs.append((r.stdout + r.stderr).strip())
     for p in c.get('paginas', []):

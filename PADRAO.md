@@ -140,6 +140,10 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 ## Hora de Brasília (10/12/2026)
 - Sites de informação (Folhinha, BetTrack, Time no Vermelho e Gol do Peixe) mostram no topo "Agora: 03h26 em Brasília", sempre no fuso de Brasília e atualizada sozinha. Gerador: fonte/hora_br.py (bloco <!--hora-->); Folhinha e BetTrack guardam em tools/hora.html e o aplicar-padrao.py devolve.
 
+## Data, saudação e hora: sempre de Brasília (10/12/2026)
+- Regra: "hoje", contagens de dias, virada do dia, aberto/fechado e saudação seguem o calendário e o relógio de Brasília, não o fuso do aparelho (função agoraBR na Folhinha e no BetTrack; a Lotérica já fazia).
+- Saudação (só a Folhinha tem): "Bom dia" da meia-noite às 12h, "Boa tarde" até as 18h, "Boa noite" até a meia-noite. O aplicar-padrao.py da Folhinha devolve as duas regras se o espelho vier sem elas.
+
 ## Cartão de site padrão (10/12/2026)
 - Regra: onde um site indica outro, o cartão é sempre o mesmo: símbolo do site num quadrado branco, nome, uma linha do que é, domínio e seta, com fundo na cor do site. Gerador: fonte/cartoes_sites.py (bloco <!--sc-->). Hoje: "Acompanhe também" na Folhinha, no BetTrack e no Time no Vermelho; Folhinha e BetTrack guardam o bloco em tools/cartoes.html e o aplicar-padrao.py o devolve.
 - Bolão Loteca (10/12): os cartões de "Mais bolões" (Comprar na Caixa, com ícone de bilhete, e Lotérica da Avenida) e a seção "Acompanhe também" no fim (Time no Vermelho e BetTrack) seguem o padrão. Mais de um bloco na mesma página: marcadores <!--sc:links--> e <!--sc:depois-mais-->. Indicação paga (Torcedor Premiado) fica no cartão próprio, com o aviso de comissão.

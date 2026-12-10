@@ -13,6 +13,8 @@ Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md neste
 - [x] Search Console verificado e sitemap enviado (05/12)
 - [x] Padrão dos sites (09/12): ícones completos, manifest, link de pular para o conteúdo, cor da barra do navegador por tema, página de Privacidade (link no rodapé) e 404 no visual do site
 - [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador: sem violação (09/12)
+- [x] Kit de identidade visual (09/12): logo, símbolo, cores e fontes documentados em PDF no Drive › DESENVOLVEDOR › SITES › Bolão Loteca
+- [x] Rodapé menor (09/12)
 
 ## Próximos (em ordem)
 - [ ] Selo próprio para jogo adiado ou cancelado

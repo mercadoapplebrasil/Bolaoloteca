@@ -156,3 +156,9 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 - Rooster Fighter Brasil (no ar desde 09/12, 22h16): o index.html chega por upload da conversa que monta o site. Os arquivos do padrão já estão no repositório; o ROADMAP.md dele lista o que a próxima versão do index.html precisa trazer.
 - Seções que abrem e fecham (09/12/2026): `secoes.js` na raiz de cada site (cópia em fonte/sites), chamado com `<script src="/secoes.js" defer data-chave="..." data-secoes="#a,#b:fechada">`. O título da seção vira o botão (com seta), a escolha fica salva no aparelho e link para âncora abre a seção. Abertas por padrão: o principal; fechadas: o que é de consulta (história, como comprar, cenários, todos os marcos). Nunca fechar a ajuda do BetTrack nem o conteúdo principal (grade da Loteca, bolões, cardápio, orçamento). Na Folhinha e no BetTrack o script vai embutido pelo tools/aplicar-padrao.py. O Gol do Peixe já usa <details> próprios.
 - O loterias24horas.com.br segue em pausa e fica fora do padrão até voltar.
+
+## Identidade visual e rodapé (09/12/2026)
+- Cada site tem kit de marca no Drive, em DESENVOLVEDOR › SITES › <site>: guia em PDF (logo, símbolo, cores, fontes e como usar) e a pasta Logo com SVG e PNG. As ferramentas ficam em fonte/marca (LEIA.md).
+- Folhinha, BetTrack, Time no Vermelho e Rooster ganharam símbolo novo (09/12); os outros seis tiveram a marca que já existia documentada, sem redesenho.
+- Rodapé padrão: curto, letra 12,5 a 14px, no máximo três linhas no celular, mantendo o que é obrigatório (18+ e "não é site da Caixa" nos de loteria, CNPJ e endereço no Mercado Apple, aviso de independência nos de acompanhamento) e o link de Privacidade.
+

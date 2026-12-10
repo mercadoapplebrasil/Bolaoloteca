@@ -23,7 +23,8 @@ var SITES = {
   mercado: { url: "https://mercadoapplebrasil.com.br", p: "ma_", u: "ultimoMercado", t: "novidade" },
   rooster: { url: "https://roosterfighterbrasil.com.br", p: "rf_", u: "ultimoRooster", t: "novidade" },
   carnitas: { url: "https://carnitabbq.com.br", p: "cb_", u: "ultimoCarnitas", t: "novidade" },
-  jcled: { url: "https://jcledmidia.com.br", p: "jc_", u: "ultimoJcled", t: "novidade" }
+  jcled: { url: "https://jcledmidia.com.br", p: "jc_", u: "ultimoJcled", t: "novidade" },
+  mercadox: { url: "https://mercadoxbrasil.com.br", p: "mx_", u: "ultimoMercadox", t: "novidade" }
   /* site novo: só entra aqui depois que o domínio estiver no ar (endereço que não abre derruba a busca em paralelo) */
 };
 var CONTATO = "mailto:lucasgvilela@gmail.com";

@@ -7,6 +7,7 @@ Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md neste
 ## Feito
 - [x] Placar ao vivo com minuto, gols e expulsões por time
 - [x] Notificações próprias (início, gol, fim de jogo, resumo do dia)
+- [x] Item "Notificações" no menu, com painel para ligar, escolher os tipos e desligar (10/12)
 - [x] Modo claro (padrão) e escuro; botão de atualizar no modo app
 - [x] Painel de acertos por concurso (sem valor de prêmio)
 - [x] SEO: título, descrição, sitemap, robots, dados estruturados

@@ -137,8 +137,16 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 9. Secos: acertaram Barcelona (49%) e Napoli (56%); erraram Roma (66%), PSG (52%), Bayern (86%), United (49%), Liverpool (65%), Atlético (49%). Ou seja, 2 acertos em 8 secos.
 10. Duas rodadas seguidas com 6 acertos e empates bem acima do esperado. Com 28 jogos ainda é pouco para dizer que o mercado erra o empate, mas reforça as propostas 3 e 4: seco só acima de 50% e comparar um jogo com mais empates cobertos.
 
-## Configurar notificações por tipo (desde 09/12/2026)
-- Bolão Loteca, Lotérica da Avenida (início e /boloes/) e Gol do Peixe têm o menu "Configurar notificações" antes do rodapé, só para quem já ativou. Bloco <!--ntfcfg-->, posto pelo fonte/ntfcfg.py (arquivo e site).
+## Notificações no menu (desde 10/12/2026)
+- Regra: todo site com notificação tem o item "Notificações" no menu. Ele abre um painel que sobe de baixo no celular (no computador, no meio da tela) e serve para todo mundo, ativado ou não:
+  - desligadas: lista do que a pessoa recebe e botão Ativar notificações;
+  - ligadas: um botão liga/desliga por tipo e "Desligar neste aparelho";
+  - iPhone fora da Tela de Início: os 3 passos para adicionar;
+  - bloqueadas: o caminho nos Ajustes do iPhone (ou no cadeado do navegador) e "Já liberei, conferir de novo".
+- Quem desliga pelo painel fica marcado no aparelho (ntf-sai-<site>) e o cartão do topo não religa sozinho.
+- O endereço com #notificacoes abre o painel direto (vale até no Gol do Peixe, que tira o # do endereço ao abrir).
+- Páginas: Bolão Loteca, Lotérica da Avenida (início e /boloes/) e Gol do Peixe. Bloco <!--ntfcfg-->, posto pelo fonte/ntfcfg.py (arquivo e site); rodar de novo substitui o bloco.
+- Substituiu o antigo "Configurar notificações" antes do rodapé (09/12), que só aparecia para quem já tinha ativado.
 - Tipos: loteca = inicio, gol, fim, aviso · avenida = sorteio, resultado, aviso · santos = noticia, jogo.
 - A escolha fica no Apps Script (propriedade "o_" + chave do inscrito = tipos desligados) e o envio pula quem desligou todos os tipos daquele aviso. Versão 5 da implantação.
 - aviso.json aceita "tipo"; sem tipo vale "aviso" (no Santos, "noticia").

@@ -2,29 +2,32 @@
 
 Bolão da Loteca da semana: palpites, placar ao vivo e notificações.
 
-Atualizado em 05/12/2026. Rotina, padrões e notificações: ver PADRAO.md no repositório Bolaoloteca.
+Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md neste repositório.
 
 ## Feito
 - [x] Placar ao vivo com minuto, gols e expulsões por time
 - [x] Notificações próprias (início, gol, fim de jogo, resumo do dia)
-- [x] Modo claro e escuro; botão de atualizar no modo app
+- [x] Modo claro (padrão) e escuro; botão de atualizar no modo app
 - [x] Painel de acertos por concurso (sem valor de prêmio)
-- [x] SEO básico: título, descrição, sitemap, robots, dados estruturados
+- [x] SEO: título, descrição, sitemap, robots, dados estruturados
+- [x] Search Console verificado e sitemap enviado (05/12)
+- [x] Padrão dos sites (09/12): ícones completos, manifest, link de pular para o conteúdo, cor da barra do navegador por tema, página de Privacidade (link no rodapé) e 404 no visual do site
+- [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador: sem violação (09/12)
 
 ## Próximos (em ordem)
-- [ ] Cadastrar no Google Search Console e enviar o sitemap (depende do Vila)
 - [ ] Selo próprio para jogo adiado ou cancelado
 - [ ] Valor da cota igual ao da Caixa (centavos)
 - [ ] Uma fonte só para os dados (dados.json + JSON embutido)
-- [ ] Medição de acessos
+- [ ] Medição de acessos sem cookies (decisão do Vila)
 
 ## Depois
-- [ ] Palpite da galera, ranking e Minha área (quando houver acesso)
+- [ ] Palpite da galera, ranking e Minha área (quando houver acesso). Antes de abrir, atualizar a Privacidade com os dados pedidos e para quê
 - [ ] Guardar quanto a galera marca em cada jogo para usar no método
 - [ ] App na App Store (lista de sonhos)
 
 ## Checklist de toda mudança
 - git pull --rebase antes de editar e antes de publicar (mais de uma sessão mexe nos sites).
-- Conferir em tela de celular, nos dois modos de cor quando o site tiver, e sem erro no console.
+- Conferir em tela de celular, nos dois modos de cor, e sem erro no console.
+- Página nova: link no rodapé quando fizer sentido e entrada no sitemap.xml. Se ela coletar ou mandar algo para fora, atualizar a Privacidade (fonte/sites/paginas_apoio.py no repositório Bolaoloteca).
 - Atualizar o lastmod do sitemap.xml quando mudar conteúdo.
 - Marcar aqui o que foi feito.

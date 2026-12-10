@@ -606,6 +606,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
   </div>
 </section>
 
+<main id="conteudo">
 <div class="hero">
   <div class="w">
     <p class="eye" id="hEye">Loteca da semana</p>
@@ -622,7 +623,6 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
   </div>
 </div>
 
-<main id="conteudo">
 <section class="w" id="bolao">
   <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca 1288</h2><p>O bolão desta semana está sendo montado.</p></div>
 </section>
@@ -797,7 +797,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
     <div>
       <div><b>Bolão Loteca</b> · o bolão da Loteca da semana</div>
       <div>Bolões registrados na Vilela &amp; Granhani Ltda Me (Lotérica da Avenida), Pirassununga/SP · código 001926</div>
-      <div><a href="https://lotoavenida.com.br" target="_blank" rel="noopener">Lotérica da Avenida</a> · <a id="rdWa" href="https://wa.me/5511914819638" rel="noopener">WhatsApp</a></div>
+      <div><a href="https://lotoavenida.com.br" target="_blank" rel="noopener">Lotérica da Avenida</a> · <a id="rdWa" href="https://wa.me/5511914819638" rel="noopener">WhatsApp</a> · <a href="/privacidade/">Privacidade</a></div>
     </div>
     <div style="max-width:520px">
       <div><b>Proibido para menores de 18 anos. Jogue com responsabilidade.</b></div>
@@ -1404,9 +1404,9 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   var x=t.closest&&t.closest("#btnHist,.btn.exp,[aria-expanded]"); if(x){ x.getAttribute("aria-expanded")==="true"?SOM.fecha():SOM.abre(); return; }
   if(t.closest&&t.closest(".btn,.chip,.vi,.lk,.fixa a,.av button.fx,.av a")) SOM.plim(); },true);
 </script>
-<a href="#grade" class="rolar" id="rolar" aria-label="Rolar até: Veja os 14 jogos e os palpites">
+<nav class="atalho" aria-label="Atalho para o conteúdo"><a href="#grade" class="rolar" id="rolar" aria-label="Rolar até: Veja os 14 jogos e os palpites">
   <span>Veja os 14 jogos e os palpites</span><i aria-hidden="true"></i>
-</a>
+</a></nav>
 <style>
 .rolar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 20px;border-radius:99px;background:#121212;border:2px solid #D5261F;color:#fff;font:800 15px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.55);transition:opacity .35s,transform .35s;animation:rolarEntra .5s .9s both}
 .rolar i{width:22px;height:22px;border-radius:50%;background:#D5261F;position:relative;flex:none}

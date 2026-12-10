@@ -96,6 +96,7 @@ SITES = {
 # 10/12/2026 (madrugada): o sino saiu do topo; todos os sites ganharam o menu ☰ (menu_lateral.py) e "Notificações" fica dentro dele
 for _k in ("folhinha", "bettrack", "tnv", "mercado", "rooster", "carnitas", "jcled"):
     SITES[_k]["entrada"] = "menu"
+SITES["mercado"]["icone"] = "/img/w/icon-192.png"  # o Mercado Apple guarda os ícones em img/w/
 __doc__ += ", ".join(SITES)
 
 # topo apertado no celular depois do sino: ajustes só abaixo de 430px de largura (10/12/2026, medidos a 360, 390 e 414)
@@ -265,7 +266,7 @@ self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim())
 self.addEventListener("push", function(e){
   var local=function(){ return fetch("/aviso.json?t="+Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }); };
   e.waitUntil(fetch("__URL__?site=__SITE__&t="+Date.now()).then(function(r){ return r.json(); }).then(function(a){ if(!a||!a.texto) throw 0; return a; }).catch(local).catch(function(){ return {}; }).then(function(a){
-    return self.registration.showNotification(a.titulo || "__APP__", { body: a.texto || "Tem novidade no site.", icon: "/icon-192.png", badge: "/icon-192.png", tag: "__SITE__-"+(a.id||""), data: { url: a.url || "/" } });
+    return self.registration.showNotification(a.titulo || "__APP__", { body: a.texto || "Tem novidade no site.", icon: "__ICONE__", badge: "__ICONE__", tag: "__SITE__-"+(a.id||""), data: { url: a.url || "/" } });
   }));
 });
 self.addEventListener("notificationclick", function(e){ e.notification.close(); var u=(e.notification.data&&e.notification.data.url)||"/";
@@ -322,7 +323,7 @@ def pagina(arq, site, salvar=None):
 def sw(pasta, site):
     cfg = SITES[site]
     p = os.path.join(pasta, 'sw.js')
-    open(p, 'w', encoding='utf-8').write(SW.replace('__APP__', cfg['app']).replace('__URL__', URL_AV).replace('__SITE__', site))
+    open(p, 'w', encoding='utf-8').write(SW.replace('__ICONE__', cfg.get('icone', '/icon-192.png')).replace('__APP__', cfg['app']).replace('__URL__', URL_AV).replace('__SITE__', site))
     a = os.path.join(pasta, 'aviso.json')
     if not os.path.exists(a):
         open(a, 'w', encoding='utf-8').write(json.dumps({"id": "inicio", "titulo": cfg['app'], "texto": "", "url": "/", "tipo": cfg['opc'][0][0]}, ensure_ascii=False) + '\n')

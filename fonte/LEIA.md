@@ -1,10 +1,9 @@
 # Fontes do site
 
-O `index.html` é montado por script. Para remontar numa sessão nova:
+O `index.html` é editado direto no repositório. O `fonte.tar.gz` guarda a montagem antiga (27/11 a 05/12/2026) só como histórico: não rodar `build_bl.py`, porque ele regravaria o index, o sitemap e o README sem o que entrou depois (texto por jogo, compartilhar por jogo, grade por horário, tela larga, placar de 72 h).
 
-```
-mkdir -p /home/claude/scripts && tar -xzf fonte/fonte.tar.gz -C /home/claude/scripts
-python3 /home/claude/scripts/build_bl.py final
-```
+Os scripts soltos desta pasta são os remendos aplicados depois (notificações, tema, missão, cartões, padrão dos sites) e as ferramentas compartilhadas entre os sites: ver `sites/LEIA.md`.
 
-Para só atualizar bolões, cotas ou resultados não precisa remontar: basta editar o `dados.json` (quando houver).
+`avisos-Codigo.gs.txt` é a cópia do Apps Script de notificações. Mudança feita aqui só vale depois de colada no editor do Apps Script e publicada como nova versão.
+
+Para atualizar bolões, cotas ou resultados basta editar o `dados.json`.

@@ -8,4 +8,4 @@ Tudo fica no `dados.json`: `concurso`, `premio`, `especial`, `fechamento` (com `
 
 Depois dos jogos, preencha em cada jogo `r` ("1", "X" ou "2") e `placar` ("2 x 1"): a conferência do bolão aparece sozinha. As cotas só mudam com o print oficial da Caixa.
 
-O `index.html` é montado por script e já traz o conteúdo escrito (melhor para o Google). Se só o `dados.json` mudar, o site continua certo: o navegador relê o arquivo ao abrir.
+O `index.html` é editado direto no repositório. O concurso, o cartão do bolão e os 14 jogos são desenhados pelo navegador a partir do `dados.json`, relido a cada abertura: se só o `dados.json` mudar, o site continua certo. Cada jogo precisa também de `ini` (data e hora de início, com `-03:00`): sem ele não há placar ao vivo, contagem nem notificação.

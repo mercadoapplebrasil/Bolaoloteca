@@ -613,7 +613,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
   <div class="w">
     <p class="eye" id="hEye">Loteca da semana</p>
 <p class="ofi" id="hOfi">Loteria esportiva oficial da Caixa há 56 anos</p><script>/* anos da Loteria Esportiva: 1º teste em 19/04/1970 */(function(){var h=new Date(),n=h.getFullYear()-1970-((h.getMonth()<3||(h.getMonth()===3&&h.getDate()<19))?1:0);document.getElementById("hOfi").textContent="Loteria esportiva oficial da Caixa há "+n+" anos";})();</script>
-    <h1 id="hTit">Loteca <small id="hConc">Concurso 1288</small></h1>
+    <h1 id="hTit">Loteca <small id="hConc"></small></h1>
     <div class="d hp" id="hPremio">Prêmio estimado R$ 2 milhões</div>
     <p class="hs" id="hSub">14 jogos · acerte 13 ou 14 para ganhar</p><!--missao-->
     <style>.missao{margin:12px 0 0;max-width:46ch;font-size:16px;line-height:1.45;color:var(--mut)}.missao b{color:var(--tx)}</style><p class="missao"><b>O bolão da Loteca da Lotérica da Avenida.</b> Os 14 jogos da semana, os palpites do bolão e as cotas para você participar. Para maiores de 18 anos.</p><!--/missao-->
@@ -627,7 +627,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 </div>
 
 <section class="w" id="bolao">
-  <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca 1288</h2><p>O bolão desta semana está sendo montado.</p></div>
+  <div class="bolao" id="bolaoBox"><h2>Bolão da Loteca</h2><p>Carregando o bolão da semana…</p></div>
 </section>
 
 <section class="w zb" aria-label="Dona Zebra">
@@ -875,7 +875,7 @@ window.blHist=function(L){ var H=(L&&L.historico)||[], sec=document.getElementBy
       linha:J.map(function(j){ return j.r ? (j.b&&j.b.indexOf(j.r)>=0?"1":"0") : (j.vivo&&j.placar?"v":"-"); }).join("")}); }
   var fe=H.filter(function(h){return !h.and;}), pts=fe.map(function(h){return (h.linha.match(/1/g)||[]).length;});
   var R=document.getElementById("hRes"); R.textContent="";
-  [[fe.length,fe.length===1?"concurso":"concursos"],[pts.length?Math.max.apply(null,pts):0,"melhor marca"],[pts.filter(function(p){return p>=13;}).length,"vezes com 13 ou 14"]].forEach(function(x){
+  [[fe.length,fe.length===1?"concurso":"concursos"],[pts.length?Math.max.apply(null,pts):0,"melhor marca"],[pts.filter(function(p){return p>=13;}).length,pts.filter(function(p){return p>=13;}).length===1?"vez com 13 ou 14":"vezes com 13 ou 14"]].forEach(function(x){
     var d=e("div"); d.appendChild(e("b",null,String(x[0]))); d.appendChild(e("span",null,x[1])); R.appendChild(d); });
   var O=document.getElementById("hList"); O.textContent="";
   lista.forEach(function(h){ var p=(h.linha.match(/1/g)||[]).length, li=e("li","hc"+(h.and?" an":p>=13?" pr":""));
@@ -941,13 +941,13 @@ document.getElementById("hPremio").textContent = LOTECA.premio ? "Prêmio estima
 document.getElementById("hSub").textContent = !TEM ? "A grade deste concurso sai em breve." : RES ? (PALP ? "Jogos encerrados. Veja o resultado e o ranking." : "Jogos encerrados. Veja a conferência do bolão.") : LOTECA.especial ? "" : "14 jogos · acerte 13 ou 14 para ganhar";
 document.getElementById("hSub").hidden = !document.getElementById("hSub").textContent;
 var cdEl=document.getElementById("hCd");
-function falta(ms){var m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
-  if(d>0)return d+(d>1?" dias, ":" dia, ")+h+"h e "+dd(mi)+"min"; if(h>0)return h+"h "+dd(mi)+"min"; return mi+" min";}
+function falta(ms){var m=Math.max(1,Math.ceil(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+  if(d>0)return d+(d>1?" dias":" dia")+(h||mi?(mi?", ":" e ")+h+"h":"")+(mi?" e "+dd(mi)+"min":""); if(h>0)return h+"h"+(mi?" "+dd(mi)+"min":""); return mi+" min";}
 function tique(){ if(!FECHA||!TEM||RES){cdEl.hidden=true;return;} var ms=FECHA-Date.now();
-  if(ms<=0){cdEl.hidden=false; cdEl.className="cd"; cdEl.textContent=PALP?"Palpites encerrados":"Bolão encerrado"; travar(); return;}
+  if(ms<=0){cdEl.hidden=false; cdEl.className="cd"; cdEl.textContent=PALP?"Palpites encerrados":"Bolão encerrado"; travar(); if(!tique.fim){ tique.fim=true; try{ pintaBolao(); document.getElementById("fixa").hidden=true; document.body.style.paddingBottom=""; }catch(e){} } return;}
   cdEl.hidden=false; cdEl.className="cd"+(ms<3*3600e3?" urg":""); cdEl.textContent=(PALP?"⏰ Palpites fecham em ":"⏰ Bolão fecha em ")+falta(ms); }
 
-(function(){
+function pintaBolao(){
   var bx=document.getElementById("bolaoBox"), b=LOTECA.bolao; bx.textContent="";
   bx.appendChild(el("h2",null,"Bolão da Loteca "+LOTECA.concurso));
   if(!b){ bx.appendChild(el("p",null,"O bolão desta semana está sendo montado. Reserve sua cota pelo WhatsApp ou veja os bolões que já estão abertos na Caixa."));
@@ -978,7 +978,18 @@ function tique(){ if(!FECHA||!TEM||RES){cdEl.hidden=true;return;} var ms=FECHA-D
   s.appendChild(document.createTextNode("Compartilhar"));
   s.addEventListener("click",function(){ if(ENC){ compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+": acompanhe os placares e os acertos do nosso bolão.", url:CONFIG.site+"/"}); return; } compartilhar({title:"Bolão da Loteca "+LOTECA.concurso, text:"Bolão da Loteca "+LOTECA.concurso+(LOTECA.premio?" · prêmio estimado "+LOTECA.premio:"")+" · "+b.formato+" · "+b.cotas+" cotas de "+b.valor+".", url:CONFIG.site+"/"}); });
   acts.appendChild(s); bx.appendChild(acts);
-})();
+}
+pintaBolao();
+/* as cotas que restam vêm do dados.json da Lotérica da Avenida (fonte única, conferida na Caixa); a resposta pode chegar antes ou depois deste ponto */
+window.__blCotas=function(){ var D=window.__blLA, bo=LOTECA.bolao; if(!D||!bo) return;
+  var m=(D.boloes||[]).filter(function(x){return x.lot==="loteca"&&x.concurso===LOTECA.concurso;})[0]; if(!m||m.restam==null||m.restam===bo.restam) return; bo.restam=m.restam;
+  pintaBolao();
+  var x=document.getElementById("fxR"); if(x) x.textContent="Restam "+m.restam+" de "+bo.cotas;
+  if(m.restam===0){ document.getElementById("fixa").hidden=true; document.body.style.paddingBottom=""; } };
+window.__blCotas();
+/* quem abre antes do primeiro jogo: recarrega quando o próximo jogo começa, para o placar ao vivo entrar sozinho */
+(function(){ if(TESTE||RES||!TEM||window.__blIni) return; var prox=J.map(function(j){return j.ini?Date.parse(j.ini):NaN;}).filter(function(t){return t>Date.now();}).sort(function(a,b){return a-b;})[0];
+  if(prox) window.__blIni=setTimeout(function(){ if(!window.__blPoll) location.reload(); }, Math.min(prox-Date.now()+90000, 2147000000)); })();
 
 var lg=document.getElementById("listaGrade"); lg.textContent="";
 function linhaJogo(j,i){ var l=el("li","jg"); l.appendChild(el("span","jn",String(i+1)));
@@ -1274,10 +1285,7 @@ function vitrine(alvo, opt){
     sh.addEventListener("click",function(){ compartilhar({title:x[1], text:x[2], url:a.href}); }); w.appendChild(sh); }); })();
 vitrine(document.getElementById("vit"), {excluir:["loteca"], max:4, titulo:"Abertos agora na Lotérica da Avenida",
   /* as cotas que restam vêm do dados.json da Lotérica da Avenida (fonte única, conferida na Caixa) */
-  aoCarregar:function(D){ var bo=LOTECA.bolao; if(!bo) return; var m=(D.boloes||[]).filter(function(x){return x.lot==="loteca"&&x.concurso===LOTECA.concurso;})[0]; if(!m||m.restam===bo.restam) return; bo.restam=m.restam;
-    var r=document.querySelector("#bolaoBox .rest"); if(r&&r.firstChild) r.firstChild.nodeValue=m.restam===0?"Esgotado":(m.restam===1?"Resta 1 de ":"Restam "+m.restam+" de ")+bo.cotas+" cotas";
-    var f=document.querySelector("#bolaoBox .barra2 i"); if(f) f.style.width=Math.max(6,Math.round((bo.cotas-m.restam)/bo.cotas*100))+"%";
-    var x=document.getElementById("fxR"); if(x) x.textContent="Restam "+m.restam+" de "+bo.cotas; }});
+  aoCarregar:function(D){ window.__blLA=D; if(window.__blCotas) window.__blCotas(); }});
 /* Dona Zebra: levanta a bola com o pé, gol de cabeça, "Deu zebra!" e depois fala da rodada (som e voz só no toque, regra do navegador).
    A turma (Dono da Casa, Cavalo de Troia, Dois Bicudos) comenta os palpites. Falas e banner vêm do dados.json. */
 (function(){

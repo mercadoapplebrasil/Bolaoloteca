@@ -59,11 +59,12 @@ function doCanal_(lista, ep) {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents), ep = String(d.endpoint || ""), S = SITES[d.site || "loteca"];
-    var m = ep.match(/^https:\/\/([^\/]+)\//);
+    var m = ep.match(/^https:\/\/([a-z0-9.-]+)\//i);   /* só letras, números, ponto e hífen no host: "?", "#" e "\" não passam */
     if (!S || !m || ep.length > 900 || !HOSTS.some(function (h) { return m[1] === h || m[1].slice(-h.length - 1) === "." + h; })) throw 0;
     var P = PropertiesService.getScriptProperties(), k = S.p + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ep));
     if (d.acao === "sai") { P.deleteProperty(k); P.deleteProperty("o_" + k); P.deleteProperty("c_" + k); }
     else {
+      if (!P.getProperty(k) && conta_(S.p) >= 3000) throw 0;   /* teto de inscritos por site: ninguém enche o armazenamento do script */
       P.setProperty(k, ep);
       /* preferências: d.off = lista dos tipos de aviso que este aparelho NÃO quer receber */
       if (d.off !== undefined) {

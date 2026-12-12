@@ -6,8 +6,8 @@ Uso: qa_sites.py [site ...] [--shots] [--out /tmp/qa.json] [--w 390,1440]
 import asyncio, sys, json, os, subprocess, time
 from playwright.async_api import async_playwright
 
-ROOT = '/home/claude'
-AXE = '/home/claude/auditor/node_modules/axe-core/axe.min.js'
+ROOT = os.environ.get('SITES_ROOT', '/home/claude')
+AXE = os.environ.get('AXE_JS', '/home/claude/auditor/node_modules/axe-core/axe.min.js')
 # chave de tema, valor claro, valor escuro, atributo
 SITES = {
     'bolaoloteca': dict(dir='bolaoloteca', key='tema', dark='escuro', pages=['/', '/privacidade/', '/404.html']),

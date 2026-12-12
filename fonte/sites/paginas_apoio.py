@@ -20,12 +20,12 @@ SITES = {
     dark=dict(bg='#121212', card='#1C1C1C', ink='#F6F2EC', mute='#B8B2A8', line='#333333', ac='#F2B8B5', hb='#121212', hi='#F6F2EC', fb='#121212', fi='#F6F2EC', btn='#D5261F', btni='#FFFFFF'),
     fonts='self', disp='Oswald', body='Inter', dispcase=True,
     desc='O que o Bolão Loteca guarda no seu navegador, como funcionam as notificações e quais serviços de terceiros o site usa.',
-    lead='O Bolão Loteca não pede cadastro nem senha, não usa cookies de rastreamento e não tem ferramentas de análise ou de anúncios.',
+    lead='O Bolão Loteca não pede cadastro nem senha, não usa cookies de rastreamento e não tem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Duas preferências, guardadas só no seu aparelho: o tema (claro ou escuro) e a data em que você dispensou o convite para ativar as notificações. Elas não são enviadas para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       NOTIF('o início dos jogos, os gols, o fim de jogo e o resumo do dia', 'do site'),
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Placar ao vivo:</b> durante os jogos, a página consulta a ESPN direto do seu navegador. A ESPN recebe seu endereço IP e os dados técnicos do pedido.</li>'
       '<li><b>Dados dos bolões:</b> vêm do site da Lotérica da Avenida (lotoavenida.com.br).</li>'
       '<li><b>Notificações:</b> o Google Apps Script e o serviço de notificação do seu navegador (Google, Apple ou Mozilla, conforme o aparelho).</li>'
@@ -41,12 +41,12 @@ SITES = {
     dark=dict(bg='#0E1528', card='#17203A', ink='#E8ECF5', mute='#B4BED2', line='#2B3757', ac='#A9C0FF', hb='#163A8F', hi='#FFFFFF', fb='#163A8F', fi='#FFFFFF', btn='#A9C0FF', btni='#0E1528'),
     fonts='self', disp='Outfit', body='Inter', dispcase=False,
     desc='O que o site da Lotérica da Avenida guarda no seu navegador, como funcionam as notificações e quais serviços de terceiros ele usa.',
-    lead='O site da Lotérica da Avenida não pede cadastro nem senha, não usa cookies de rastreamento e não tem ferramentas de análise ou de anúncios.',
+    lead='O site da Lotérica da Avenida não pede cadastro nem senha, não usa cookies de rastreamento e não tem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Duas preferências, guardadas só no seu aparelho: o tema (claro ou escuro) e a data em que você dispensou o convite para ativar as notificações. Elas não são enviadas para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       NOTIF('a hora dos sorteios, o resultado e as cotas que faltam nos bolões', 'do site'),
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Resultados e prêmios estimados:</b> a página consulta os serviços da Caixa Econômica Federal (e, se eles falharem, uma API pública de resultados) direto do seu navegador. Eles recebem seu endereço IP e os dados técnicos do pedido.</li>'
       '<li><b>Mapa:</b> o mapa de como chegar é do Google Maps. Quando ele carrega, o Google recebe seu endereço IP e pode usar cookies próprios.</li>'
       '<li><b>Notificações:</b> o Google Apps Script e o serviço de notificação do seu navegador (Google, Apple ou Mozilla, conforme o aparelho).</li>'
@@ -61,12 +61,12 @@ SITES = {
     dark=dict(bg='#0c0e0d', card='#171a19', ink='#f1f3f1', mute='#9aa3a0', line='#2a2f2d', ac='#f5c400', hb='#0b0c0b', hi='#f1f3f1', fb='#0b0c0b', fi='#f1f3f1', btn='#f5c400', btni='#111312'),
     fonts='self', disp='Big Shoulders Display', body='Archivo', dispcase=True,
     desc='O que o Gol do Peixe guarda no seu navegador, como funcionam as notificações e quais serviços de terceiros o site usa.',
-    lead='O Gol do Peixe é um site independente de torcedor, sem ligação com o Santos FC. Ele não pede cadastro, não usa cookies de rastreamento e não tem ferramentas de análise ou de anúncios.',
+    lead='O Gol do Peixe é um site independente de torcedor, sem ligação com o Santos FC. Ele não pede cadastro, não usa cookies de rastreamento e não tem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Algumas preferências, guardadas só no seu aparelho: o tema (claro ou escuro), a data em que você dispensou o convite para ativar as notificações e qual foi a última atualização de notícias que você viu, para destacar o que é novo. Elas não são enviadas para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       NOTIF('as atualizações de notícias do Santos', 'do site'),
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Outros sites do mesmo autor:</b> a página busca dados no Bolão Loteca e no Time no Vermelho (bolaoloteca.com.br e timenovermelho.com.br), também hospedados no GitHub Pages.</li>'
       '<li><b>Notificações:</b> o Google Apps Script e o serviço de notificação do seu navegador (Google, Apple ou Mozilla, conforme o aparelho).</li>'
       '<li><b>Notícias e links:</b> cada notícia leva ao site de origem, que tem regras próprias. O WhatsApp só abre quando você toca nele.</li>'
@@ -80,13 +80,12 @@ SITES = {
     dark=dict(bg='#17110f', card='#221a17', ink='#efe9de', mute='#b8aa9e', line='#3a2e29', ac='#e58b78', hb='#6b1616', hi='#efe9de', fb='#6b1616', fi='#efe9de', btn='#e58b78', btni='#17110f'),
     fonts='google:Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700', disp='Anton', body='Barlow', dispcase=True, h1w='400',
     desc='O que o site do Carnitas BBQ guarda no seu navegador e quais serviços de terceiros ele usa.',
-    lead='O site do Carnitas BBQ não pede cadastro, não tem formulário e não usa cookies de rastreamento nem ferramentas de análise ou de anúncios.',
+    lead='O site do Carnitas BBQ não pede cadastro, não tem formulário e não usa cookies de rastreamento nem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro). Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       '<h2>Pedido pelo WhatsApp</h2><p>O botão de pedir abre o WhatsApp com uma mensagem pronta. Nada é enviado antes de você mandar a mensagem por lá. Quem recebe seu número e a mensagem é o Carnitas BBQ, e o que acontece depois segue as regras do WhatsApp.</p>',
-      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades do Carnitas: cardápio, dias de venda e avisos. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Fontes de letra:</b> vêm do Google Fonts, então o Google recebe seu endereço IP quando a fonte é carregada.</li>'
       '<li><b>Links:</b> WhatsApp e Instagram só abrem quando você toca neles e seguem as regras próprias.</li></ul>',
       '<h2>Seus dados</h2><p>O site não guarda dados seus. Para tirar dúvidas ou pedir que apaguem uma conversa, fale com o Carnitas BBQ pelo WhatsApp do cardápio.</p>',
@@ -98,13 +97,12 @@ SITES = {
     dark=dict(bg='#000000', card='#161618', ink='#f5f5f7', mute='#a1a1a8', line='#2c2c30', ac='#3d9bff', hb='#000000', hi='#f5f5f7', fb='#161618', fi='#f5f5f7', btn='#3d9bff', btni='#000000'),
     fonts='system', disp='system', body='system', dispcase=False,
     desc='O que o site do Mercado Apple Brasil guarda no seu navegador e quais serviços de terceiros ele usa.',
-    lead='O site do Mercado Apple Brasil não pede cadastro, não envia formulários e não usa cookies de rastreamento nem ferramentas de análise ou de anúncios.',
+    lead='O site do Mercado Apple Brasil não pede cadastro, não envia formulários e não usa cookies de rastreamento nem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro). Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       '<h2>Montador de orçamento</h2><p>As escolhas e o nome que você digita ficam só na tela do seu aparelho: o site não envia nem guarda nada. Se você tocar em enviar pelo WhatsApp, a mensagem vai para a loja pelo WhatsApp, e o que acontece depois segue as regras dele.</p>',
-      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades da loja: lançamentos e produtos que chegaram. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Links:</b> WhatsApp, Instagram, Google Maps e Waze só abrem quando você toca neles e seguem as regras próprias.</li>'
       '<li><b>Fontes de letra:</b> são as do seu aparelho, então nenhuma empresa recebe seu IP por causa delas.</li></ul>',
       '<h2>Seus dados</h2><p>O site não guarda dados seus. Para tirar dúvidas ou pedir que apaguem uma conversa, fale com a loja pelo WhatsApp.</p>',
@@ -116,13 +114,12 @@ SITES = {
     dark=dict(bg='#070A11', card='#0F1522', ink='#F5F8FF', mute='#A6AFBF', line='#1E2738', ac='#3D8BFF', hb='#070A11', hi='#F5F8FF', fb='#0B101B', fi='#F5F8FF', btn='#3D8BFF', btni='#070A11'),
     fonts='google:Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;800', disp='Unbounded', body='Space Grotesk', dispcase=False,
     desc='O que o site do painel JC LED guarda no seu navegador e quais serviços de terceiros ele usa.',
-    lead='O site do painel JC LED não pede cadastro, não tem formulário e não usa cookies de rastreamento nem ferramentas de análise ou de anúncios.',
+    lead='O site do painel JC LED não pede cadastro, não tem formulário e não usa cookies de rastreamento nem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro). Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>',
       '<h2>Som</h2><p>O som só toca depois que você toca no botão. Ele é um arquivo do próprio site.</p>',
-      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades do painel: vagas para anunciar e avisos. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Fontes de letra:</b> vêm do Google Fonts, então o Google recebe seu endereço IP quando a fonte é carregada.</li>'
       '<li><b>Links:</b> Instagram, Google Maps e os sites da Lotérica da Avenida e de outros parceiros só abrem quando você toca neles e seguem as regras próprias.</li></ul>',
       '<h2>Seus dados</h2><p>O site não guarda dados seus. Se você escrever para o e-mail de contato do site, o e-mail fica com quem recebe, e você pode pedir que seja apagado.</p>',
@@ -136,13 +133,12 @@ SITES = {
     disp='Anton', body='Inter', dispcase=True, h1w='400',
     icones='<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="manifest" href="/manifest.webmanifest">',
     desc='O que o Rooster Fighter Brasil guarda no seu navegador, como funcionam os links de afiliado e quais serviços de terceiros o site usa.',
-    lead='O Rooster Fighter Brasil é um site de fã, sem vínculo oficial com os autores ou com quem distribui a série. Ele não pede cadastro, não tem formulário e não usa cookies de rastreamento nem ferramentas de análise ou de anúncios.',
+    lead='O Rooster Fighter Brasil é um site de fã, sem vínculo oficial com os autores ou com quem distribui a série. Ele não pede cadastro, não tem formulário e não usa cookies de rastreamento nem anúncios.',
     secs=[
       '<h2>O que fica no seu navegador</h2><p>Nada. O site não guarda preferências nem dados no seu aparelho.</p>',
       '<h2>Links de afiliado</h2><p>Alguns links levam ao Mercado Livre e podem render comissão para o site, sem custo extra para você. Quando você toca num deles, o Mercado Livre pode registrar que você veio daqui, pelas regras dele.</p>',
-      '<h2>Notificações (opcional)</h2><p>Só começam se você tocar em ativar, em Menu › Notificações. Elas avisam sobre as novidades da série: 2ª temporada, mangá e episódios novos. Para entregar, o seu navegador manda ao serviço do site (um script do Google Apps Script) o endereço de entrega do aparelho e os tipos que você escolheu; as escolhas ficam guardadas também no seu aparelho. Não guardamos nome, telefone, e-mail nem localização. Para parar, toque em Desligar neste aparelho, no mesmo lugar.</p>',
       '<h2>Serviços de terceiros</h2><ul>'
-      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li>'
+      '<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso.</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>'
       '<li><b>Fontes de letra:</b> vêm do jsDelivr, então ele recebe seu endereço IP quando a fonte é carregada.</li>'
       '<li><b>Links:</b> Disney+, Mercado Livre e Instagram só abrem quando você toca neles e seguem as regras próprias.</li></ul>',
       '<h2>Seus dados</h2><p>Como o site não coleta dados pessoais, não há dados seus guardados aqui para consultar, corrigir ou apagar. Dúvidas: fale com o site pelo Instagram @roosterfighterbrasil.</p>',

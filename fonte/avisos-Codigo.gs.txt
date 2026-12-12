@@ -62,13 +62,18 @@ function doPost(e) {
     var m = ep.match(/^https:\/\/([^\/]+)\//);
     if (!S || !m || ep.length > 900 || !HOSTS.some(function (h) { return m[1] === h || m[1].slice(-h.length - 1) === "." + h; })) throw 0;
     var P = PropertiesService.getScriptProperties(), k = S.p + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ep));
-    if (d.acao === "sai") { P.deleteProperty(k); P.deleteProperty("o_" + k); }
+    if (d.acao === "sai") { P.deleteProperty(k); P.deleteProperty("o_" + k); P.deleteProperty("c_" + k); }
     else {
       P.setProperty(k, ep);
       /* preferências: d.off = lista dos tipos de aviso que este aparelho NÃO quer receber */
       if (d.off !== undefined) {
         var off = (Array.isArray(d.off) ? d.off : []).filter(function (t) { return /^[a-z]{2,12}$/.test(t); }).slice(0, 8).join(",");
         if (off) P.setProperty("o_" + k, off); else P.deleteProperty("o_" + k);
+      }
+      /* v9 (12/12/2026): d.clubes = times que este aparelho acompanha (vazio = todos). Aviso que cita clubes só vai para quem acompanha um deles */
+      if (d.clubes !== undefined) {
+        var cl = (Array.isArray(d.clubes) ? d.clubes : []).filter(function (t) { return /^[a-z0-9-]{2,24}$/.test(t); }).slice(0, 5).join(",");
+        if (cl) P.setProperty("c_" + k, cl); else P.deleteProperty("c_" + k);
       }
     }
   } catch (x) {}
@@ -101,17 +106,17 @@ function publicados_() {
       var a = JSON.parse(r.getContentText()), ant = P.getProperty(S.u);
       if (!a.id || a.id === ant) return;
       P.setProperty(S.u, String(a.id));
-      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url }, /^[a-z]{2,12}$/.test(a.tipo || "") ? a.tipo : (S.t || "aviso"));   /* na primeira vez só anota */
+      if (ant !== null) avisa_(n, { titulo: a.titulo, texto: a.texto, url: a.url }, /^[a-z]{2,12}$/.test(a.tipo || "") ? a.tipo : (S.t || "aviso"), Array.isArray(a.clubes) ? a.clubes : null);   /* na primeira vez só anota */
     } catch (x) {}
   });
 }
 
 /* guarda o texto (o celular busca aqui na hora de mostrar) e dispara */
 /* tipo: texto ou lista; quem desligou todos os tipos do aviso não recebe */
-function avisa_(nome, a, tipo) {
+function avisa_(nome, a, tipo, clubes) {
   a.id = String(Date.now());
   PropertiesService.getScriptProperties().setProperty("aviso_" + nome, JSON.stringify(a));
-  enviar_(SITES[nome].p, tipo);
+  enviar_(SITES[nome].p, tipo, clubes);
 }
 
 function dados_(nome) {
@@ -296,19 +301,21 @@ function resultados_() {
   avisa_("avenida", { titulo: linhas.length === 1 ? "🍀 Resultado " + linhas[0][0] : "🍀 Resultados dos sorteios", texto: corpo + "\nEstamos conferindo os bolões. Resultado oficial no site da Caixa.", url: "/boloes/" }, "resultado");
 }
 
-function enviar_(pre, tipo) {
-  var tipos = tipo ? [].concat(tipo) : [];
+function enviar_(pre, tipo, clubes) {
+  var tipos = tipo ? [].concat(tipo) : [], cls = (clubes || []).map(String);
   chaves_();
   var P = PropertiesService.getScriptProperties(), todos = P.getProperties(), tok = {}, ok = 0;
   Object.keys(todos).forEach(function (k) {
     if (k.indexOf(pre) !== 0) return;
     var off = todos["o_" + k];
     if (off && tipos.length && tipos.every(function (t) { return ("," + off + ",").indexOf("," + t + ",") >= 0; })) return;
+    var meus = todos["c_" + k];
+    if (meus && cls.length && !cls.some(function (c) { return ("," + meus + ",").indexOf("," + c + ",") >= 0; })) return;
     var ep = todos[k], aud = ep.match(/^https:\/\/[^\/]+/)[0];
     if (!tok[aud]) tok[aud] = jwt_(aud);
     try {
       var c = UrlFetchApp.fetch(ep, { method: "post", muteHttpExceptions: true, headers: { TTL: "43200", Urgency: "normal", Authorization: "vapid t=" + tok[aud] + ", k=" + PUB } }).getResponseCode();
-      if (c === 404 || c === 410) { P.deleteProperty(k); P.deleteProperty("o_" + k); } else if (c < 300) ok++;
+      if (c === 404 || c === 410) { P.deleteProperty(k); P.deleteProperty("o_" + k); P.deleteProperty("c_" + k); } else if (c < 300) ok++;
     } catch (x) {}
   });
   Logger.log(pre + " enviados: " + ok);

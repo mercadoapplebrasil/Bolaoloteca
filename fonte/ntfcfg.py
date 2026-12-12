@@ -60,7 +60,7 @@ SITES = {
         alt=None,
         entrada=botao(".tools #bt-atualizar", ident="bt-ntf")),
     "tnv": dict(app="Time no Vermelho", sync=True,
-        opc=[["lista", "Lista da Fifa", "quando um clube entra ou sai do transfer ban"]],
+        opc=[["lista", "Lista da Fifa", "quando um clube entra, sai ou muda de punições no transfer ban"], ["anresf", "Anresf", "bloqueio novo, bloqueio que caiu e clube que entra na mira"], ["mercado", "Reforço em clube punido", "quando sai notícia de contratação em clube proibido de registrar"], ["semana", "Resumo da semana", "toda segunda: quantas punições e quem entrou ou saiu"]],
         base=dict(bg="var(--bg)", tx="var(--ink)", ln="var(--line)", mu="var(--mut)", cx="var(--soft)", ac="var(--red)", at="#FFFFFF", er="var(--red-txt)"),
         alt=None,
         entrada=botao("#tema", classe="btn icone", css="#ntfBt svg{%s}" % TRACO)),

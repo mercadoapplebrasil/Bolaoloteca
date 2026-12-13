@@ -122,6 +122,8 @@ Medido nos 42 jogos de 1285, 1286 e 1287 (amostra pequena, serve de sinal, não 
 3. Olhar desfalques e escalação dos secos mais fracos antes de fechar (o United da 1288 tinha seis fora e ficou seco).
 4. Formato e número de cotas fechados na véspera, não na madrugada do registro.
 5. Nota da 1288: 4 de 10 (palpites 3, operação 8). 1287 e 1288 fecharam com 6 acertos e empates bem acima do esperado.
+6. CONTRAMÃO (o Vila aprovou em 13/12/2026, vale a partir da 1290): mostrar TRÊS jogos lado a lado antes de fechar — método puro, mais empates cobertos e "contramão" — cada um com chance de 14, custo e o quanto foge da massa. Contramão = seco só em favorito forte; nos duplos de jogo equilibrado, cobrir o favorito + o resultado que o povo menos marca; evitar seco em time de massa supermarcado. Termômetro do povo: sites de palpite (a Caixa não divulga a distribuição). O Vila escolhe.
+7. Nota da 1289: 5 de 10 (palpites 4, operação 8). 8 acertos, bilhete 1 em 74; 5 empates (esperado ~3); três secos de 63% a 80% empataram; o método puro (duplos 12 nos jogos 6, 11 e 12) teria feito 10.
 
 ## Lições da Loteca 1288 (fechada em 09/12/2026)
 Terça 08/12: 3 acertos em 7 (esperado 4,35; ficar em 3 ou menos tinha 24% de chance). O bilhete era o ótimo do método (1 em 320).

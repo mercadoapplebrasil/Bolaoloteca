@@ -18,98 +18,126 @@
    "fora": "Chelsea",
    "quando": "Sáb 12/12 · Inglês",
    "b": "1",
-   "ini": "2026-12-12T14:30:00-03:00"
+   "ini": "2026-12-12T14:30:00-03:00",
+   "r": "X",
+   "placar": "3 x 3"
   },
   {
    "casa": "Liverpool",
    "fora": "Leeds",
    "quando": "Sáb 12/12 · Inglês",
    "b": "1X",
-   "ini": "2026-12-12T12:00:00-03:00"
+   "ini": "2026-12-12T12:00:00-03:00",
+   "r": "X",
+   "placar": "0 x 0"
   },
   {
    "casa": "Villarreal",
    "fora": "Rayo Vallecano",
    "quando": "Sáb 12/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-12T12:15:00-03:00"
+   "ini": "2026-12-12T12:15:00-03:00",
+   "r": "1",
+   "placar": "2 x 0"
   },
   {
    "casa": "Málaga",
    "fora": "Barcelona",
    "quando": "Sáb 12/12 · Espanhol",
    "b": "2",
-   "ini": "2026-12-12T14:30:00-03:00"
+   "ini": "2026-12-12T14:30:00-03:00",
+   "r": "2",
+   "placar": "0 x 6"
   },
   {
    "casa": "Como",
    "fora": "Bologna",
    "quando": "Sáb 12/12 · Italiano",
    "b": "1",
-   "ini": "2026-12-12T16:45:00-03:00"
+   "ini": "2026-12-12T16:45:00-03:00",
+   "r": "1",
+   "placar": "2 x 1"
   },
   {
    "casa": "Lazio",
    "fora": "Roma",
    "quando": "Dom 13/12 · Italiano",
    "b": "X2",
-   "ini": "2026-12-13T08:30:00-03:00"
+   "ini": "2026-12-13T08:30:00-03:00",
+   "r": "1",
+   "placar": "2 x 1"
   },
   {
    "casa": "Arsenal",
    "fora": "Bournemouth",
    "quando": "Dom 13/12 · Inglês",
    "b": "1X",
-   "ini": "2026-12-13T11:00:00-03:00"
+   "ini": "2026-12-13T11:00:00-03:00",
+   "r": "1",
+   "placar": "4 x 1"
   },
   {
    "casa": "Brighton",
    "fora": "Everton",
    "quando": "Dom 13/12 · Inglês",
    "b": "1X",
-   "ini": "2026-12-13T11:00:00-03:00"
+   "ini": "2026-12-13T11:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1"
   },
   {
    "casa": "Atlético de Madrid",
    "fora": "Valencia",
    "quando": "Dom 13/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-13T10:00:00-03:00"
+   "ini": "2026-12-13T10:00:00-03:00",
+   "r": "X",
+   "placar": "2 x 2"
   },
   {
    "casa": "Inter de Milão",
    "fora": "Torino",
    "quando": "Dom 13/12 · Italiano",
    "b": "1",
-   "ini": "2026-12-13T11:00:00-03:00"
+   "ini": "2026-12-13T11:00:00-03:00",
+   "r": "X",
+   "placar": "3 x 3"
   },
   {
    "casa": "Crystal Palace",
    "fora": "Manchester United",
    "quando": "Dom 13/12 · Inglês",
    "b": "X2",
-   "ini": "2026-12-13T16:00:00-03:00"
+   "ini": "2026-12-13T16:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1"
   },
   {
    "casa": "Lyon",
    "fora": "Olympique de Marseille",
    "quando": "Dom 13/12 · Francês",
    "b": "1X",
-   "ini": "2026-12-13T16:45:00-03:00"
+   "ini": "2026-12-13T16:45:00-03:00",
+   "r": "2",
+   "placar": "1 x 2"
   },
   {
    "casa": "Napoli",
    "fora": "Milan",
    "quando": "Dom 13/12 · Italiano",
    "b": "1X",
-   "ini": "2026-12-13T16:45:00-03:00"
+   "ini": "2026-12-13T16:45:00-03:00",
+   "r": "X",
+   "placar": "1 x 1"
   },
   {
    "casa": "Real Madrid",
    "fora": "Osasuna",
    "quando": "Dom 13/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-13T17:00:00-03:00"
+   "ini": "2026-12-13T17:00:00-03:00",
+   "r": "1",
+   "placar": "5 x 0"
   }
  ],
  "analise": [
@@ -123,6 +151,12 @@
   13
  ],
  "historico": [
+  {
+   "concurso": 1289,
+   "formato": "7 duplos",
+   "chance": "1 em 74",
+   "linha": "01111011000011"
+  },
   {
    "concurso": 1288,
    "formato": "5 duplos + 1 triplo",

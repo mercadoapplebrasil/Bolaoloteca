@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Frase de missão ("para que serve o site") no topo dos sites de informação.
+"""Frase de missão ("para que serve o site") dos sites de informação.
+
+14/12/2026: o Vila pediu a frase LÁ EMBAIXO (fim do <main>) na Folhinha, no Gol do Peixe e no BetTrack:
+no topo ela aparecia toda vez que ele entrava e tomava espaço. Se o bloco já existe na página, este script só troca o texto e não muda o lugar.
 
 Pedido do Vila em 10/12/2026: quem abre o site tem que entender de cara a função dele.
 Cada bloco fica entre <!--missao--> e <!--/missao-->; rodar de novo troca o texto sem duplicar.
@@ -17,18 +20,18 @@ BASE = '/home/claude'
 SITES = {
     'folhinhadobrasil': dict(
         via_padrao=True,
-        html='<style>.missao{padding-top:20px}.missao p{margin:0;max-width:62ch;padding:12px 16px;border-left:5px solid var(--field);'
+        html='<style>.missao{padding-top:8px;padding-bottom:28px}.missao p{margin:0;max-width:62ch;padding:12px 16px;border-left:5px solid var(--field);'
              'background:var(--tint);border-radius:0 12px 12px 0;color:var(--ink);font-size:17px;line-height:1.45}'
              '.missao b{color:var(--green)}</style>\n'
              '<div class="wrap missao"><p><b>O calendário do Brasil.</b> As datas que importam no governo, no Congresso e na economia, '
              'contadas dia a dia e sempre com fonte oficial.</p></div>\n'),
     'betrack': dict(
         via_padrao=True,
-        html='<style>.missao{margin:18px 0 0;max-width:64ch;padding:12px 16px;border-left:5px solid var(--sig);'
+        html='<style>.missao{margin:28px 0 8px;max-width:64ch;padding:12px 16px;border-left:5px solid var(--sig);'
              'background:color-mix(in srgb,var(--sig) 9%,transparent);border-radius:0 12px 12px 0;font-size:16px;line-height:1.45}'
              '.missao b{color:var(--ink)}</style>\n'
-             '<p class="missao"><b>A proibição das bets, acompanhada de perto.</b> Há quantos dias o Brasil está sem bets legais, '
-             'os próximos prazos e cada marco da história, com a fonte. Site informativo, sem links de apostas.</p>\n'),
+             '<div class="wrap"><p class="missao"><b>A proibição das bets, acompanhada de perto.</b> Há quantos dias o Brasil está sem bets legais, '
+             'os próximos prazos e cada marco da história, com a fonte. Site informativo, sem links de apostas.</p></div>\n'),
     'timenovermelho': dict(
         antes='<h1 id="manchete">Quem está proibido de contratar no futebol brasileiro</h1>',
         depois='</h1>',
@@ -43,8 +46,8 @@ SITES = {
              '<p class="missao"><b>O bolão da Loteca da Lotérica da Avenida.</b> Os 14 jogos da semana, os palpites do bolão e as cotas '
              'para você participar. Para maiores de 18 anos.</p>'),
     'goldopeixe': dict(
-        depois='<main id="conteudo" class="wrap" style="padding-top:18px">\n',
-        html='<style>.missao{margin:0 0 16px;padding:12px 16px;border-left:5px solid #f5c400;background:var(--card);'
+        antes_fim='<footer',
+        html='<style>.missao{margin:24px 0 8px;padding:12px 16px;border-left:5px solid #f5c400;background:var(--card);'
              'border-radius:0 12px 12px 0;font-size:16px;line-height:1.45;color:var(--ink)}'
              '.missao b{font-weight:800}</style>\n'
              '<p class="missao"><b>Site de torcedor do Santos.</b> Notícias, jogos e números do Peixe num lugar só, '
@@ -80,6 +83,11 @@ def aplica(site, cfg, checar):
     if MARCA.search(h):
         h2 = MARCA.sub(lambda m: novo, h, 1)
     else:
+        if 'antes_fim' in cfg:  # 14/12/2026: frase lá embaixo, antes do fim do <main>
+            i = h.rindex(cfg['antes_fim']); h2 = h[:i] + novo + '\n' + h[i:]
+            if not checar:
+                open(idx, 'w', encoding='utf-8').write(h2)
+            return 'ok' if h2 == h else ('falta' if checar else 'aplicado')
         anc = cfg['depois'] if 'antes' not in cfg else cfg['antes']
         if h.count(anc) != 1:
             return 'âncora achada %d vezes' % h.count(anc)

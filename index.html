@@ -688,7 +688,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 <section class="w" id="placar" hidden>
   <h2>Nosso <i>placar</i></h2>
   <p class="sub">Quantos jogos o bolão acertou em cada concurso. Prêmio só com 13 ou 14.</p>
-  <div class="box hist"><div class="hres" id="hRes"></div><ol class="hlist" id="hList"></ol></div>
+  <div class="box hist"><div class="hres" id="hRes"></div><button class="btn exp" id="plBtn" type="button" aria-expanded="false" aria-controls="hList" style="margin-top:12px">Ver concurso por concurso <span aria-hidden="true">▾</span></button><ol class="hlist" id="hList" hidden></ol></div>
 </section>
 
 <section class="w" id="palpite" hidden>
@@ -1675,5 +1675,9 @@ if(SYNC&&pode&&!(ios&&!app)&&Notification.permission==="granted"&&!ls(SAI))
 })();</script>
 <!--/ntfcfg-->
 <!--xtr--><script src="/extras.js?v=6" defer></script>
+<script>/* placar: lista por concurso começa oculta */
+(function(){var b=document.getElementById("plBtn"),l=document.getElementById("hList");if(!b||!l)return;
+b.addEventListener("click",function(){var a=l.hidden;l.hidden=!a;b.setAttribute("aria-expanded",a?"true":"false");b.firstChild.textContent=a?"Ocultar os concursos ":"Ver concurso por concurso ";b.lastChild.textContent=a?"▴":"▾";});})();
+</script>
 </body>
 </html>

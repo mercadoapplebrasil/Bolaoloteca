@@ -33,6 +33,13 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - Planilha "Bolões · Banco de Dados", aba "Loteca Jogos": colunas O (resultado) e P (placar).
 - Só declarar prêmio e fechar o concurso depois do rateio oficial da Caixa.
 
+## 6. Espera do próximo concurso (22/12/2026, pedido do Vila)
+- Depois do passo 5, gravar `proximo` no dados.json (e no JSON embutido): `{"concurso": 1291, "premio": "R$ 600 mil", "previsao": "AAAA-MM-DD" ou "", "confirmado": false}`. Com os 14 `r` preenchidos e `proximo` presente, o site entra sozinho no modo espera:
+  topo com o próximo concurso, prêmio estimado e contagem de dias; cartão "Próximo bolão" com "Me avise do próximo bolão"; o concurso que acabou vira "Loteca N: como foi" (resumo à vista, 14 jogos recolhidos) acima do "Nosso placar"; a turma fala que está de folga.
+- No modo espera, `analise` vira 3 frases curtas do Professor Coruja (como foi o último, qual é o próximo, quando abre) e `zebras` fica `[]`.
+- `confirmado: true` só com a data na página da Caixa ou na programação oficial; sem isso a tela diz "previsão". Sem data nenhuma, `previsao: ""` (a contagem some).
+- Para sair da espera basta lançar o concurso novo (passo 1): o `proximo` sai do dados.json junto.
+
 ## Regras fixas de conteúdo
 - Prêmio só com 13 ou 14; não destacar o número 13.
 - Painel de acertos nunca mostra valor de prêmio.

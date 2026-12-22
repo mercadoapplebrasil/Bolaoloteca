@@ -19,111 +19,141 @@
    "fora": "Real Sociedad",
    "quando": "Sáb 19/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-19T17:00:00-03:00"
+   "ini": "2026-12-19T17:00:00-03:00",
+   "r": "1",
+   "placar": "3 x 0"
   },
   {
    "casa": "Roma",
    "fora": "Juventus",
    "quando": "Sáb 19/12 · Italiano",
    "b": "1X",
-   "ini": "2026-12-19T16:45:00-03:00"
+   "ini": "2026-12-19T16:45:00-03:00",
+   "r": "2",
+   "placar": "0 x 3"
   },
   {
    "casa": "Fiorentina",
    "fora": "Bologna",
    "quando": "Dom 20/12 · Italiano",
    "b": "12",
-   "ini": "2026-12-20T08:30:00-03:00"
+   "ini": "2026-12-20T08:30:00-03:00",
+   "r": "2",
+   "placar": "1 x 3"
   },
   {
    "casa": "Rayo Vallecano",
    "fora": "Málaga",
    "quando": "Dom 20/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-20T10:00:00-03:00"
+   "ini": "2026-12-20T10:00:00-03:00",
+   "r": "1",
+   "placar": "3 x 2"
   },
   {
    "casa": "Brighton",
    "fora": "Ipswich",
    "quando": "Dom 20/12 · Inglês",
    "b": "1",
-   "ini": "2026-12-20T11:00:00-03:00"
+   "ini": "2026-12-20T11:00:00-03:00",
+   "r": "1",
+   "placar": "4 x 0"
   },
   {
    "casa": "Nottingham Forest",
    "fora": "Everton",
    "quando": "Dom 20/12 · Inglês",
    "b": "12",
-   "ini": "2026-12-20T11:00:00-03:00"
+   "ini": "2026-12-20T11:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1"
   },
   {
    "casa": "Sunderland",
    "fora": "Crystal Palace",
    "quando": "Dom 20/12 · Inglês",
    "b": "12",
-   "ini": "2026-12-20T11:00:00-03:00"
+   "ini": "2026-12-20T11:00:00-03:00",
+   "r": "X",
+   "placar": "2 x 2"
   },
   {
    "casa": "Torino",
    "fora": "Cagliari",
    "quando": "Dom 20/12 · Italiano",
    "b": "1X",
-   "ini": "2026-12-20T11:00:00-03:00"
+   "ini": "2026-12-20T11:00:00-03:00",
+   "r": "1",
+   "placar": "1 x 0"
   },
   {
    "casa": "Celta de Vigo",
    "fora": "Atlético de Madrid",
    "quando": "Dom 20/12 · Espanhol",
    "b": "2",
-   "ini": "2026-12-20T12:15:00-03:00"
+   "ini": "2026-12-20T12:15:00-03:00",
+   "r": "2",
+   "placar": "0 x 2"
   },
   {
    "casa": "Arsenal",
    "fora": "Manchester United",
    "quando": "Dom 20/12 · Inglês",
    "b": "1",
-   "ini": "2026-12-20T13:30:00-03:00"
+   "ini": "2026-12-20T13:30:00-03:00",
+   "r": "1",
+   "placar": "3 x 2"
   },
   {
    "casa": "Genoa",
    "fora": "Udinese",
    "quando": "Dom 20/12 · Italiano",
    "b": "1X",
-   "ini": "2026-12-20T14:00:00-03:00"
+   "ini": "2026-12-20T14:00:00-03:00",
+   "r": "2",
+   "placar": "0 x 2"
   },
   {
    "casa": "Atalanta",
    "fora": "Napoli",
    "quando": "Dom 20/12 · Italiano",
    "b": "12",
-   "ini": "2026-12-20T16:45:00-03:00"
+   "ini": "2026-12-20T16:45:00-03:00",
+   "r": "X",
+   "placar": "2 x 2"
   },
   {
    "casa": "Chelsea",
    "fora": "Aston Villa",
    "quando": "Seg 21/12 · Inglês",
    "b": "1",
-   "ini": "2026-12-21T17:00:00-03:00"
+   "ini": "2026-12-21T17:00:00-03:00",
+   "r": "2",
+   "placar": "0 x 2"
   },
   {
    "casa": "Athletic Bilbao",
    "fora": "Real Betis",
    "quando": "Seg 21/12 · Espanhol",
    "b": "1",
-   "ini": "2026-12-21T17:00:00-03:00"
+   "ini": "2026-12-21T17:00:00-03:00",
+   "r": "1",
+   "placar": "2 x 1"
   }
  ],
  "analise": [
-  "Prêmio acumulado em R$ 3,5 milhões. Rodada dos campeonatos Espanhol, Italiano e Inglês, de sábado à tarde até segunda à noite.",
-  "Rodada aberta: só Barcelona, Brighton, Arsenal e Rayo Vallecano entram como favoritos claros. Sábado tem Roma x Juventus e domingo, Arsenal x Manchester United e Atalanta x Napoli.",
-  "O bolão cobre com duplo os 7 jogos mais abertos; os outros 7 vão de seco."
+  "A Loteca 1290 terminou. O nosso bolão fez 9 pontos nos 14 jogos.",
+  "O próximo concurso é o 1291, com prêmio estimado em 600 mil reais.",
+  "A previsão é para janeiro. Quando a Caixa soltar os 14 jogos, a gente monta o bolão e avisa."
  ],
- "zebras": [
-  3,
-  7,
-  12
- ],
+ "zebras": [],
  "historico": [
+  {
+   "concurso": 1290,
+   "formato": "7 duplos",
+   "chance": "1 em 236",
+   "linha": "10111101110001"
+  },
   {
    "concurso": 1289,
    "formato": "7 duplos",
@@ -154,5 +184,11 @@
    "chance": "1 em 605",
    "linha": "10001111011100"
   }
- ]
+ ],
+ "proximo": {
+  "concurso": 1291,
+  "premio": "R$ 600 mil",
+  "previsao": "2027-01-09",
+  "confirmado": false
+ }
 }

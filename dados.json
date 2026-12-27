@@ -143,8 +143,8 @@
  ],
  "analise": [
   "A Loteca 1290 terminou. O nosso bolão fez 9 pontos nos 14 jogos.",
-  "O próximo concurso é o 1291, com prêmio estimado em 600 mil reais.",
-  "As apostas do 1291 vão até sábado, 2 de janeiro, às 15 horas. Quando a Caixa soltar os 14 jogos, a gente monta o bolão e avisa."
+  "A gente não montou bolão no concurso 1291, o da semana do Natal. O próximo bolão é o da Loteca 1292.",
+  "As apostas do 1292 vão até sábado, 2 de janeiro, às 15 horas. Quando a Caixa soltar os 14 jogos, a gente monta o bolão e avisa."
  ],
  "zebras": [],
  "historico": [
@@ -186,8 +186,7 @@
   }
  ],
  "proximo": {
-  "concurso": 1291,
-  "premio": "R$ 600 mil",
+  "concurso": 1292,
   "previsao": "2027-01-02",
   "hora": "15h",
   "apuracao": "2027-01-04",

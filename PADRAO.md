@@ -38,7 +38,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
   topo com o próximo concurso, prêmio estimado e contagem de dias; cartão "Próximo bolão" com "Me avise do próximo bolão"; o concurso que acabou vira "Loteca N: como foi" (resumo à vista, 14 jogos recolhidos) acima do "Nosso placar"; a turma fala que está de folga.
 - No modo espera, `analise` vira 3 frases curtas do Professor Coruja (como foi o último, qual é o próximo, quando abre) e `zebras` fica `[]`.
 - `previsao` é o dia em que as apostas fecham (sábado), `hora` o horário ("15h") e `apuracao` o dia da apuração (segunda). A contagem do topo vai até o fechamento das apostas.
-- Cronograma oficial da Caixa de janeiro/2027 (PDF de 15/12/2026, enviado pelo Vila em 22/12; sujeito a alteração): apuração da Loteca 1291 em seg 04/01, 1292 em 11/01, 1293 em 18/01, 1294 em 25/01. As apostas fecham às 15h do sábado anterior (02/01, 09/01, 16/01 e 23/01).
+- Cronograma oficial da Caixa de janeiro/2027 (PDF de 15/12/2026, enviado pelo Vila em 22/12; sujeito a alteração): apuração em seg 04/01, 11/01, 18/01 e 25/01, com apostas até as 15h do sábado anterior. CORREÇÃO de 26/12/2026: essas datas são dos concursos 1292, 1293, 1294 e 1295 (não 1291 a 1294). O 1291 foi o da semana do Natal: apostas até sáb 26/12 às 11h, apuração qua 30/12 (BNL Data, 22/12). Antes de gravar `proximo`, conferir o número do concurso na programação da Caixa, não só as datas.
 - `confirmado: true` só com a data na página da Caixa ou na programação oficial; sem isso a tela diz "previsão". Sem data nenhuma, `previsao: ""` (a contagem some).
 - Para sair da espera basta lançar o concurso novo (passo 1): o `proximo` sai do dados.json junto.
 

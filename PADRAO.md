@@ -194,6 +194,7 @@ Quarta 09/12: 3 acertos em 7. Final: 6 de 14, sem prêmio (igual à 1287).
 - Tipos: loteca = inicio, gol, fim, aviso · avenida = sorteio, resultado, aviso · santos = noticia, jogo.
 - A escolha fica no Apps Script (propriedade "o_" + chave do inscrito = tipos desligados) e o envio pula quem desligou todos os tipos daquele aviso. Versão 5 da implantação.
 - aviso.json aceita "tipo"; sem tipo vale "aviso" (no Santos, "noticia").
+- Avisos seguidos (28/12, v10 do script): o servidor guarda os últimos 8 avisos de cada site (propriedade "fila_" + site) e, quando o sw.js manda `&ep=`, devolve em `lista` os das últimas 12 h que aquele aparelho aceita. O sw.js do Bolão Loteca mostra todos os que ainda não apareceram. Se o servidor falhar 3 vezes, sai o texto genérico, nunca o aviso.json antigo. Os outros sites seguem com o sw.js anterior, que continua funcionando.
 
 ## Padrão dos sites (09/12/2026): todo site tem, todo site novo nasce com
 - Cabeçalho: title e description próprios, canonical, og completo (type, site_name, locale pt_BR, title, description, url, imagem 1200×630 com alt), twitter (summary_large_image) e JSON-LD.

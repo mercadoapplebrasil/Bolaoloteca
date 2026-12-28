@@ -37,11 +37,29 @@ function conta_(p) { return Object.keys(PropertiesService.getScriptProperties().
 
 function doGet(e) {
   var site = e && e.parameter && e.parameter.site;
-  if (site && SITES[site]) return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty("aviso_" + site) || "{}").setMimeType(ContentService.MimeType.JSON);
+  if (site && SITES[site]) return ContentService.createTextOutput(e.parameter.ep ? JSON.stringify(doAparelho_(site, String(e.parameter.ep))) : PropertiesService.getScriptProperties().getProperty("aviso_" + site) || "{}").setMimeType(ContentService.MimeType.JSON);
   if (site && site.indexOf(",") > 0) return ContentService.createTextOutput(JSON.stringify(doCanal_(site.split(","), String(e.parameter.ep || "")))).setMimeType(ContentService.MimeType.JSON);
   chaves_();
   var por = {}; Object.keys(SITES).forEach(function (n) { por[n] = conta_(SITES[n].p); });
   return ContentService.createTextOutput(JSON.stringify({ ok: true, inscritos: por.loteca, avenida: por.avenida, santos: por.santos, sites: por, chave: PUB })).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* v10 (28/12/2026): o aparelho manda o próprio endereço de entrega e recebe o aviso mais novo e, em "lista", os das últimas 12 horas
+   que ele aceita. Assim, dois avisos seguidos aparecem os dois (antes o segundo apagava o primeiro) */
+function doAparelho_(nome, ep) {
+  var P = PropertiesService.getScriptProperties(), k = SITES[nome].p + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, ep));
+  var off = P.getProperty("o_" + k), meus = P.getProperty("c_" + k);
+  var L = fila_(P, nome).filter(function (a) { return Date.now() - Number(a.id) < VALE && aceita_(off, meus, a.tipos || [], a.clubes || []); })
+    .map(function (a) { return { id: a.id, titulo: a.titulo, texto: a.texto, url: a.url }; });
+  var a = L[L.length - 1]; if (!a) { try { a = JSON.parse(P.getProperty("aviso_" + nome) || "{}"); } catch (x) { a = {}; } }
+  return { id: a.id, titulo: a.titulo, texto: a.texto, url: a.url, lista: L };
+}
+var VALE = 12 * 3600000;   /* o mesmo prazo que a Apple e o Google têm para entregar o push (TTL) */
+function fila_(P, nome) { try { return JSON.parse(P.getProperty("fila_" + nome) || "[]"); } catch (x) { return []; } }
+/* o aparelho quer este aviso? off = tipos desligados; meus = clubes que acompanha */
+function aceita_(off, meus, tipos, cls) {
+  if (off && tipos.length && tipos.every(function (t) { return ("," + off + ",").indexOf("," + t + ",") >= 0; })) return false;
+  return !(meus && cls.length && !cls.some(function (c) { return ("," + meus + ",").indexOf("," + c + ",") >= 0; }));
 }
 
 /* vários canais no mesmo endereço (site e painel /adm): o celular manda o próprio endereço de entrega,
@@ -115,8 +133,13 @@ function publicados_() {
 /* guarda o texto (o celular busca aqui na hora de mostrar) e dispara */
 /* tipo: texto ou lista; quem desligou todos os tipos do aviso não recebe */
 function avisa_(nome, a, tipo, clubes) {
-  a.id = String(Date.now());
-  PropertiesService.getScriptProperties().setProperty("aviso_" + nome, JSON.stringify(a));
+  var P = PropertiesService.getScriptProperties(), F = fila_(P, nome), ult = F.length ? Number(F[F.length - 1].id) : 0;
+  a.id = String(Math.max(Date.now(), ult + 1));   /* sempre maior que o anterior */
+  F.push({ id: a.id, titulo: a.titulo, texto: a.texto, url: a.url, tipos: tipo ? [].concat(tipo) : [], clubes: (clubes || []).map(String) });
+  F = F.slice(-8);
+  while (F.length > 1 && Utilities.newBlob(JSON.stringify(F)).getBytes().length > 8000) F.shift();   /* cada propriedade guarda até 9 KB */
+  try { P.setProperty("fila_" + nome, JSON.stringify(F)); } catch (x) { Logger.log("fila: " + x); }
+  P.setProperty("aviso_" + nome, JSON.stringify(a));
   enviar_(SITES[nome].p, tipo, clubes);
 }
 
@@ -308,10 +331,7 @@ function enviar_(pre, tipo, clubes) {
   var P = PropertiesService.getScriptProperties(), todos = P.getProperties(), tok = {}, ok = 0;
   Object.keys(todos).forEach(function (k) {
     if (k.indexOf(pre) !== 0) return;
-    var off = todos["o_" + k];
-    if (off && tipos.length && tipos.every(function (t) { return ("," + off + ",").indexOf("," + t + ",") >= 0; })) return;
-    var meus = todos["c_" + k];
-    if (meus && cls.length && !cls.some(function (c) { return ("," + meus + ",").indexOf("," + c + ",") >= 0; })) return;
+    if (!aceita_(todos["o_" + k], todos["c_" + k], tipos, cls)) return;
     var ep = todos[k], aud = ep.match(/^https:\/\/[^\/]+/)[0];
     if (!tok[aud]) tok[aud] = jwt_(aud);
     try {

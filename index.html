@@ -935,6 +935,8 @@ var PROX = LOTECA.proximo, ESPERA = !!(RES && PROX && PROX.concurso) && !TESTE;
 var DSEM = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 function diaTxt(iso){ if(!iso) return ""; var p=iso.split("-"), dt=new Date(+p[0],+p[1]-1,+p[2]); return DSEM[dt.getDay()]+", "+p[2]+"/"+p[1]; }
 function prevTxt(){ return (PROX&&PROX.previsao) ? diaTxt(PROX.previsao)+(PROX.hora?", "+PROX.hora:"") : ""; }
+/* limite da Caixa ("15h") menos 15 min = fim da compra do nosso bolão ("14h45") */
+function bolaoAte(h){ var m=/^(\d{1,2})h(\d{2})?$/.exec(h||""); if(!m) return ""; var t=+m[1]*60+(+m[2]||0)-15; return t<0?"":Math.floor(t/60)+"h"+(t%60?(t%60<10?"0":"")+t%60:""); }
 function prevDias(){ if(!PROX||!PROX.previsao) return null; var p=PROX.previsao.split("-"), h=new Date(); return Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5); }
 
 var mb=document.getElementById("mbtn"), mn=document.getElementById("menu");
@@ -950,7 +952,7 @@ if(ESPERA){ document.body.classList.add("espera");
   document.getElementById("hEye").textContent = "Loteca · próximo concurso";
   document.getElementById("hConc").textContent = "Concurso " + PROX.concurso;
   document.getElementById("hPremio").textContent = PROX.premio ? "Prêmio estimado " + PROX.premio : "";
-  document.getElementById("hSub").textContent = "A Loteca "+LOTECA.concurso+" terminou. O próximo bolão abre quando a Caixa soltar os 14 jogos."+(PROX.previsao ? (PROX.confirmado?" Apostas até ":" Previsão: ")+prevTxt()+"." : "");
+  document.getElementById("hSub").textContent = "A Loteca "+LOTECA.concurso+" terminou. O próximo bolão abre quando a Caixa soltar os 14 jogos."+(PROX.previsao ? (PROX.confirmado?" Apostas na Caixa até ":" Previsão: ")+prevTxt()+"." : "");
   var chv=document.querySelector('.chips a[href="#bolao"]'); if(chv) chv.textContent="Próximo bolão";
   var chp=document.querySelector(".chips"); if(chp&&!document.getElementById("chFoi")){ var cf0=el("a","chip","Como foi a "+LOTECA.concurso); cf0.id="chFoi"; cf0.href="#grade"; chp.appendChild(cf0); } }
 document.getElementById("hSub").hidden = !document.getElementById("hSub").textContent;
@@ -971,7 +973,7 @@ function pintaBolao(){
     bx.appendChild(el("p","resumo","Em breve · a gente avisa quando abrir"));
     var ue=el("ul","bl"); function le(k,v){ var l=el("li"); l.appendChild(el("span",null,k)); l.appendChild(el("b",null,v)); ue.appendChild(l); }
     le("Concurso", String(PROX.concurso)); if(PROX.premio) le("Prêmio estimado", PROX.premio);
-    le(PROX.confirmado||!PROX.previsao?"Apostas até":"Previsão", PROX.previsao ? prevTxt() : "a divulgar"); le("Apuração", PROX.apuracao ? diaTxt(PROX.apuracao) : "a divulgar");
+    le(PROX.confirmado||!PROX.previsao?"Apostas na Caixa até":"Previsão", PROX.previsao ? prevTxt() : "a divulgar"); if(PROX.confirmado&&PROX.previsao&&bolaoAte(PROX.hora)) le("Compra do nosso bolão até", diaTxt(PROX.previsao)+", "+bolaoAte(PROX.hora)); le("Apuração", PROX.apuracao ? diaTxt(PROX.apuracao) : "a divulgar");
     bx.appendChild(ue);
     bx.appendChild(el("p",null,"O bolão abre assim que a Caixa soltar os 14 jogos. A gente estuda a rodada, monta os palpites e coloca as cotas à venda aqui."+(PROX.confirmado?" Prazo informado pela Caixa, que pode mudar.":" O prazo das apostas ainda depende de confirmação da Caixa.")));
     var ae=el("div","acts"), we=el("a","btn w2","Me avise do próximo bolão"); we.href=wa("Olá! Quero ser avisado quando abrir o bolão da Loteca "+PROX.concurso+"."); we.rel="noopener"; ae.appendChild(we);
@@ -1303,10 +1305,10 @@ function vitrine(alvo, opt){
       var preco = menor ? (ab.length>1?"cota a partir de ":"cota de ")+nb(menor.valor) : "esgotado";
       var nm=(b0.nome||LN[0])+" "+b0.concurso, tx=menor ? "Bolão "+nm+"\nPrêmio estimado: "+b0.premio+"\n"+rot(b0.quando, b0.lot==="loteca")+"\n\n"+ab.map(bloco).join("\n\n") : "";
       lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], nm, b0.premio, rot(b0.quando, b0.lot==="loteca")+" · "+preco, tx)); if(!menor) lista[lista.length-1].className+=" eg"; });
-    var V=D.virada; if(agora<Date.UTC(2027,0,1,12) /* bolão pela internet até 9h de 1º/01 */ && V && V.boloes && V.boloes.length && opt.virada!==false){
+    var V=D.virada; var VF=Date.UTC(2027,0,1,12); /* bolão pela internet até 9h de 1º/01 */ if(agora<VF && V && V.boloes && V.boloes.length && opt.virada!==false){
       var vm=V.boloes.filter(function(b){return b.restam>0;}).sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
       if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor),
-        "Bolões da Mega da Virada\nPrêmio estimado: "+V.premio+"\nSorteio em 1º/01/2027\n\n"+V.boloes.filter(function(b){return b.restam>0;}).map(bloco).join("\n\n"))); }
+        "Bolões da Mega da Virada\nPrêmio estimado: "+V.premio+"\nSorteio em 1º/01/2027\n\n"+V.boloes.filter(function(b){return b.restam>0;}).map(bloco).join("\n\n"))); if(vm){ var cv=lista[lista.length-1], tv=setInterval(function(){ if(Date.now()<VF) return; clearInterval(tv); cv.remove(); if(!alvo.querySelector(".vi")) alvo.hidden=true; },30000); } }
     if(!lista.length) return;
     alvo.textContent=""; if(opt.titulo){ var h=document.createElement("p"); h.className="vt"; h.textContent=opt.titulo; alvo.appendChild(h); }
     lista.forEach(function(a){ alvo.appendChild(a); }); alvo.hidden=false;

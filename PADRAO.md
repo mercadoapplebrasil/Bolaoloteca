@@ -4,7 +4,7 @@ Quem mexer no site (qualquer sessão) segue esta ordem. Sempre `git pull --rebas
 Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">`): atualizar os dois.
 
 ## 1. Bolão registrado
-- `concurso`, `premio`, `fechamento` (sábado 16h), `prazos`, `bolao` (formato, cotas, restam, valor).
+- `concurso`, `premio`, `fechamento` (15 min antes do limite de apostas da Caixa para este concurso; ver Regras fixas), `prazos`, `bolao` (formato, cotas, restam, valor).
 - 14 jogos com `casa`, `fora`, `quando`, `ini` (horário de Brasília) e `b` (palpite do bolão).
 - `analise` e `zebras` da turma da Dona Zebra.
 - O valor da cota vale o do bilhete: a Caixa corta (não arredonda) a cota e a tarifa no centavo e cobra o resíduo na última cota. Na 1288 a conta dava R$ 37,03 e o bilhete saiu R$ 37,01 (R$ 27,42 + R$ 9,59).
@@ -14,7 +14,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 ## 2. Até o fechamento
 - "Confere": ler a página da lotérica na Caixa e acertar `restam`.
 
-## 3. Fechou (sábado 16h) — automático
+## 3. Fechou (na hora do `fechamento`) — automático
 - Contador vira "Bolão encerrado", botão de reserva some.
 - Grade dos 14 jogos sobe para o topo, em ordem de horário (jogos de sábado primeiro; o número oficial do jogo não muda).
 
@@ -37,7 +37,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - Depois do passo 5, gravar `proximo` no dados.json (e no JSON embutido): `{"concurso": 1291, "premio": "R$ 600 mil", "previsao": "AAAA-MM-DD" ou "", "confirmado": false}`. Com os 14 `r` preenchidos e `proximo` presente, o site entra sozinho no modo espera:
   topo com o próximo concurso, prêmio estimado e contagem de dias; cartão "Próximo bolão" com "Me avise do próximo bolão"; o concurso que acabou vira "Loteca N: como foi" (resumo à vista, 14 jogos recolhidos) acima do "Nosso placar"; a turma fala que está de folga.
 - No modo espera, `analise` vira 3 frases curtas do Professor Coruja (como foi o último, qual é o próximo, quando abre) e `zebras` fica `[]`.
-- `previsao` é o dia em que as apostas fecham (sábado), `hora` o horário ("15h") e `apuracao` o dia da apuração (segunda). A contagem do topo vai até o fechamento das apostas.
+- `previsao` é o dia em que as apostas fecham (sábado), `hora` o limite da Caixa naquele concurso (ex.: "15h"; conferir sempre) e `apuracao` o dia da apuração (segunda). A contagem do topo vai até o fechamento das apostas.
 - Cronograma oficial da Caixa de janeiro/2027 (PDF de 15/12/2026, enviado pelo Vila em 22/12; sujeito a alteração): apuração em seg 04/01, 11/01, 18/01 e 25/01, com apostas até as 15h do sábado anterior. CORREÇÃO de 26/12/2026: essas datas são dos concursos 1292, 1293, 1294 e 1295 (não 1291 a 1294). O 1291 foi o da semana do Natal: apostas até sáb 26/12 às 11h, apuração qua 30/12 (BNL Data, 22/12). Antes de gravar `proximo`, conferir o número do concurso na programação da Caixa, não só as datas.
 - `confirmado: true` só com a data na página da Caixa ou na programação oficial; sem isso a tela diz "previsão". Sem data nenhuma, `previsao: ""` (a contagem some).
 - Para sair da espera basta lançar o concurso novo (passo 1): o `proximo` sai do dados.json junto.
@@ -45,7 +45,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 ## Regras fixas de conteúdo
 - Prêmio só com 13 ou 14; não destacar o número 13.
 - Painel de acertos nunca mostra valor de prêmio.
-- Compra on-line da Loteca até sábado 16h.
+- Compra on-line da Loteca: até 15 minutos antes do limite de apostas da Caixa. O limite muda a cada concurso, conforme o primeiro jogo da lista: conferir na Caixa toda vez, nunca repetir o do concurso anterior (regra do Vila, 28/12/2026). No `dados.json` do lotoavenida, `quando` da Loteca é o limite da Caixa; aqui, `fechamento` já é com os 15 minutos descontados.
 
 ## Roadmap (marcar o que for feito)
 - [x] 05/12 Botão "Me avise do próximo bolão" no bolão encerrado.

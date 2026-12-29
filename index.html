@@ -1005,7 +1005,7 @@ function pintaBolao(){
     var ae=el("div","acts"), we=el("a","btn w2","Me avise do próximo bolão"); we.href=wa("Olá! Quero ser avisado quando abrir o bolão da Loteca "+PROX.concurso+"."); we.rel="noopener"; ae.appendChild(we);
     var nb=document.getElementById("ntfBtn"); if(nb&&!nb.hidden){ var ne=el("button","btn o2","Ativar notificações"); ne.type="button"; ne.addEventListener("click",function(){ nb.click(); }); ae.appendChild(ne); }
     bx.appendChild(ae);
-    var pv=el("p","nota"); pv.appendChild(document.createTextNode("Enquanto isso, os bolões da Mega da Virada estão na ")); var lv0=el("a",null,"Lotérica da Avenida"); lv0.href=CONFIG.loterica; lv0.target="_blank"; lv0.rel="noopener"; pv.appendChild(lv0); pv.appendChild(document.createTextNode(".")); bx.appendChild(pv);
+    if(Date.now()<Date.UTC(2027,0,1,12)){ /* sai às 9h de 1º/01, quando fecha o bolão da Virada pela internet */ var pv=el("p","nota"); pv.appendChild(document.createTextNode("Enquanto isso, os bolões da Mega da Virada estão na ")); var lv0=el("a",null,"Lotérica da Avenida"); lv0.href=CONFIG.loterica; lv0.target="_blank"; lv0.rel="noopener"; pv.appendChild(lv0); pv.appendChild(document.createTextNode(".")); bx.appendChild(pv); }
     return; }
   bx.appendChild(el("h2",null,"Bolão da Loteca "+LOTECA.concurso));
   if(!b){ bx.appendChild(el("p",null,"O bolão desta semana está sendo montado. Reserve sua cota pelo WhatsApp ou veja os bolões que já estão abertos na Caixa."));

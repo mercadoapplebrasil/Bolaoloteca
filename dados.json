@@ -144,7 +144,7 @@
  "analise": [
   "A Loteca 1290 terminou. O nosso bolão fez 9 pontos nos 14 jogos.",
   "A gente não montou bolão no concurso 1291, o da semana do Natal. O próximo bolão é o da Loteca 1292.",
-  "A data das apostas do 1292 ainda falta a Caixa confirmar. Quando ela soltar os 14 jogos, a gente monta o bolão e avisa."
+  "A apuração do 1292 é na quinta, 7 de janeiro. O prazo das apostas ainda falta a Caixa divulgar. Quando ela soltar os 14 jogos, a gente monta o bolão e avisa."
  ],
  "zebras": [],
  "historico": [
@@ -188,6 +188,7 @@
  "proximo": {
   "concurso": 1292,
   "previsao": "",
+  "apuracao": "2027-01-07",
   "confirmado": false
  }
 }

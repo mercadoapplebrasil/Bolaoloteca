@@ -560,6 +560,7 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
       <a data-palp hidden href="#povo">Palpite do povo</a>
       <a data-palp hidden href="#ranking">Ranking</a>
       <a data-palp hidden href="#conta">Minha área</a>
+      <a href="#calendario">Calendário</a>
       <a href="#historia">História</a>
       <a href="#mais">Mais bolões</a>
     </nav>
@@ -690,6 +691,31 @@ html[data-tema="claro"] .rolar{box-shadow:0 4px 14px rgba(0,0,0,.25)}
   <p class="sub">Quantos jogos o bolão acertou em cada concurso. Prêmio só com 13 ou 14.</p>
   <div class="box hist"><div class="hres" id="hRes"></div><button class="btn exp" id="plBtn" type="button" aria-expanded="false" aria-controls="hList" style="margin-top:12px">Ver concurso por concurso <span aria-hidden="true">▾</span></button><ol class="hlist" id="hList" hidden></ol></div>
 </section>
+
+<!--calendario (29/12/2026, pedido do Vila): assina o loteca.ics do lotoavenida, que o robô de lá mantém a partir do dados.json daqui-->
+<style>
+#calendario .cal{background:var(--bg2);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:16px;padding:20px 18px}
+#calendario p{margin:0 0 16px}
+#calendario .cal-bs{display:flex;flex-wrap:wrap;gap:10px}
+#calendario .btn{flex:1 1 40%;width:auto;min-height:52px;padding:0 8px;font-size:16px;box-sizing:border-box}
+#calendario .btn.p{flex-basis:100%}
+#calendario .btn.c2{background:transparent;border:2px solid var(--mut);color:var(--tx)}
+#calendario .cal-n{font-size:15px;color:var(--mut);margin:16px 0 0}
+@media(min-width:720px){#calendario .btn,#calendario .btn.p{flex:0 0 auto;padding:0 22px}}
+</style>
+<section class="w" id="calendario">
+  <h2>Loteca no seu <i>calendário</i></h2>
+  <div class="cal">
+    <p>Assine uma vez e veja até quando dá para apostar. Quando o prazo de um novo concurso é confirmado, ele entra sozinho.</p>
+    <div class="cal-bs">
+      <a class="btn p" href="webcal://lotoavenida.com.br/loteca.ics">Assinar no iPhone</a>
+      <a class="btn c2" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Flotoavenida.com.br%2Floteca.ics" target="_blank" rel="noopener">Google Agenda</a>
+      <a class="btn c2" href="https://lotoavenida.com.br/loteca.ics">Baixar arquivo</a>
+    </div>
+    <p class="cal-n">No Android, se o Google Agenda não abrir a assinatura, faça pelo computador. O arquivo baixado não se atualiza. Datas sujeitas a mudança pela Caixa. Proibido para menores de 18 anos.</p>
+  </div>
+</section>
+<!--/calendario-->
 
 <section class="w" id="palpite" hidden>
   <h2>Palpite da <i>galera</i></h2>
@@ -1572,7 +1598,7 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   pinta(); var r=document.getElementById("rld"); m.parentNode.insertBefore(b, r||m);
 })();
 </script>
-<script src="/secoes.js" defer data-chave="inicio" data-secoes="#placar,#historia:fechada,#mais"></script>
+<script src="/secoes.js" defer data-chave="inicio" data-secoes="#placar,#calendario,#historia:fechada,#mais"></script>
 <!--ntfcfg-->
 <style>
 #ntfDlg{--nd-bg:#FFFFFF;--nd-tx:#1B1B1B;--nd-ln:#E4DDD2;--nd-mu:#6B6459;--nd-cx:#F6F2EC;--nd-ac:#D5261F;--nd-at:#FFFFFF;--nd-er:#B3261E}

@@ -48,6 +48,7 @@ Os dados ficam em `dados.json` E embutidos no `index.html` (`<script id="dados">
 - Compra on-line da Loteca: até 15 minutos antes do limite de apostas da Caixa. O limite muda a cada concurso, conforme o primeiro jogo da lista: conferir na Caixa toda vez, nunca repetir o do concurso anterior (regra do Vila, 28/12/2026). No `dados.json` do lotoavenida, `quando` da Loteca é o limite da Caixa; aqui, `fechamento` já é com os 15 minutos descontados.
 
 ## Roadmap (marcar o que for feito)
+- [x] 29/12 Seção "Loteca no seu calendário": assina `lotoavenida.com.br/loteca.ics`. O robô diário do lotoavenida lê o `dados.json` daqui, então o prazo entra lá sozinho. Regras em lotoavenida/calendario/LEIA.md.
 - [x] 05/12 Botão "Me avise do próximo bolão" no bolão encerrado.
 - [x] 05/12 Botão "Compartilhar o placar" no resumo dos 14 jogos.
 - [x] 05/12 Placar fixo por bloco de jogos com lembrete agendado (sáb 19h05; dom 13h15, 16h40 e 19h10).
